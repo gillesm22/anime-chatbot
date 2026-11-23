@@ -1,0 +1,48 @@
+{
+  "prefix": "marin-v3",
+  "outputDir": "public/sprites/marin-regen",
+  "positive": [
+    "(solo:1.5), 1girl, one person,",
+    "white background, simple background, transparent background, png,",
+    "tanned skin, sun-kissed skin, smooth skin,",
+    "long blonde hair, dark roots, gradient hair, wavy hair, gyaru,",
+    "amber eyes, thick eyelashes, eyeshadow,",
+    "pretty face, mature face, detailed face, detailed eyes, sharp facial features, freckles,",
+    "mature female, adult, tall, large breasts, slender waist, curvy, thick thighs,",
+    "cowboy shot, looking at viewer, standing, hand on hip,",
+    "pink crop top, bare midriff, navel, denim shorts,",
+    "gold hoop earrings, gold choker, layered necklaces, long nails,",
+    "masterpiece, best quality, highres, anime style, visual novel sprite, game cg,",
+    "cel shading, clean lineart, sharp focus"
+  ],
+  "negative": [
+    "low quality, worst quality, blurry, deformed, extra fingers, bad anatomy, text, watermark, signature,",
+    "multiple girls, 2girls, multiple characters, split screen, mirror, reflection, duo,",
+    "ugly, duplicate, extra limbs, poorly drawn face, mutation, bad proportions,",
+    "reference sheet, multiple views, character sheet, expression sheet,",
+    "collage, grid, panels, borders, frames,",
+    "pink hair, red hair, silver hair, white hair, blue hair, green hair, purple hair, brown hair,",
+    "pale skin, fair skin, very dark skin,",
+    "blue eyes, green eyes, red eyes, purple eyes, pink eyes,",
+    "child, loli, young,",
+    "chibi, glasses, headphones,",
+    "male, man, boy"
+  ],
+  "jobs": [
+    { "name": "face-happy",     "mode": "img2img", "input": "marin-base.png", "seed": 55979, "denoise": 0.58, "appendPositive": "happy, big bright smile, sparkling eyes, cheerful, joyful", "appendNegative": "tears, teardrop, crying" },
+    { "name": "face-thinking",  "mode": "img2img", "input": "marin-base.png", "seed": 55980, "denoise": 0.58, "appendPositive": "thoughtful expression, looking up, finger on chin, contemplative", "appendNegative": "tears, teardrop, crying" },
+    { "name": "face-surprised", "mode": "img2img", "input": "marin-base.png", "seed": 55981, "denoise": 0.58, "appendPositive": "surprised, wide eyes, open mouth, raised eyebrows, shocked", "appendNegative": "tears, teardrop, crying" },
+    { "name": "face-sad",       "mode": "img2img", "input": "marin-base.png", "seed": 55982, "denoise": 0.58, "appendPositive": "sad, downcast eyes, frown, teary eyes, melancholic" },
+    { "name": "face-smirk",     "mode": "img2img", "input": "marin-base.png", "seed": 55983, "denoise": 0.58, "appendPositive": "smirk, confident, one eyebrow raised, half-lidded eyes, sassy", "appendNegative": "tears, teardrop, crying" },
+    { "name": "face-laugh",     "mode": "img2img", "input": "marin-base.png", "seed": 55984, "denoise": 0.58, "appendPositive": "laughing, closed eyes, big grin, hand near mouth, joyful", "appendNegative": "tears, teardrop, crying" },
+    { "name": "face-angry",     "mode": "img2img", "input": "marin-base.png", "seed": 55985, "denoise": 0.58, "appendPositive": "angry, glaring, furrowed brows, frown, v-shaped eyebrows, pouting", "appendNegative": "tears, teardrop, crying" },
+    { "name": "face-flustered", "mode": "img2img", "input": "marin-base.png", "seed": 55986, "denoise": 0.58, "appendPositive": "flustered, heavy blush, embarrassed, wide eyes, averted gaze", "appendNegative": "tears, teardrop, crying" },
+    { "name": "face-devoted",   "mode": "img2img", "input": "marin-base.png", "seed": 55987, "denoise": 0.58, "appendPositive": "loving expression, soft warm smile, gentle gaze, half-lidded eyes, light blush", "appendNegative": "tears, teardrop, crying" },
+    { "name": "face-teasing",   "mode": "img2img", "input": "marin-base.png", "seed": 55988, "denoise": 0.58, "appendPositive": "teasing, playful smirk, wink, tongue out, mischievous", "appendNegative": "tears, teardrop, crying" },
+    { "name": "face-sleepy",    "mode": "img2img", "input": "marin-base.png", "seed": 55989, "denoise": 0.58, "appendPositive": "sleepy, half-closed eyes, drowsy, tired, soft expression", "appendNegative": "tears, teardrop, crying" },
+    { "name": "face-excited",   "mode": "img2img", "input": "marin-base.png", "seed": 55990, "denoise": 0.58, "appendPositive": "excited, sparkling eyes, big open smile, thrilled, energetic", "appendNegative": "tears, teardrop, crying" },
+    { "name": "face-shy",       "mode": "img2img", "input": "marin-base.png", "seed": 55991, "denoise": 0.58, "appendPositive": "shy, blushing, looking away, bashful, small smile", "appendNegative": "tears, teardrop, crying" },
+    { "name": "face-jealous",   "mode": "img2img", "input": "marin-base.png", "seed": 55992, "denoise": 0.58, "appendPositive": "jealous, pouting, narrowed eyes, annoyed, side glance", "appendNegative": "tears, teardrop, crying" },
+    { "name": "face-crying",    "mode": "img2img", "input": "marin-base.png", "seed": 55993, "denoise": 0.58, "appendPositive": "crying, streaming tears, sad, scrunched eyes, trembling" }
+  ]
+}

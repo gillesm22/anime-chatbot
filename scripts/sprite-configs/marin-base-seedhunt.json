@@ -1,0 +1,46 @@
+{
+  "prefix": "marin-v3",
+  "outputDir": "public/sprites/marin-regen",
+  "positive": [
+    "(solo:1.5), 1girl, one person,",
+    "white background, simple background, transparent background, png,",
+    "tanned skin, sun-kissed skin, smooth skin,",
+    "long blonde hair, dark roots, gradient hair, wavy hair, gyaru,",
+    "amber eyes, thick eyelashes, eyeshadow,",
+    "pretty face, mature face, detailed face, detailed eyes, confident smile,",
+    "mature female, adult, tall, large breasts, slender waist, curvy, thick thighs,",
+    "cowboy shot, looking at viewer, standing, hand on hip,",
+    "pink crop top, bare midriff, navel, denim shorts,",
+    "gold hoop earrings, gold choker, layered necklaces, long nails,",
+    "masterpiece, best quality, highres, anime style, visual novel sprite, game cg,",
+    "cel shading, clean lineart, sharp focus"
+  ],
+  "negative": [
+    "low quality, worst quality, blurry, deformed, extra fingers, bad anatomy, text, watermark, signature,",
+    "multiple girls, 2girls, multiple characters, split screen, mirror, reflection, duo,",
+    "ugly, duplicate, extra limbs, poorly drawn face, mutation, bad proportions,",
+    "reference sheet, multiple views, character sheet, expression sheet,",
+    "collage, grid, panels, borders, frames,",
+    "props, furniture, background objects,",
+    "pink hair, red hair, silver hair, white hair, blue hair, green hair, purple hair, brown hair,",
+    "pale skin, fair skin, very dark skin,",
+    "blue eyes, green eyes, red eyes, purple eyes, pink eyes,",
+    "close-up, portrait, full body,",
+    "sitting, kneeling,",
+    "background, grey background, gradient background,",
+    "child, loli, young,",
+    "chibi, glasses, headphones,",
+    "male, man, boy"
+  ],
+  "jobs": [
+    { "name": "body-neutral-44440", "mode": "txt2img", "seed": 44440 },
+    { "name": "body-neutral-44466", "mode": "txt2img", "seed": 44466 },
+    { "name": "body-neutral-55700", "mode": "txt2img", "seed": 55700 },
+    { "name": "body-neutral-55710", "mode": "txt2img", "seed": 55710 },
+    { "name": "body-neutral-55901", "mode": "txt2img", "seed": 55901 },
+    { "name": "body-neutral-55978", "mode": "txt2img", "seed": 55978 },
+    { "name": "body-neutral-60123", "mode": "txt2img", "seed": 60123 },
+    { "name": "body-neutral-61111", "mode": "txt2img", "seed": 61111 },
+    { "name": "body-neutral-62222", "mode": "txt2img", "seed": 62222 }
+  ]
+}

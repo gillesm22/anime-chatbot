@@ -1,0 +1,50 @@
+{
+  "_note": "Ticia V3 expressions. Prereq: ComfyUI input has ticia-base.png (= body-neutral.png, detailed clasped-hands base). img2img @ 0.58 off it, appending each expression tag; seeds 70301..70315. Pose slot = clasped/chin-up/regal (half-lidded dropped so it doesn't fight wide-eyed expressions); base image already encodes the pose. red eyeshadow canonical in face slot. teardrop negative on all except sad/crying. After generation, face-detail pass each (box 270,58,590,478) for parity with the base. Run chunks of 4 standalone; bump seed on 'No output image'.",
+  "prefix": "ticia-v3",
+  "outputDir": "public/sprites/ticia-regen",
+  "positive": [
+    "(solo:1.5), 1girl, one person,",
+    "white background, simple background, transparent background, png,",
+    "pale skin, porcelain skin, flawless pale skin, smooth even skin,",
+    "long straight black hair, jet black hair, very long hair, hair past waist, straight hair,",
+    "dark brown eyes, intense eyes, piercing gaze, long eyelashes,",
+    "red lips, red lipstick, red eyeshadow, beautiful mature woman, refined elegant face, defined jawline, sophisticated, large alluring eyes, elongated almond eyes, detailed face, detailed beautiful eyes,",
+    "mature female, adult, tall, curvy, large breasts, slender waist, wide hips, thick thighs,",
+    "cowboy shot, looking at viewer, standing, hands clasped in front, chin up, regal composed,",
+    "black gothic lolita dress, corset, ribbon lace-up bodice, frilled square neckline, puffy short sleeves, layered ruffle skirt, frills,",
+    "dark nails, black choker,",
+    "masterpiece, best quality, highres, anime style, visual novel sprite, game cg,",
+    "cel shading, clean lineart, sharp focus"
+  ],
+  "negative": [
+    "low quality, worst quality, blurry, deformed, extra fingers, bad anatomy, text, watermark, signature,",
+    "multiple girls, 2girls, multiple characters, split screen, mirror, reflection, duo,",
+    "ugly, duplicate, extra limbs, poorly drawn face, mutation, bad proportions,",
+    "reference sheet, multiple views, character sheet, expression sheet,",
+    "collage, grid, panels, borders, frames,",
+    "blotchy skin, uneven skin tone, patchy skin, discolored skin,",
+    "tan skin, dark skin, brown skin, sun-kissed skin, tanlines,",
+    "brown hair, blonde hair, red hair, pink hair, blue hair, green hair, silver hair, white hair, purple hair,",
+    "blue eyes, green eyes, teal eyes, red eyes, purple eyes, amber eyes, pink eyes,",
+    "child, loli, young, teenager,",
+    "chibi, glasses, headphones,",
+    "male, man, boy"
+  ],
+  "jobs": [
+    { "name": "face-happy",     "mode": "img2img", "input": "ticia-base.png", "seed": 70301, "denoise": 0.58, "appendPositive": "gentle warm smile, soft happy expression, quiet warmth", "appendNegative": "tears, teardrop, crying" },
+    { "name": "face-thinking",  "mode": "img2img", "input": "ticia-base.png", "seed": 70302, "denoise": 0.58, "appendPositive": "thoughtful expression, looking to the side, contemplative, one eyebrow raised", "appendNegative": "tears, teardrop, crying" },
+    { "name": "face-surprised", "mode": "img2img", "input": "ticia-base.png", "seed": 70303, "denoise": 0.58, "appendPositive": "slightly surprised, subtly widened eyes, faint parted lips", "appendNegative": "tears, teardrop, crying" },
+    { "name": "face-sad",       "mode": "img2img", "input": "ticia-base.png", "seed": 70304, "denoise": 0.58, "appendPositive": "melancholic, downcast eyes, soft frown, beautiful sorrow" },
+    { "name": "face-smirk",     "mode": "img2img", "input": "ticia-base.png", "seed": 70305, "denoise": 0.58, "appendPositive": "knowing smirk, half-lidded eyes, amused, dry knowing look", "appendNegative": "tears, teardrop, crying" },
+    { "name": "face-laugh",     "mode": "img2img", "input": "ticia-base.png", "seed": 70306, "denoise": 0.58, "appendPositive": "quiet laugh, closed eyes, elegant amusement, hand not visible", "appendNegative": "tears, teardrop, crying" },
+    { "name": "face-angry",     "mode": "img2img", "input": "ticia-base.png", "seed": 70307, "denoise": 0.58, "appendPositive": "cold displeasure, narrowed eyes, subtle frown, terrifying calm, glaring", "appendNegative": "tears, teardrop, crying" },
+    { "name": "face-flustered", "mode": "img2img", "input": "ticia-base.png", "seed": 70308, "denoise": 0.58, "appendPositive": "faint blush, caught off guard, slightly widened eyes, composure breaking", "appendNegative": "tears, teardrop, crying" },
+    { "name": "face-devoted",   "mode": "img2img", "input": "ticia-base.png", "seed": 70309, "denoise": 0.58, "appendPositive": "loving intense gaze, soft warm smile, half-lidded eyes, dark romantic devotion", "appendNegative": "tears, teardrop, crying" },
+    { "name": "face-teasing",   "mode": "img2img", "input": "ticia-base.png", "seed": 70310, "denoise": 0.58, "appendPositive": "playful sly smile, one eyebrow raised, mischievous, unsettling charm", "appendNegative": "tears, teardrop, crying" },
+    { "name": "face-sleepy",    "mode": "img2img", "input": "ticia-base.png", "seed": 70311, "denoise": 0.58, "appendPositive": "languid, half-closed eyes, drowsy, nocturnal contentment", "appendNegative": "tears, teardrop, crying" },
+    { "name": "face-excited",   "mode": "img2img", "input": "ticia-base.png", "seed": 70312, "denoise": 0.58, "appendPositive": "subtle fascination, slightly widened eyes, faint eager smile, delighted", "appendNegative": "tears, teardrop, crying" },
+    { "name": "face-shy",       "mode": "img2img", "input": "ticia-base.png", "seed": 70313, "denoise": 0.58, "appendPositive": "shy, faint blush, looking away, rare vulnerability, small smile", "appendNegative": "tears, teardrop, crying" },
+    { "name": "face-jealous",   "mode": "img2img", "input": "ticia-base.png", "seed": 70314, "denoise": 0.58, "appendPositive": "possessive glare, narrowed eyes, quietly dangerous, subtle pout", "appendNegative": "tears, teardrop, crying" },
+    { "name": "face-crying",    "mode": "img2img", "input": "ticia-base.png", "seed": 70315, "denoise": 0.58, "appendPositive": "crying, streaming tears, beautiful grief, devastated, trembling" }
+  ]
+}

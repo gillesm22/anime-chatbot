@@ -441,6 +441,8 @@ export function markConfessed(characterId: string): void {
 }
 
 export function canConfess(characterId: string): boolean {
+  // No confession script authored for this character yet → cannot confess.
+  if (!SCRIPTS[characterId]) return false;
   const affinity = getAffinity(characterId);
   const isSoulmate = affinity.level >= 5;
   return isSoulmate && !hasConfessed(characterId);

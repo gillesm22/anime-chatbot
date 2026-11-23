@@ -71,9 +71,9 @@ describe("subscription store", () => {
 });
 
 describe("buildJobNotification", () => {
-  it("brands every notification as HEXXII with the BloodBat icon", () => {
+  it("brands every notification as LOVE-CHAN with the BloodBat icon", () => {
     const n = buildJobNotification(job());
-    expect(n.title).toBe("HEXXII");
+    expect(n.title).toBe("LOVE-CHAN");
     expect(n.icon).toBe("/icons/icon-192x192.png");
     expect(n.badge).toBe("/icons/icon-192x192.png");
   });
@@ -122,7 +122,7 @@ describe("sendJobDone", () => {
     await sendJobDone(job(), store);
     expect(sendNotification).toHaveBeenCalledTimes(2);
     const payload = JSON.parse(sendNotification.mock.calls[0][1]);
-    expect(payload.title).toBe("HEXXII");
+    expect(payload.title).toBe("LOVE-CHAN");
   });
 
   it("prunes subscriptions the push service reports gone (410)", async () => {

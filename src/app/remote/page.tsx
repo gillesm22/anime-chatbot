@@ -227,7 +227,7 @@ export default function RemotePage() {
             onClick={() => router.push("/")}
             className="text-text-secondary hover:text-text transition-colors text-sm"
           >
-            ← HEXXII
+            ← LOVE-CHAN
           </button>
           <span className="text-xs tracking-widest uppercase text-text-secondary">Remote</span>
         </div>

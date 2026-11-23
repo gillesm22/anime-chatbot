@@ -6,7 +6,7 @@ import { getAffinity } from "@/lib/affinity";
 // Constants
 // ---------------------------------------------------------------------------
 
-export const CHARACTER_IDS = ["arisu", "marin", "suzuka", "kurisu", "merrick"] as const;
+export const CHARACTER_IDS = ["arisu", "marin", "suzuka", "kurisu", "merrick", "ticia"] as const;
 
 export const NAMES: Record<string, string> = {
   arisu: "Arisu",

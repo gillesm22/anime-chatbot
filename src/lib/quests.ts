@@ -196,8 +196,14 @@ export function updateQuestProgress(
   type: string
 ): { completed: boolean; quest: Quest } | null {
   const today = getTodayString();
-  const state = loadState(characterId);
-  if (!state || state.date !== today) return null;
+  let state = loadState(characterId);
+  // Initialize today's quests on first interaction if the panel was never opened,
+  // so progress is tracked from session start rather than silently dropped.
+  if (!state || state.date !== today) {
+    getDailyQuests(characterId);
+    state = loadState(characterId);
+  }
+  if (!state) return null;
 
   let result: { completed: boolean; quest: Quest } | null = null;
 

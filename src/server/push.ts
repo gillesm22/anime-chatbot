@@ -66,7 +66,7 @@ function capitalize(s: string): string {
 
 export function buildJobNotification(job: JobRecord): JobNotification {
   const base = {
-    title: "HEXXII",
+    title: "LOVE-CHAN",
     icon: HEXXII_ICON,
     badge: HEXXII_ICON,
     tag: job.actionId,

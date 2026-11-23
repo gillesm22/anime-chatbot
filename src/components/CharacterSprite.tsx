@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef, useCallback } from "react";
 import type { Character, Expression, BodyPose } from "@/lib/characters/types";
-import type { Outfit } from "./OutfitSelector";
+import type { Outfit } from "@/lib/characters/types";
 import { CharacterGlow } from "./CharacterGlow";
 import { useParallax } from "@/lib/parallax";
 import { getExpressionEffect, type ExpressionEffect } from "@/lib/expressionEffects";

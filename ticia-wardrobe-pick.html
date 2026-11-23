@@ -1,0 +1,122 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ticia wardrobe — keep/reject</title><style>
+:root{color-scheme:dark}*{box-sizing:border-box}
+body{margin:0;background:#0e0e12;color:#e8e8ee;font:14px/1.4 system-ui,Segoe UI,sans-serif}
+header{position:sticky;top:0;z-index:10;background:#16161d;border-bottom:1px solid #2a2a35;padding:12px 20px}
+header h1{margin:0 0 6px;font-size:16px}
+.meta{color:#9a9aa8;font-size:12px;margin-bottom:10px}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.toolbar button{background:#23232e;color:#e8e8ee;border:1px solid #33333f;border-radius:6px;padding:6px 12px;font-size:12px;cursor:pointer}
+.toolbar button.primary{background:#2b7a4b;border-color:#35d07f;color:#eafff2}
+#rerollcount{font-weight:600;color:#ff8a8a}
+.grid{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));padding:20px}
+.card{position:relative;background:#1a1a22;border-radius:6px;overflow:hidden;border:2px solid #35d07f}
+.card img{width:100%;aspect-ratio:832/1216;object-fit:cover;display:block;background:#101015}
+.card.reroll{border-color:#ff5a5a;opacity:.7}
+.card::after{content:"KEEP";position:absolute;top:6px;right:6px;background:#35d07f;color:#06210f;font-size:10px;font-weight:700;padding:1px 6px;border-radius:4px}
+.card.reroll::after{content:"REROLL";background:#ff5a5a;color:#2a0606}
+.card .pick{position:absolute;top:6px;left:6px;z-index:2;width:22px;height:22px;cursor:pointer;accent-color:#35d07f}
+.card .lab{position:absolute;bottom:0;left:0;right:0;padding:3px 8px;font-size:12px;color:#fff;background:linear-gradient(transparent,#000c);pointer-events:none;text-transform:capitalize}
+</style></head><body>
+<header><h1>Ticia — wardrobe review</h1>
+<div class="meta">Checked = <b style="color:#35d07f">KEEP</b> · uncheck to mark for <b style="color:#ff5a5a">REROLL</b> · then Export and send me the file (or just tell me the reroll list)</div>
+<div class="toolbar"><span><span id="rerollcount">0</span> marked for reroll</span>
+<button class="primary" id="export">Export selection</button>
+<button id="all">Keep all</button><button id="none">Reroll all</button></div></header>
+<div class="grid">
+  <div class="card" data-file="body-neutral.png">
+    <input type="checkbox" class="pick" checked>
+    <a href="public/sprites/ticia-regen/body-neutral.png" target="_blank"><img loading="lazy" src="public/sprites/ticia-regen/body-neutral.png"></a>
+    <span class="lab">default</span>
+  </div>
+  <div class="card" data-file="body-formal.png">
+    <input type="checkbox" class="pick" checked>
+    <a href="public/sprites/ticia-regen/body-formal.png" target="_blank"><img loading="lazy" src="public/sprites/ticia-regen/body-formal.png"></a>
+    <span class="lab">formal</span>
+  </div>
+  <div class="card" data-file="body-maid.png">
+    <input type="checkbox" class="pick" checked>
+    <a href="public/sprites/ticia-regen/body-maid.png" target="_blank"><img loading="lazy" src="public/sprites/ticia-regen/body-maid.png"></a>
+    <span class="lab">maid</span>
+  </div>
+  <div class="card" data-file="body-vampire.png">
+    <input type="checkbox" class="pick" checked>
+    <a href="public/sprites/ticia-regen/body-vampire.png" target="_blank"><img loading="lazy" src="public/sprites/ticia-regen/body-vampire.png"></a>
+    <span class="lab">vampire</span>
+  </div>
+  <div class="card" data-file="body-nurse.png">
+    <input type="checkbox" class="pick" checked>
+    <a href="public/sprites/ticia-regen/body-nurse.png" target="_blank"><img loading="lazy" src="public/sprites/ticia-regen/body-nurse.png"></a>
+    <span class="lab">nurse</span>
+  </div>
+  <div class="card" data-file="body-school.png">
+    <input type="checkbox" class="pick" checked>
+    <a href="public/sprites/ticia-regen/body-school.png" target="_blank"><img loading="lazy" src="public/sprites/ticia-regen/body-school.png"></a>
+    <span class="lab">school</span>
+  </div>
+  <div class="card" data-file="body-school-skimpy.png">
+    <input type="checkbox" class="pick" checked>
+    <a href="public/sprites/ticia-regen/body-school-skimpy.png" target="_blank"><img loading="lazy" src="public/sprites/ticia-regen/body-school-skimpy.png"></a>
+    <span class="lab">school-skimpy</span>
+  </div>
+  <div class="card" data-file="body-cheerleader.png">
+    <input type="checkbox" class="pick" checked>
+    <a href="public/sprites/ticia-regen/body-cheerleader.png" target="_blank"><img loading="lazy" src="public/sprites/ticia-regen/body-cheerleader.png"></a>
+    <span class="lab">cheerleader</span>
+  </div>
+  <div class="card" data-file="body-cheer-extreme.png">
+    <input type="checkbox" class="pick" checked>
+    <a href="public/sprites/ticia-regen/body-cheer-extreme.png" target="_blank"><img loading="lazy" src="public/sprites/ticia-regen/body-cheer-extreme.png"></a>
+    <span class="lab">cheer-extreme</span>
+  </div>
+  <div class="card" data-file="body-bikini-front.png">
+    <input type="checkbox" class="pick" checked>
+    <a href="public/sprites/ticia-regen/body-bikini-front.png" target="_blank"><img loading="lazy" src="public/sprites/ticia-regen/body-bikini-front.png"></a>
+    <span class="lab">bikini-front</span>
+  </div>
+  <div class="card" data-file="body-casual.png">
+    <input type="checkbox" class="pick" checked>
+    <a href="public/sprites/ticia-regen/body-casual.png" target="_blank"><img loading="lazy" src="public/sprites/ticia-regen/body-casual.png"></a>
+    <span class="lab">casual</span>
+  </div>
+  <div class="card" data-file="body-cow.png">
+    <input type="checkbox" class="pick" checked>
+    <a href="public/sprites/ticia-regen/body-cow.png" target="_blank"><img loading="lazy" src="public/sprites/ticia-regen/body-cow.png"></a>
+    <span class="lab">cow</span>
+  </div>
+  <div class="card" data-file="body-cowgirl.png">
+    <input type="checkbox" class="pick" checked>
+    <a href="public/sprites/ticia-regen/body-cowgirl.png" target="_blank"><img loading="lazy" src="public/sprites/ticia-regen/body-cowgirl.png"></a>
+    <span class="lab">cowgirl</span>
+  </div>
+  <div class="card" data-file="body-demon.png">
+    <input type="checkbox" class="pick" checked>
+    <a href="public/sprites/ticia-regen/body-demon.png" target="_blank"><img loading="lazy" src="public/sprites/ticia-regen/body-demon.png"></a>
+    <span class="lab">demon</span>
+  </div>
+  <div class="card" data-file="body-clown.png">
+    <input type="checkbox" class="pick" checked>
+    <a href="public/sprites/ticia-regen/body-clown.png" target="_blank"><img loading="lazy" src="public/sprites/ticia-regen/body-clown.png"></a>
+    <span class="lab">clown</span>
+  </div>
+  <div class="card" data-file="body-flamenco.png">
+    <input type="checkbox" class="pick" checked>
+    <a href="public/sprites/ticia-regen/body-flamenco.png" target="_blank"><img loading="lazy" src="public/sprites/ticia-regen/body-flamenco.png"></a>
+    <span class="lab">flamenco</span>
+  </div>
+</div>
+<script>
+const cards=[...document.querySelectorAll(".card")];
+const rc=document.getElementById("rerollcount");
+function sync(){let n=0;cards.forEach(c=>{const on=c.querySelector(".pick").checked;c.classList.toggle("reroll",!on);if(!on)n++});rc.textContent=n}
+cards.forEach(c=>c.querySelector(".pick").addEventListener("change",sync));
+document.getElementById("all").onclick=()=>{cards.forEach(c=>c.querySelector(".pick").checked=true);sync()};
+document.getElementById("none").onclick=()=>{cards.forEach(c=>c.querySelector(".pick").checked=false);sync()};
+document.getElementById("export").onclick=()=>{
+  const keep=[],reroll=[];
+  cards.forEach(c=>{(c.querySelector(".pick").checked?keep:reroll).push(c.dataset.file)});
+  const blob=new Blob([JSON.stringify({keep,reroll},null,2)],{type:"application/json"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="ticia-wardrobe-picks.json";a.click();URL.revokeObjectURL(a.href);
+};
+sync();
+</script></body></html>

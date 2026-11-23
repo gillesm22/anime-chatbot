@@ -1,0 +1,50 @@
+{
+  "_note": "Suzuka V3 expressions. Prereq: ComfyUI input has suzuka-base.png (= body-neutral.png / body-kogal-jp-90001). If missing, copy public/sprites/suzuka-regen/body-neutral.png -> ComfyUI input dir as suzuka-base.png. Run directly (NO --dry-run chain -> avoids runner kill). If any job errors 'No output image' (server-side cache from a prior kill), bump that seed. happy/smirk already exist from the confirm batch but are regenerated here for a uniform set.",
+  "prefix": "suzuka-v3",
+  "outputDir": "public/sprites/suzuka-regen",
+  "positive": [
+    "(solo:1.5), 1girl, one person,",
+    "white background, simple background, transparent background, png,",
+    "tan skin, tanlines, sun-kissed skin, smooth even skin,",
+    "long brown hair, light brown hair, wavy hair, gyaru,",
+    "brown eyes, gyaru makeup, thick eyelashes, eyeshadow,",
+    "pretty face, cute face, japanese, soft delicate facial features, detailed face, detailed eyes,",
+    "mature female, adult, curvy, medium-large breasts, slender waist, thick thighs,",
+    "cowboy shot, looking at viewer, standing, hand on hip,",
+    "kogal, school uniform, open blazer, white shirt, loose necktie, plaid pleated micro skirt, bare thighs, loose socks,",
+    "gold hoop earrings, choker, long nails,",
+    "masterpiece, best quality, highres, anime style, visual novel sprite, game cg,",
+    "cel shading, clean lineart, sharp focus"
+  ],
+  "negative": [
+    "low quality, worst quality, blurry, deformed, extra fingers, bad anatomy, text, watermark, signature,",
+    "multiple girls, 2girls, multiple characters, split screen, mirror, reflection, duo,",
+    "ugly, duplicate, extra limbs, poorly drawn face, mutation, bad proportions,",
+    "reference sheet, multiple views, character sheet, expression sheet,",
+    "collage, grid, panels, borders, frames,",
+    "blotchy skin, uneven skin tone, patchy skin, discolored skin,",
+    "purple hair, black hair, blonde hair, red hair, pink hair, blue hair, green hair, silver hair, white hair,",
+    "pale skin, fair skin, very dark skin,",
+    "blue eyes, green eyes, teal eyes, red eyes, purple eyes, amber eyes, pink eyes,",
+    "child, loli, young,",
+    "chibi, glasses, headphones,",
+    "male, man, boy"
+  ],
+  "jobs": [
+    { "name": "face-happy",     "mode": "img2img", "input": "suzuka-base.png", "seed": 92001, "denoise": 0.58, "appendPositive": "happy, big bright smile, sparkling eyes, cheerful", "appendNegative": "tears, teardrop, crying" },
+    { "name": "face-thinking",  "mode": "img2img", "input": "suzuka-base.png", "seed": 92002, "denoise": 0.58, "appendPositive": "thoughtful expression, looking up, finger on chin, contemplative", "appendNegative": "tears, teardrop, crying" },
+    { "name": "face-surprised", "mode": "img2img", "input": "suzuka-base.png", "seed": 92003, "denoise": 0.58, "appendPositive": "surprised, wide eyes, open mouth, raised eyebrows, shocked", "appendNegative": "tears, teardrop, crying" },
+    { "name": "face-sad",       "mode": "img2img", "input": "suzuka-base.png", "seed": 92004, "denoise": 0.58, "appendPositive": "sad, downcast eyes, frown, teary eyes, melancholic" },
+    { "name": "face-smirk",     "mode": "img2img", "input": "suzuka-base.png", "seed": 92005, "denoise": 0.58, "appendPositive": "smirk, confident, one eyebrow raised, half-lidded eyes, sassy", "appendNegative": "tears, teardrop, crying" },
+    { "name": "face-laugh",     "mode": "img2img", "input": "suzuka-base.png", "seed": 92006, "denoise": 0.58, "appendPositive": "laughing, closed eyes, big grin, hand near mouth, joyful", "appendNegative": "tears, teardrop, crying" },
+    { "name": "face-angry",     "mode": "img2img", "input": "suzuka-base.png", "seed": 92007, "denoise": 0.58, "appendPositive": "angry, glaring, furrowed brows, frown, v-shaped eyebrows, pouting", "appendNegative": "tears, teardrop, crying" },
+    { "name": "face-flustered", "mode": "img2img", "input": "suzuka-base.png", "seed": 92008, "denoise": 0.58, "appendPositive": "flustered, heavy blush, embarrassed, wide eyes, averted gaze", "appendNegative": "tears, teardrop, crying" },
+    { "name": "face-devoted",   "mode": "img2img", "input": "suzuka-base.png", "seed": 92009, "denoise": 0.58, "appendPositive": "loving expression, soft warm smile, gentle gaze, half-lidded eyes, light blush", "appendNegative": "tears, teardrop, crying" },
+    { "name": "face-teasing",   "mode": "img2img", "input": "suzuka-base.png", "seed": 92010, "denoise": 0.58, "appendPositive": "teasing, playful smirk, wink, tongue out, mischievous", "appendNegative": "tears, teardrop, crying" },
+    { "name": "face-sleepy",    "mode": "img2img", "input": "suzuka-base.png", "seed": 92011, "denoise": 0.58, "appendPositive": "sleepy, half-closed eyes, drowsy, tired, soft expression", "appendNegative": "tears, teardrop, crying" },
+    { "name": "face-excited",   "mode": "img2img", "input": "suzuka-base.png", "seed": 92012, "denoise": 0.58, "appendPositive": "excited, sparkling eyes, big open smile, thrilled, energetic", "appendNegative": "tears, teardrop, crying" },
+    { "name": "face-shy",       "mode": "img2img", "input": "suzuka-base.png", "seed": 92013, "denoise": 0.58, "appendPositive": "shy, blushing, looking away, bashful, small smile", "appendNegative": "tears, teardrop, crying" },
+    { "name": "face-jealous",   "mode": "img2img", "input": "suzuka-base.png", "seed": 92014, "denoise": 0.58, "appendPositive": "jealous, pouting, narrowed eyes, annoyed, side glance", "appendNegative": "tears, teardrop, crying" },
+    { "name": "face-crying",    "mode": "img2img", "input": "suzuka-base.png", "seed": 92015, "denoise": 0.58, "appendPositive": "crying, streaming tears, sad, scrunched eyes, trembling" }
+  ]
+}

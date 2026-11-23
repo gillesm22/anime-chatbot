@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import type { Outfit } from "./OutfitSelector";
+import type { Outfit } from "@/lib/characters/types";
 
 const OUTFITS: { id: Outfit; label: string }[] = [
   { id: "default", label: "Default" },

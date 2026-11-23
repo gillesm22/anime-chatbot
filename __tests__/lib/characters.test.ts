@@ -5,13 +5,14 @@ import type { Character, Expression } from "@/lib/characters/types";
 const ALL_EXPRESSIONS: Expression[] = ["neutral", "happy", "thinking", "surprised", "sad"];
 
 describe("Character registry", () => {
-  it("exports all 5 characters", () => {
-    expect(Object.keys(characters)).toHaveLength(5);
+  it("exports all 6 characters", () => {
+    expect(Object.keys(characters)).toHaveLength(6);
     expect(characters.arisu).toBeDefined();
     expect(characters.marin).toBeDefined();
     expect(characters.suzuka).toBeDefined();
     expect(characters.kurisu).toBeDefined();
     expect(characters.merrick).toBeDefined();
+    expect(characters.ticia).toBeDefined();
   });
 
   it("getCharacter returns a character by id", () => {

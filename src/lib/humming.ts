@@ -3,7 +3,7 @@
 // Character humming system — plays a soft melody when the user is idle for 30+ seconds.
 // Uses the Web Audio API only (no external files).
 
-type CharacterId = "arisu" | "marin" | "suzuka" | "kurisu" | "merrick";
+type CharacterId = "arisu" | "marin" | "suzuka" | "kurisu" | "merrick" | "ticia";
 
 interface NoteSpec {
   freq: number;
@@ -49,6 +49,11 @@ const melodies: Record<CharacterId, NoteSpec[]> = {
   merrick: [
     "D4", "A3", "D4", "E4", "C4", "A3", "B3", "D4", "C4", "A3", "D4",
   ].map((n) => ({ freq: noteFreq[n], duration: 1.2 })),
+
+  // Ticia — gothic dirge, low and unhurried, A minor, ~40 BPM, 1.4 s per note
+  ticia: [
+    "A3", "C4", "A3", "B3", "A3", "E4", "D4", "C4", "B3", "A3", "A3",
+  ].map((n) => ({ freq: noteFreq[n], duration: 1.4 })),
 };
 
 // ---------------------------------------------------------------------------

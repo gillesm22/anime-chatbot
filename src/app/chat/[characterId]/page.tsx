@@ -62,6 +62,10 @@ function ChatContent({ characterId }: { characterId: string }) {
   const [currentMilestone, setCurrentMilestone] = useState<string | null>(null);
   const [sceneTransition, setSceneTransition] = useState(false);
 
+  // Days absent at session mount — captured in the greeting effect before
+  // recordVisit resets lastVisit, then read for the first-message greeting context.
+  const sessionDaysAbsentRef = useRef(0);
+
   const { handleSend, handleGift, typingTracker } = useMessageHandler({
     characterId,
     userName: session.userName,
@@ -84,6 +88,7 @@ function ChatContent({ characterId }: { characterId: string }) {
         setShowConfession(true);
       }
     },
+    sessionDaysAbsentRef,
   });
 
   const vnControls = useVNControls({
@@ -128,6 +133,7 @@ function ChatContent({ characterId }: { characterId: string }) {
     if (!greetingShownRef.current && state.historyLoaded && state.messages.length === 0 && session.character) {
       greetingShownRef.current = true;
       const { daysAbsent, newMilestones } = recordVisit(characterId);
+      sessionDaysAbsentRef.current = daysAbsent;
       if (newMilestones.length > 0) {
         session.setMilestoneQueue((prev) => [...prev, ...newMilestones]);
       }
@@ -394,7 +400,7 @@ function ChatContent({ characterId }: { characterId: string }) {
           <div
             style={{
               position: "absolute", bottom: 0, left: 0, right: 0, zIndex: 35,
-              background: "rgba(10,10,16,0.95)", backdropFilter: "blur(14px)",
+              background: "var(--color-surface-alpha, rgba(10,10,16,0.95))", backdropFilter: "blur(14px)",
               borderTop: "1px solid rgba(255,255,255,0.08)", padding: "12px 12px 20px",
               transform: panels.isOpen("scenes") ? "translateY(0)" : "translateY(110%)",
               transition: "transform 0.3s cubic-bezier(0.4, 0, 0.2, 1)",

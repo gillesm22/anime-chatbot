@@ -4,6 +4,7 @@ import { marin } from "./marin";
 import { suzuka } from "./suzuka";
 import { kurisu } from "./kurisu";
 import { merrick } from "./merrick";
+import { ticia } from "./ticia";
 
 export const characters: Record<string, Character> = {
   arisu,
@@ -11,6 +12,7 @@ export const characters: Record<string, Character> = {
   suzuka,
   kurisu,
   merrick,
+  ticia,
 };
 
 export function getCharacter(id: string): Character | undefined {

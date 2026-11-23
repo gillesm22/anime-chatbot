@@ -9,6 +9,7 @@ import {
 } from "@/lib/chat/actions";
 import { streamChat } from "@/lib/api";
 import { formatMemoriesForPrompt, saveMemory } from "@/lib/memory";
+import { updateQuestProgress } from "@/lib/quests";
 import type { Expression } from "@/lib/characters/types";
 import {
   formatAffinityForPrompt,
@@ -104,6 +105,9 @@ interface UseMessageHandlerArgs {
   onSceneChange: (sceneId: SceneId) => void;
   onHexxPhrase: (phrase: string) => void;
   onConfessionCheck: () => void;
+  // Days since the previous visit, captured at session mount (before recordVisit
+  // resets lastVisit to today). Used for the first-message greeting context.
+  sessionDaysAbsentRef: { current: number };
 }
 
 export function useMessageHandler({
@@ -121,6 +125,7 @@ export function useMessageHandler({
   onSceneChange,
   onHexxPhrase,
   onConfessionCheck,
+  sessionDaysAbsentRef,
 }: UseMessageHandlerArgs) {
   const { state, dispatch } = useChat();
   const recentExpressionsRef = useRef<string[]>([]);
@@ -153,7 +158,7 @@ export function useMessageHandler({
       const miniGamePrompt = miniGame ? getMiniGamePrompt(miniGame, getAffinity(characterId).level) : undefined;
       const typingHint = typingTrackerRef.current.getReactionHint();
       const greetingCtx = state.messages.length === 0
-        ? buildGreetingContext(characterId, 0, getAffinity(characterId).streak)
+        ? buildGreetingContext(characterId, sessionDaysAbsentRef.current, getAffinity(characterId).streak)
         : undefined;
       const personalityCtx = getPersonalityContext(characterId) || undefined;
       const hexxMentioned = message.toLowerCase().includes("hexx");
@@ -259,8 +264,9 @@ export function useMessageHandler({
     const validExpr = (exprParts[0] || "happy") as Expression;
     dispatch(receiveResponse(reaction.dialogue, validExpr));
     addAffinity("message_sent", gift.affinityBonus);
+    updateQuestProgress(characterId, "gifts");
     return { gift, reaction };
-  }, [dispatch, addAffinity]);
+  }, [dispatch, addAffinity, characterId]);
 
   return {
     handleSend,

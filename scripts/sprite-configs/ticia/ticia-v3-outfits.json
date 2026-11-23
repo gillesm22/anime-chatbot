@@ -1,0 +1,49 @@
+{
+  "_note": "Ticia V3 full gothic wardrobe. txt2img at locked seed 70004, identity+refined face (red eyeshadow canonical) fixed, bearing tags (chin up, half-lidded, regal) baked into pose slot for uniform demeanor; only OUTFIT_SLOT (index 8) swaps per job (and index 7 pose when a job has a 'pose' field, e.g. back shots). Expand with the sibling node script (OUTFIT_SLOT->job.outfit, pose->index7, appendNegative supported), chunk into 4s, run standalone. Bump seed on 'No output image'. nurse leads with black + white-in-negative (nurse concept pulls white). clown negates face paint. Dropped per user: formal, casual. school-skimpy + cheer-extreme are at in-game extreme spice (see-through/underboob/panties-visible).",
+  "prefix": "ticia-v3",
+  "outputDir": "public/sprites/ticia-regen",
+  "positive": [
+    "(solo:1.5), 1girl, one person,",
+    "white background, simple background, transparent background, png,",
+    "pale skin, porcelain skin, flawless pale skin, smooth even skin,",
+    "long straight black hair, jet black hair, very long hair, hair past waist, straight hair,",
+    "dark brown eyes, intense eyes, piercing gaze, long eyelashes,",
+    "red lips, red lipstick, red eyeshadow, beautiful mature woman, refined elegant face, defined jawline, sophisticated, large alluring eyes, elongated almond eyes, detailed face, detailed beautiful eyes,",
+    "mature female, adult, tall, curvy, large breasts, slender waist, wide hips, thick thighs,",
+    "cowboy shot, looking at viewer, standing, hand on hip, chin up, half-lidded eyes, regal composed,",
+    "OUTFIT_SLOT",
+    "dark nails, black choker,",
+    "masterpiece, best quality, highres, anime style, visual novel sprite, game cg,",
+    "cel shading, clean lineart, sharp focus"
+  ],
+  "negative": [
+    "low quality, worst quality, blurry, deformed, extra fingers, bad anatomy, text, watermark, signature,",
+    "multiple girls, 2girls, multiple characters, split screen, mirror, reflection, duo,",
+    "ugly, duplicate, extra limbs, poorly drawn face, mutation, bad proportions,",
+    "reference sheet, multiple views, character sheet, expression sheet,",
+    "collage, grid, panels, borders, frames,",
+    "blotchy skin, uneven skin tone, patchy skin, discolored skin,",
+    "tan skin, dark skin, brown skin, sun-kissed skin, tanlines,",
+    "brown hair, blonde hair, red hair, pink hair, blue hair, green hair, silver hair, white hair, purple hair,",
+    "blue eyes, green eyes, teal eyes, red eyes, purple eyes, amber eyes, pink eyes,",
+    "child, loli, young, teenager,",
+    "chibi, glasses, headphones,",
+    "male, man, boy"
+  ],
+  "jobs": [
+    { "name": "body-maid",         "seed": 70004, "mode": "txt2img", "outfit": "gothic maid dress, black maid uniform, white lace trim, frilled apron, puffy short sleeves, maid headdress," },
+    { "name": "body-vampire",      "seed": 70004, "mode": "txt2img", "outfit": "gothic vampire, black corset dress, dark red trim, high collar cape, bat motifs, small fangs," },
+    { "name": "body-nurse",        "seed": 70004, "mode": "txt2img", "outfit": "goth nurse, black nurse dress, black and dark red uniform, red cross, nurse cap, short skirt, garter belt,", "appendNegative": "white dress, white uniform, white nurse" },
+    { "name": "body-school",       "seed": 70004, "mode": "txt2img", "outfit": "gothic school uniform, black blazer, black pleated skirt, white shirt, dark red necktie, thigh highs," },
+    { "name": "body-school-skimpy","seed": 70004, "mode": "txt2img", "outfit": "black sailor uniform, open front, front tie crop top, underboob, cleavage, bare midriff, navel, very short black micro skirt, panties visible, loose necktie, thigh highs, skimpy," },
+    { "name": "body-cheerleader",  "seed": 70004, "mode": "txt2img", "outfit": "black gothic cheerleader uniform, dark red trim, sleeveless crop top, pleated skirt, pom poms, thigh highs," },
+    { "name": "body-cheer-extreme","seed": 70004, "mode": "txt2img", "outfit": "see-through cheerleader crop top, transparent black crop top, no bra, nipples through fabric, underboob, bare midriff, navel, cleavage, micro pleated skirt, panties visible, pom poms, thigh highs, skimpy," },
+    { "name": "body-bikini-front", "seed": 70004, "mode": "txt2img", "outfit": "black gothic bikini, black lace trim bikini, string bikini, cleavage, bare midriff, navel," },
+    { "name": "body-bikini-back",  "seed": 70004, "mode": "txt2img", "pose": "cowboy shot, from behind, looking back over shoulder, chin up, ass focus,", "outfit": "black gothic bikini, black string bikini, thong, bare back, thong bikini, lace trim," },
+    { "name": "body-cow",          "seed": 70004, "mode": "txt2img", "outfit": "black and white cow print bikini, cow print pattern, cow horns headband, cowbell choker, underboob, bare midriff, cleavage," },
+    { "name": "body-cowgirl",      "seed": 70004, "mode": "txt2img", "outfit": "black cowgirl outfit, black cowboy hat, black leather vest, denim shorts, western, cleavage," },
+    { "name": "body-demon",        "seed": 70004, "mode": "txt2img", "outfit": "succubus, black leather bikini, small demon horns, bat wings, demon tail, cleavage, underboob, thigh highs," },
+    { "name": "body-clown",        "seed": 70004, "mode": "txt2img", "outfit": "gothic harlequin outfit, black and red harlequin, diamond pattern, ruffled collar, jester hat, elegant,", "appendNegative": "face paint, white face makeup, scary clown, horror, clown nose" },
+    { "name": "body-flamenco",     "seed": 70004, "mode": "txt2img", "outfit": "black flamenco dress, ruffled black gown, red rose, lace, off-shoulder, elegant," }
+  ]
+}

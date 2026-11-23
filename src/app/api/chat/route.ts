@@ -11,18 +11,18 @@ const openai = process.env.OPENAI_API_KEY
   ? new OpenAI({ apiKey: process.env.OPENAI_API_KEY })
   : null;
 
-// Anthropic models to try in order (newest → oldest)
+// Anthropic models to try in order (best → cheapest). Claude is the primary
+// provider — strong at in-character roleplay. Sonnet 5 is intro-priced; Haiku
+// 4.5 is the cheap fallback.
 const CLAUDE_MODELS = [
-  "claude-sonnet-4-6",
+  "claude-sonnet-5",
   "claude-haiku-4-5",
-  "claude-3-5-haiku-20241022",
 ];
 
-// OpenAI models to try in order
+// OpenAI models — last-resort fallback only when no Anthropic key is set.
 const OPENAI_MODELS = [
   "gpt-4o",
   "gpt-4o-mini",
-  "gpt-3.5-turbo",
 ];
 
 // ---------------------------------------------------------------------------
@@ -33,8 +33,10 @@ type StreamResult = {
   iterate: () => AsyncIterable<string>;
 };
 
+type AnthropicSystem = string | Array<{ type: "text"; text: string; cache_control?: { type: "ephemeral" } }>;
+
 async function tryAnthropicStream(
-  systemContent: string,
+  system: AnthropicSystem,
   messages: Array<{ role: "user" | "assistant"; content: string }>,
   maxTokens: number
 ): Promise<StreamResult> {
@@ -47,7 +49,7 @@ async function tryAnthropicStream(
       const response = await anthropic.messages.create({
         model,
         max_tokens: maxTokens,
-        system: systemContent,
+        system,
         messages,
         stream: true,
       });
@@ -126,7 +128,7 @@ export async function POST(request: Request) {
     return new Response(JSON.stringify({ error: "Invalid JSON" }), { status: 400, headers: { "Content-Type": "application/json" } });
   }
 
-  const { message, characterId, userName, memories, responseLength, affinityPrompt, giftContext, heroAppearance, heroClassReaction, crossCharPrompt, miniGamePrompt, typingHint, language, greetingContext, personalityContext, hexxMentioned, discoveryContext } = body;
+  const { message, characterId, userName, memories, responseLength, affinityPrompt, giftContext, heroAppearance, heroClassReaction, crossCharPrompt, miniGamePrompt, typingHint, language, greetingContext, personalityContext, hexxMentioned, discoveryContext, provider } = body;
   const history = Array.isArray(body.history) ? body.history.slice(-50) : [];
 
   if (!message || typeof message !== "string") {
@@ -156,38 +158,41 @@ export async function POST(request: Request) {
 - Never end a message with a question just to keep things going. Let the user drive when they want to.
 - NEVER repeat yourself. Do not say the same idea twice in different words. One clear statement is better than two fuzzy ones.`;
 
+  // Volatile, per-turn context — kept OUT of the cached prefix so the stable
+  // persona above can be served from Anthropic's prompt cache on repeat turns.
+  let dynamicSystem = "";
   if (userName) {
-    systemContent = `The user's name is ${userName}. Use it naturally but not excessively in conversation.\n\n${systemContent}`;
+    dynamicSystem += `The user's name is ${userName}. Use it naturally but not excessively in conversation.`;
   }
   if (memories) {
-    systemContent += `\n\nThings you remember about this person from previous conversations:\n${memories}`;
+    dynamicSystem += `\n\nThings you remember about this person from previous conversations:\n${memories}`;
   }
   if (affinityPrompt) {
-    systemContent += `\n${affinityPrompt}`;
+    dynamicSystem += `\n${affinityPrompt}`;
   }
   if (giftContext) {
-    systemContent += `\n\n${giftContext}`;
+    dynamicSystem += `\n\n${giftContext}`;
   }
   if (heroAppearance) {
-    systemContent += `\n${heroAppearance}`;
+    dynamicSystem += `\n${heroAppearance}`;
   }
   if (heroClassReaction) {
-    systemContent += `\n${heroClassReaction}`;
+    dynamicSystem += `\n${heroClassReaction}`;
   }
   if (crossCharPrompt) {
-    systemContent += `\n\n${crossCharPrompt}`;
+    dynamicSystem += `\n\n${crossCharPrompt}`;
   }
   if (miniGamePrompt) {
-    systemContent += `\n\nSPECIAL MODE - MINI-GAME:\n${miniGamePrompt}`;
+    dynamicSystem += `\n\nSPECIAL MODE - MINI-GAME:\n${miniGamePrompt}`;
   }
   if (typingHint) {
-    systemContent += `\n\nObservation about the user right now: ${typingHint}`;
+    dynamicSystem += `\n\nObservation about the user right now: ${typingHint}`;
   }
   if (greetingContext) {
-    systemContent += `\n\n${greetingContext}`;
+    dynamicSystem += `\n\n${greetingContext}`;
   }
   if (personalityContext) {
-    systemContent += `\n\n${personalityContext}`;
+    dynamicSystem += `\n\n${personalityContext}`;
   }
   if (hexxMentioned) {
     const hexxOpinions: Record<string, string> = {
@@ -198,7 +203,7 @@ export async function POST(request: Request) {
       merrick: "You treat Hexx as a fellow creature of the night and speak to her as an equal. You respect her dark energy and consider her a kindred spirit.",
     };
     const opinion = hexxOpinions[characterId] || hexxOpinions.arisu;
-    systemContent += `\n\n[Hexx the Bat]
+    dynamicSystem += `\n\n[Hexx the Bat]
 The user has a tiny pet bat companion named Hexx who is always nearby. She's a small, chaotic, sassy blood-red bat with big personality. She's loyal to the user but mischievous.
 
 Your opinion of Hexx: ${opinion}
@@ -206,10 +211,10 @@ Your opinion of Hexx: ${opinion}
 The user mentioned Hexx in their message. Acknowledge Hexx naturally in your response. Also include a [hexx:her reaction] tag somewhere in your response — this is what Hexx says/does in reaction. Keep it short (under 10 words), sassy, and in character for a tiny chaotic bat. Examples: [hexx:*preens smugly*], [hexx:hey I heard that!], [hexx:tch, whatever]`;
   }
   if (discoveryContext) {
-    systemContent += `\n\n[Scene Discovery]\n${discoveryContext}`;
+    dynamicSystem += `\n\n[Scene Discovery]\n${discoveryContext}`;
   }
   if (language && language !== "en") {
-    systemContent += `\n\nIMPORTANT: The user prefers to chat in ${language === "fr" ? "French (fr-CA)" : language}. Respond in that language while staying in character.`;
+    dynamicSystem += `\n\nIMPORTANT: The user prefers to chat in ${language === "fr" ? "French (fr-CA)" : language}. Respond in that language while staying in character.`;
   }
 
   systemContent += `\n\n[Scene Changes]
@@ -231,6 +236,18 @@ Only change scenes when it makes narrative sense — you suggest going somewhere
   };
   const maxTokens = maxTokensMap[lengthKey] || 1024;
 
+  // Compose the system prompt for each provider. `systemContent` is now the
+  // stable, cacheable prefix (persona + how-to-talk + scene rules + length);
+  // `dynamicSystem` is the volatile per-turn context.
+  const dynamicText = dynamicSystem.trim();
+  const openaiSystem = dynamicText ? `${systemContent}\n\n${dynamicText}` : systemContent;
+  const anthropicSystem: AnthropicSystem = dynamicText
+    ? [
+        { type: "text", text: systemContent, cache_control: { type: "ephemeral" } },
+        { type: "text", text: dynamicText },
+      ]
+    : [{ type: "text", text: systemContent, cache_control: { type: "ephemeral" } }];
+
   const chatMessages = [
     ...history.map((msg: { role: string; content: string }) => ({
       role: msg.role as "user" | "assistant",
@@ -239,23 +256,29 @@ Only change scenes when it makes narrative sense — you suggest going somewhere
     { role: "user" as const, content: message },
   ];
 
-  // Try providers in order: OpenAI → Anthropic
+  // Provider order: Claude first (best for in-character roleplay), OpenAI as
+  // fallback. An explicit gpt-* provider hint from the client flips the order.
   let streamResult: StreamResult | null = null;
   const errors: string[] = [];
+  const preferOpenAI = typeof provider === "string" && provider.startsWith("gpt");
+  const order: Array<"anthropic" | "openai"> = preferOpenAI
+    ? ["openai", "anthropic"]
+    : ["anthropic", "openai"];
 
-  if (openai) {
-    try {
-      streamResult = await tryOpenAIStream(systemContent, chatMessages, message, maxTokens);
-    } catch (error) {
-      errors.push(`OpenAI: ${error instanceof Error ? error.message : String(error)}`);
-    }
-  }
-
-  if (!streamResult && anthropic) {
-    try {
-      streamResult = await tryAnthropicStream(systemContent, chatMessages, maxTokens);
-    } catch (error) {
-      errors.push(`Claude: ${error instanceof Error ? error.message : String(error)}`);
+  for (const p of order) {
+    if (streamResult) break;
+    if (p === "anthropic" && anthropic) {
+      try {
+        streamResult = await tryAnthropicStream(anthropicSystem, chatMessages, maxTokens);
+      } catch (error) {
+        errors.push(`Claude: ${error instanceof Error ? error.message : String(error)}`);
+      }
+    } else if (p === "openai" && openai) {
+      try {
+        streamResult = await tryOpenAIStream(openaiSystem, chatMessages, message, maxTokens);
+      } catch (error) {
+        errors.push(`OpenAI: ${error instanceof Error ? error.message : String(error)}`);
+      }
     }
   }
 

@@ -106,7 +106,7 @@ function HomeContent() {
   }, [transition]);
 
   return (
-    <div style={{ position: "fixed", inset: 0, overflow: "hidden", background: "#0a0612" }}>
+    <div style={{ position: "fixed", inset: 0, overflow: "hidden", background: "var(--color-bg, #0a0612)" }}>
       {/* Scene: background + parallax + particles + lighting */}
       <HomepageScene />
 
@@ -114,7 +114,7 @@ function HomeContent() {
       <div
         className="absolute top-4 right-4 z-30 flex items-center gap-1.5 px-2 py-1.5 rounded-full"
         style={{
-          background: "rgba(10,6,18,0.6)",
+          background: "var(--color-surface-alpha, rgba(10,6,18,0.6))",
           backdropFilter: "blur(12px)",
           border: "1px solid rgba(255,255,255,0.08)",
         }}
@@ -149,7 +149,7 @@ function HomeContent() {
           className="text-3xl sm:text-4xl md:text-5xl font-light tracking-[0.3em] uppercase bg-clip-text text-transparent mb-1"
           style={{ backgroundImage: "linear-gradient(to right, #f472b6, #e53935, #fb923c, #a78bfa, #7b1fa2)" }}
         >
-          HEXXII
+          LOVE-CHAN
         </h1>
         <p className="text-sm tracking-wide inline-flex items-center justify-center gap-2" style={{ color: "rgba(255,255,255,0.4)" }}>
           <img
@@ -168,7 +168,7 @@ function HomeContent() {
           const classDef = HERO_CLASS_MAP[hero.classId];
           return (
             <div className="inline-flex items-center gap-2 mt-2 px-3 py-1 rounded-full pointer-events-auto" style={{
-              background: "rgba(10,6,18,0.5)",
+              background: "var(--color-surface-alpha, rgba(10,6,18,0.5))",
               border: `1px solid ${classDef.theme.accent}33`,
               fontSize: 11,
               color: classDef.theme.accent,

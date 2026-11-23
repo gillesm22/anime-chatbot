@@ -1,0 +1,183 @@
+{
+  "prefix": "marin-v3",
+  "outputDir": "public/sprites/marin-regen",
+  "negative": [
+    "low quality, worst quality, blurry, deformed, extra fingers, bad anatomy, text, watermark, signature,",
+    "multiple girls, 2girls, multiple characters, split screen, mirror, reflection, duo,",
+    "ugly, duplicate, extra limbs, poorly drawn face, mutation, bad proportions,",
+    "reference sheet, multiple views, character sheet, expression sheet,",
+    "collage, grid, panels, borders, frames,",
+    "props, furniture, background objects,",
+    "pink hair, red hair, silver hair, white hair, blue hair, green hair, purple hair, brown hair,",
+    "pale skin, fair skin, very dark skin,",
+    "blue eyes, green eyes, red eyes, purple eyes, pink eyes,",
+    "close-up, portrait, full body,",
+    "sitting, kneeling,",
+    "background, grey background, gradient background,",
+    "child, loli, young,",
+    "chibi, glasses, headphones,",
+    "male, man, boy"
+  ],
+  "jobs": [
+    { "name": "body-cheer-extreme-55979", "mode": "txt2img", "seed": 55979,
+      "positive": [
+        "(solo:1.5), 1girl, one person,",
+        "white background, simple background, transparent background, png,",
+        "tanned skin, sun-kissed skin, smooth skin,",
+        "long blonde hair, dark roots, gradient hair, wavy hair, gyaru,",
+        "amber eyes, thick eyelashes, eyeshadow,",
+        "pretty face, mature face, detailed face, detailed eyes, confident smile,",
+        "mature female, adult, tall, large breasts, slender waist, curvy, thick thighs,",
+        "cowboy shot, looking at viewer, standing, hand on hip,",
+        "see-through cheerleader crop top, string bikini top, micro pleated skirt, pom poms, panties visible, bare midriff, bare stomach, bare thighs, navel, cleavage, thigh highs, skimpy,",
+        "gold hoop earrings, gold choker, layered necklaces, long nails,",
+        "masterpiece, best quality, highres, anime style, visual novel sprite, game cg,",
+        "cel shading, clean lineart, sharp focus"
+      ]
+    },
+    { "name": "body-cheer-extreme-55980", "mode": "txt2img", "seed": 55980,
+      "positive": [
+        "(solo:1.5), 1girl, one person,",
+        "white background, simple background, transparent background, png,",
+        "tanned skin, sun-kissed skin, smooth skin,",
+        "long blonde hair, dark roots, gradient hair, wavy hair, gyaru,",
+        "amber eyes, thick eyelashes, eyeshadow,",
+        "pretty face, mature face, detailed face, detailed eyes, confident smile,",
+        "mature female, adult, tall, large breasts, slender waist, curvy, thick thighs,",
+        "cowboy shot, looking at viewer, standing, hand on hip,",
+        "see-through cheerleader crop top, string bikini top, micro pleated skirt, pom poms, panties visible, bare midriff, bare stomach, bare thighs, navel, cleavage, thigh highs, skimpy,",
+        "gold hoop earrings, gold choker, layered necklaces, long nails,",
+        "masterpiece, best quality, highres, anime style, visual novel sprite, game cg,",
+        "cel shading, clean lineart, sharp focus"
+      ]
+    },
+    { "name": "body-school-skimpy-55979", "mode": "txt2img", "seed": 55979,
+      "positive": [
+        "(solo:1.5), 1girl, one person,",
+        "white background, simple background, transparent background, png,",
+        "tanned skin, sun-kissed skin, smooth skin,",
+        "long blonde hair, dark roots, gradient hair, wavy hair, gyaru,",
+        "amber eyes, thick eyelashes, eyeshadow,",
+        "pretty face, mature face, detailed face, detailed eyes, confident smile,",
+        "mature female, adult, tall, large breasts, slender waist, curvy, thick thighs,",
+        "cowboy shot, looking at viewer, standing, hand on hip,",
+        "open white shirt, front tie crop top, underboob, cleavage, bare midriff, navel, very short plaid micro skirt, panties visible, bare thighs, loose necktie, thigh highs,",
+        "gold hoop earrings, gold choker, layered necklaces, long nails,",
+        "masterpiece, best quality, highres, anime style, visual novel sprite, game cg,",
+        "cel shading, clean lineart, sharp focus"
+      ]
+    },
+    { "name": "body-school-skimpy-55980", "mode": "txt2img", "seed": 55980,
+      "positive": [
+        "(solo:1.5), 1girl, one person,",
+        "white background, simple background, transparent background, png,",
+        "tanned skin, sun-kissed skin, smooth skin,",
+        "long blonde hair, dark roots, gradient hair, wavy hair, gyaru,",
+        "amber eyes, thick eyelashes, eyeshadow,",
+        "pretty face, mature face, detailed face, detailed eyes, confident smile,",
+        "mature female, adult, tall, large breasts, slender waist, curvy, thick thighs,",
+        "cowboy shot, looking at viewer, standing, hand on hip,",
+        "open white shirt, front tie crop top, underboob, cleavage, bare midriff, navel, very short plaid micro skirt, panties visible, bare thighs, loose necktie, thigh highs,",
+        "gold hoop earrings, gold choker, layered necklaces, long nails,",
+        "masterpiece, best quality, highres, anime style, visual novel sprite, game cg,",
+        "cel shading, clean lineart, sharp focus"
+      ]
+    },
+    { "name": "body-bikini-front-55979", "mode": "txt2img", "seed": 55979,
+      "positive": [
+        "(solo:1.5), 1girl, one person,",
+        "white background, simple background, transparent background, png,",
+        "tanned skin, sun-kissed skin, smooth skin,",
+        "long blonde hair, dark roots, gradient hair, wavy hair, gyaru,",
+        "amber eyes, thick eyelashes, eyeshadow,",
+        "pretty face, mature face, detailed face, detailed eyes, confident smile,",
+        "mature female, adult, tall, large breasts, slender waist, curvy, thick thighs,",
+        "cowboy shot, looking at viewer, standing, hand on hip,",
+        "micro string bikini, white bikini, swimsuit, underboob, bare midriff, bare stomach, bare thighs, navel, cleavage,",
+        "gold hoop earrings, gold choker, layered necklaces, long nails,",
+        "masterpiece, best quality, highres, anime style, visual novel sprite, game cg,",
+        "cel shading, clean lineart, sharp focus"
+      ]
+    },
+    { "name": "body-bikini-front-55980", "mode": "txt2img", "seed": 55980,
+      "positive": [
+        "(solo:1.5), 1girl, one person,",
+        "white background, simple background, transparent background, png,",
+        "tanned skin, sun-kissed skin, smooth skin,",
+        "long blonde hair, dark roots, gradient hair, wavy hair, gyaru,",
+        "amber eyes, thick eyelashes, eyeshadow,",
+        "pretty face, mature face, detailed face, detailed eyes, confident smile,",
+        "mature female, adult, tall, large breasts, slender waist, curvy, thick thighs,",
+        "cowboy shot, looking at viewer, standing, hand on hip,",
+        "micro string bikini, white bikini, swimsuit, underboob, bare midriff, bare stomach, bare thighs, navel, cleavage,",
+        "gold hoop earrings, gold choker, layered necklaces, long nails,",
+        "masterpiece, best quality, highres, anime style, visual novel sprite, game cg,",
+        "cel shading, clean lineart, sharp focus"
+      ]
+    },
+    { "name": "body-cow-55979", "mode": "txt2img", "seed": 55979,
+      "positive": [
+        "(solo:1.5), 1girl, one person,",
+        "white background, simple background, transparent background, png,",
+        "tanned skin, sun-kissed skin, smooth skin,",
+        "long blonde hair, dark roots, gradient hair, wavy hair, gyaru,",
+        "amber eyes, thick eyelashes, eyeshadow,",
+        "pretty face, mature face, detailed face, detailed eyes, confident smile,",
+        "mature female, adult, tall, large breasts, slender waist, curvy, thick thighs,",
+        "cowboy shot, looking at viewer, standing, hand on hip,",
+        "cow print micro bikini, cow pattern, cow horns headband, cowbell choker, underboob, bare midriff, bare stomach, bare thighs, navel, cleavage, maximum skin,",
+        "gold hoop earrings, layered necklaces, long nails,",
+        "masterpiece, best quality, highres, anime style, visual novel sprite, game cg,",
+        "cel shading, clean lineart, sharp focus"
+      ]
+    },
+    { "name": "body-cow-55980", "mode": "txt2img", "seed": 55980,
+      "positive": [
+        "(solo:1.5), 1girl, one person,",
+        "white background, simple background, transparent background, png,",
+        "tanned skin, sun-kissed skin, smooth skin,",
+        "long blonde hair, dark roots, gradient hair, wavy hair, gyaru,",
+        "amber eyes, thick eyelashes, eyeshadow,",
+        "pretty face, mature face, detailed face, detailed eyes, confident smile,",
+        "mature female, adult, tall, large breasts, slender waist, curvy, thick thighs,",
+        "cowboy shot, looking at viewer, standing, hand on hip,",
+        "cow print micro bikini, cow pattern, cow horns headband, cowbell choker, underboob, bare midriff, bare stomach, bare thighs, navel, cleavage, maximum skin,",
+        "gold hoop earrings, layered necklaces, long nails,",
+        "masterpiece, best quality, highres, anime style, visual novel sprite, game cg,",
+        "cel shading, clean lineart, sharp focus"
+      ]
+    },
+    { "name": "body-vampire-55979", "mode": "txt2img", "seed": 55979,
+      "positive": [
+        "(solo:1.5), 1girl, one person,",
+        "white background, simple background, transparent background, png,",
+        "tanned skin, deep tan, sun-kissed skin, dark tan skin, smooth skin,",
+        "long blonde hair, dark roots, gradient hair, wavy hair, gyaru,",
+        "amber eyes, thick eyelashes, eyeshadow,",
+        "pretty face, mature face, detailed face, detailed eyes, confident smile,",
+        "mature female, adult, tall, large breasts, slender waist, curvy, thick thighs,",
+        "cowboy shot, looking at viewer, standing, hand on hip,",
+        "vampire, black micro corset, cleavage, underboob, bare midriff, navel, bat wings, garter belt, thigh highs, small fangs,",
+        "gold hoop earrings, black choker, long nails,",
+        "masterpiece, best quality, highres, anime style, visual novel sprite, game cg,",
+        "cel shading, clean lineart, sharp focus"
+      ]
+    },
+    { "name": "body-vampire-55980", "mode": "txt2img", "seed": 55980,
+      "positive": [
+        "(solo:1.5), 1girl, one person,",
+        "white background, simple background, transparent background, png,",
+        "tanned skin, deep tan, sun-kissed skin, dark tan skin, smooth skin,",
+        "long blonde hair, dark roots, gradient hair, wavy hair, gyaru,",
+        "amber eyes, thick eyelashes, eyeshadow,",
+        "pretty face, mature face, detailed face, detailed eyes, confident smile,",
+        "mature female, adult, tall, large breasts, slender waist, curvy, thick thighs,",
+        "cowboy shot, looking at viewer, standing, hand on hip,",
+        "vampire, black micro corset, cleavage, underboob, bare midriff, navel, bat wings, garter belt, thigh highs, small fangs,",
+        "gold hoop earrings, black choker, long nails,",
+        "masterpiece, best quality, highres, anime style, visual novel sprite, game cg,",
+        "cel shading, clean lineart, sharp focus"
+      ]
+    }
+  ]
+}

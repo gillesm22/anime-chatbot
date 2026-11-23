@@ -232,11 +232,32 @@ function daysAgoLabel(isoDate: string): string {
   return `${days} days ago`;
 }
 
+// Cap on how many memories are injected into a single prompt. The full store
+// still persists (up to MAX_MEMORIES); this only bounds what's sent per turn to
+// keep input tokens/cost down and the model focused.
+const MAX_PROMPT_MEMORIES = 30;
+
 export function formatMemoriesForPrompt(characterId: string): string {
-  const memories = getMemories(characterId);
+  const allMemories = getMemories(characterId); // strength-ordered (strongest first)
   const summaries = getConversationSummaries(characterId);
 
-  if (memories.length === 0 && summaries.length === 0) return "";
+  if (allMemories.length === 0 && summaries.length === 0) return "";
+
+  // Bounded relevance set: the strongest memories plus a few most-recent,
+  // deduped — instead of dumping the entire store every request. When the store
+  // is small (≤ MAX_PROMPT_MEMORIES) this returns everything.
+  const strongest = allMemories.slice(0, MAX_PROMPT_MEMORIES - 8);
+  const recent = [...allMemories]
+    .sort((a, b) => b.timestamp - a.timestamp)
+    .slice(0, 8);
+  const seen = new Set<string>();
+  const memories: MemoryEntry[] = [];
+  for (const m of [...strongest, ...recent]) {
+    if (!seen.has(m.id)) {
+      seen.add(m.id);
+      memories.push(m);
+    }
+  }
 
   const sections: string[] = [
     "You have a deep memory of this person from past conversations:\n",

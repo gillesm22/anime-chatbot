@@ -1,0 +1,99 @@
+{
+ "prefix": "suzuka-v3",
+ "outputDir": "public/sprites/suzuka-regen",
+ "negative": [
+  "low quality, worst quality, blurry, deformed, extra fingers, bad anatomy, text, watermark, signature,",
+  "multiple girls, 2girls, multiple characters, split screen, mirror, reflection, duo,",
+  "ugly, duplicate, extra limbs, poorly drawn face, mutation, bad proportions,",
+  "reference sheet, multiple views, character sheet, expression sheet,",
+  "collage, grid, panels, borders, frames,",
+  "blotchy skin, uneven skin tone, patchy skin, discolored skin,",
+  "purple hair, black hair, blonde hair, red hair, pink hair, blue hair, green hair, silver hair, white hair,",
+  "pale skin, fair skin, very dark skin,",
+  "blue eyes, green eyes, teal eyes, red eyes, purple eyes, amber eyes, pink eyes,",
+  "close-up, portrait, full body,",
+  "sitting, kneeling,",
+  "background, grey background, gradient background,",
+  "child, loli, young,",
+  "chibi, glasses, headphones,",
+  "male, man, boy"
+ ],
+ "jobs": [
+  {
+   "name": "body-cowgirl",
+   "mode": "txt2img",
+   "seed": 90209,
+   "positive": [
+    "(solo:1.5), 1girl, one person,",
+    "white background, simple background, transparent background, png,",
+    "tan skin, tanlines, sun-kissed skin, smooth even skin,",
+    "long brown hair, light brown hair, wavy hair, gyaru,",
+    "brown eyes, gyaru makeup, thick eyelashes, eyeshadow,",
+    "pretty face, cute face, japanese, soft delicate facial features, detailed face, detailed eyes,",
+    "mature female, adult, curvy, medium-large breasts, slender waist, thick thighs,",
+    "cowboy shot, looking at viewer, standing, hand on hip,",
+    "cowgirl, cowboy hat, tied plaid shirt, front tie, underboob, bare midriff, navel, denim micro shorts, panties visible, cowboy boots, thigh highs,",
+    "gold hoop earrings, choker, long nails,",
+    "masterpiece, best quality, highres, anime style, visual novel sprite, game cg,",
+    "cel shading, clean lineart, sharp focus"
+   ]
+  },
+  {
+   "name": "body-vampire",
+   "mode": "txt2img",
+   "seed": 90210,
+   "positive": [
+    "(solo:1.5), 1girl, one person,",
+    "white background, simple background, transparent background, png,",
+    "tan skin, tanlines, sun-kissed skin, smooth even skin,",
+    "long brown hair, light brown hair, wavy hair, gyaru,",
+    "brown eyes, gyaru makeup, thick eyelashes, eyeshadow,",
+    "pretty face, cute face, japanese, soft delicate facial features, detailed face, detailed eyes,",
+    "mature female, adult, curvy, medium-large breasts, slender waist, thick thighs,",
+    "cowboy shot, looking at viewer, standing, hand on hip,",
+    "vampire, black micro corset, cleavage, underboob, bare midriff, navel, bat wings, garter belt, thigh highs, small fangs,",
+    "gold hoop earrings, choker, long nails,",
+    "masterpiece, best quality, highres, anime style, visual novel sprite, game cg,",
+    "cel shading, clean lineart, sharp focus"
+   ]
+  },
+  {
+   "name": "body-demon",
+   "mode": "txt2img",
+   "seed": 90211,
+   "positive": [
+    "(solo:1.5), 1girl, one person,",
+    "white background, simple background, transparent background, png,",
+    "tan skin, tanlines, sun-kissed skin, smooth even skin,",
+    "long brown hair, light brown hair, wavy hair, gyaru,",
+    "brown eyes, gyaru makeup, thick eyelashes, eyeshadow,",
+    "pretty face, cute face, japanese, soft delicate facial features, detailed face, detailed eyes,",
+    "mature female, adult, curvy, medium-large breasts, slender waist, thick thighs,",
+    "cowboy shot, looking at viewer, standing, hand on hip,",
+    "succubus, small demon horns, black micro bikini, cleavage, underboob, bare midriff, bare thighs, navel, demon wings, demon tail, thigh highs,",
+    "gold hoop earrings, choker, long nails,",
+    "masterpiece, best quality, highres, anime style, visual novel sprite, game cg,",
+    "cel shading, clean lineart, sharp focus"
+   ]
+  },
+  {
+   "name": "body-casual",
+   "mode": "txt2img",
+   "seed": 90212,
+   "positive": [
+    "(solo:1.5), 1girl, one person,",
+    "white background, simple background, transparent background, png,",
+    "tan skin, tanlines, sun-kissed skin, smooth even skin,",
+    "long brown hair, light brown hair, wavy hair, gyaru,",
+    "brown eyes, gyaru makeup, thick eyelashes, eyeshadow,",
+    "pretty face, cute face, japanese, soft delicate facial features, detailed face, detailed eyes,",
+    "mature female, adult, curvy, medium-large breasts, slender waist, thick thighs,",
+    "cowboy shot, looking at viewer, standing, hand on hip,",
+    "oversized off-shoulder sweater, bare shoulder, bare thighs, thigh highs, cozy, relaxed,",
+    "gold hoop earrings, choker, long nails,",
+    "masterpiece, best quality, highres, anime style, visual novel sprite, game cg,",
+    "cel shading, clean lineart, sharp focus"
+   ]
+  }
+ ]
+}

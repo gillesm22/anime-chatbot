@@ -22,7 +22,7 @@ self.addEventListener("push", (event) => {
   } catch {
     data = { body: event.data ? event.data.text() : "" };
   }
-  const title = data.title || "HEXXII";
+  const title = data.title || "LOVE-CHAN";
   event.waitUntil(
     self.registration.showNotification(title, {
       body: data.body || "",

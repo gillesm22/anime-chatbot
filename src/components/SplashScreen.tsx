@@ -63,7 +63,7 @@ export function SplashScreen() {
             lineHeight: 1.2,
           }}
         >
-          HEXXII
+          LOVE-CHAN
         </h1>
         <img
           src="/sprites/hexx/neutral.png"

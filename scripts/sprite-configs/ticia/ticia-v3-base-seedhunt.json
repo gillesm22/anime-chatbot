@@ -1,0 +1,43 @@
+{
+  "_note": "Ticia V3 base seed hunt (NEW character, no prior V3). Gothic matriarch, Morticia-inspired: pale porcelain skin, jet-black hair past waist, deep-brown-near-black eyes, red lips. Base dress = gothic lolita per user reference: frilled square neckline, puffy short cap sleeves, corset bodice with criss-cross ribbon lace-up, tiered ruffle A-line skirt. Mature-but-subtle + thicc/elegant body. House-standard framing (cowboy shot, hand on hip) so canvas matches roster. txt2img hunt; user picks the winner -> that seed becomes locked base for expressions (img2img) + full gothic wardrobe. Run standalone in chunks of 4 (no --dry-run chain -> avoids runner kill). If a seed errors 'No output image', bump it.",
+  "prefix": "ticia-v3",
+  "outputDir": "public/sprites/ticia-regen",
+  "positive": [
+    "(solo:1.5), 1girl, one person,",
+    "white background, simple background, transparent background, png,",
+    "pale skin, porcelain skin, flawless pale skin, smooth even skin,",
+    "long straight black hair, jet black hair, very long hair, hair past waist, straight hair,",
+    "dark brown eyes, intense eyes, piercing gaze, long eyelashes,",
+    "red lips, red lipstick, beautiful mature woman, elegant face, pretty face, soft delicate facial features, detailed face, detailed eyes,",
+    "mature female, adult, tall, curvy, large breasts, slender waist, wide hips, thick thighs,",
+    "cowboy shot, looking at viewer, standing, hand on hip,",
+    "black gothic lolita dress, corset, ribbon lace-up bodice, frilled square neckline, puffy short sleeves, layered ruffle skirt, frills,",
+    "dark nails, black choker,",
+    "masterpiece, best quality, highres, anime style, visual novel sprite, game cg,",
+    "cel shading, clean lineart, sharp focus"
+  ],
+  "negative": [
+    "low quality, worst quality, blurry, deformed, extra fingers, bad anatomy, text, watermark, signature,",
+    "multiple girls, 2girls, multiple characters, split screen, mirror, reflection, duo,",
+    "ugly, duplicate, extra limbs, poorly drawn face, mutation, bad proportions,",
+    "reference sheet, multiple views, character sheet, expression sheet,",
+    "collage, grid, panels, borders, frames,",
+    "blotchy skin, uneven skin tone, patchy skin, discolored skin,",
+    "tan skin, dark skin, brown skin, sun-kissed skin, tanlines,",
+    "brown hair, blonde hair, red hair, pink hair, blue hair, green hair, silver hair, white hair, purple hair,",
+    "blue eyes, green eyes, teal eyes, red eyes, purple eyes, amber eyes, pink eyes,",
+    "child, loli, young, teenager,",
+    "chibi, glasses, headphones,",
+    "male, man, boy"
+  ],
+  "jobs": [
+    { "name": "body-neutral-70001", "mode": "txt2img", "seed": 70001 },
+    { "name": "body-neutral-70002", "mode": "txt2img", "seed": 70002 },
+    { "name": "body-neutral-70003", "mode": "txt2img", "seed": 70003 },
+    { "name": "body-neutral-70004", "mode": "txt2img", "seed": 70004 },
+    { "name": "body-neutral-70005", "mode": "txt2img", "seed": 70005 },
+    { "name": "body-neutral-70006", "mode": "txt2img", "seed": 70006 },
+    { "name": "body-neutral-70007", "mode": "txt2img", "seed": 70007 },
+    { "name": "body-neutral-70008", "mode": "txt2img", "seed": 70008 }
+  ]
+}

@@ -18,6 +18,15 @@ import { getMood, updateMood, moodToExpression, saveSessionEndMood, getSessionSt
 import { startAmbientMusic, stopAmbientMusic } from "@/lib/ambient";
 import { startSceneAudio, stopSceneAudio } from "@/lib/sceneSounds";
 import { startIdleTimer, resetIdleTimer, stopHumming } from "@/lib/humming";
+import { updateQuestProgress } from "@/lib/quests";
+
+// Map an affinity event to the daily-quest type it should advance (if any).
+const AFFINITY_TO_QUEST: Partial<Record<AffinityEvent["type"], string>> = {
+  made_her_laugh: "laugh",
+  made_her_flustered: "flustered",
+  headpat: "headpat",
+  message_sent: "messages",
+};
 import { initSaveSystem, saveSnapshot, exportFullBackup } from "@/lib/saveSystem";
 import { haptic } from "@/lib/haptics";
 
@@ -176,6 +185,8 @@ export function useCharacterSession(characterId: string): CharacterSession {
 
   const addAffinity = useCallback((event: AffinityEvent["type"], bonus?: number) => {
     const result = addAffinityPoints(characterId, { type: event }, bonus);
+    const questType = AFFINITY_TO_QUEST[event];
+    if (questType) updateQuestProgress(characterId, questType);
     if (result.newMilestones.length > 0) {
       setMilestoneQueue(prev => [...prev, ...result.newMilestones]);
     }

@@ -1,0 +1,55 @@
+{
+  "prefix": "suzuka-v3",
+  "outputDir": "public/sprites/suzuka-regen",
+  "positive": [
+    "(solo:1.5), 1girl, one person,",
+    "white background, simple background, transparent background, png,",
+    "tan skin, tanlines, sun-kissed skin, smooth even skin,",
+    "long brown hair, light brown hair, wavy hair, gyaru,",
+    "brown eyes, gyaru makeup, thick eyelashes, eyeshadow,",
+    "pretty face, cute face, japanese, soft delicate facial features, detailed face, detailed eyes,",
+    "mature female, adult, curvy, medium-large breasts, slender waist, thick thighs,",
+    "cowboy shot, looking at viewer, standing, hand on hip,",
+    "kogal, school uniform, open blazer, white shirt, loose necktie, plaid pleated micro skirt, bare thighs, loose socks,",
+    "gold hoop earrings, choker, long nails,",
+    "masterpiece, best quality, highres, anime style, visual novel sprite, game cg,",
+    "cel shading, clean lineart, sharp focus"
+  ],
+  "negative": [
+    "low quality, worst quality, blurry, deformed, extra fingers, bad anatomy, text, watermark, signature,",
+    "multiple girls, 2girls, multiple characters, split screen, mirror, reflection, duo,",
+    "ugly, duplicate, extra limbs, poorly drawn face, mutation, bad proportions,",
+    "reference sheet, multiple views, character sheet, expression sheet,",
+    "collage, grid, panels, borders, frames,",
+    "blotchy skin, uneven skin tone, patchy skin, discolored skin,",
+    "purple hair, black hair, blonde hair, red hair, pink hair, blue hair, green hair, silver hair, white hair,",
+    "pale skin, fair skin, very dark skin,",
+    "blue eyes, green eyes, teal eyes, red eyes, purple eyes, amber eyes, pink eyes,",
+    "close-up, portrait, full body,",
+    "sitting, kneeling,",
+    "background, grey background, gradient background,",
+    "child, loli, young,",
+    "chibi, glasses, headphones,",
+    "male, man, boy"
+  ],
+  "jobs": [
+    { "name": "face-happy", "mode": "img2img", "input": "suzuka-base.png", "seed": 91001, "denoise": 0.58, "appendPositive": "happy, big bright smile, sparkling eyes, cheerful", "appendNegative": "tears, teardrop, crying" },
+    { "name": "face-smirk", "mode": "img2img", "input": "suzuka-base.png", "seed": 91002, "denoise": 0.58, "appendPositive": "smirk, confident, one eyebrow raised, half-lidded eyes, sassy", "appendNegative": "tears, teardrop, crying" },
+    { "name": "body-bikini-front", "mode": "txt2img", "seed": 90001,
+      "positive": [
+        "(solo:1.5), 1girl, one person,",
+        "white background, simple background, transparent background, png,",
+        "tan skin, tanlines, bikini tanlines, sun-kissed skin, smooth even skin,",
+        "long brown hair, light brown hair, wavy hair, gyaru,",
+        "brown eyes, gyaru makeup, thick eyelashes, eyeshadow,",
+        "pretty face, cute face, japanese, soft delicate facial features, detailed face, detailed eyes,",
+        "mature female, adult, curvy, medium-large breasts, slender waist, thick thighs,",
+        "cowboy shot, looking at viewer, standing, hand on hip,",
+        "micro string bikini, white bikini, swimsuit, bare midriff, bare stomach, bare thighs, navel, cleavage,",
+        "gold hoop earrings, choker, long nails,",
+        "masterpiece, best quality, highres, anime style, visual novel sprite, game cg,",
+        "cel shading, clean lineart, sharp focus"
+      ]
+    }
+  ]
+}

@@ -12,6 +12,7 @@ const CHARACTERS = [
   { id: "suzuka", name: "Suzuka", color: "#a78bfa" },
   { id: "kurisu", name: "Kurisu", color: "#e53935" },
   { id: "merrick", name: "Merrick", color: "#7b1fa2" },
+  { id: "ticia", name: "Ticia", color: "#666666" },
 ] as const;
 
 type CharacterId = (typeof CHARACTERS)[number]["id"];

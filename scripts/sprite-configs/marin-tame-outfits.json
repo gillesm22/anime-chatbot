@@ -1,0 +1,168 @@
+{
+  "prefix": "marin-v3",
+  "outputDir": "public/sprites/marin-regen",
+  "negative": [
+    "low quality, worst quality, blurry, deformed, extra fingers, bad anatomy, text, watermark, signature,",
+    "multiple girls, 2girls, multiple characters, split screen, mirror, reflection, duo,",
+    "ugly, duplicate, extra limbs, poorly drawn face, mutation, bad proportions,",
+    "reference sheet, multiple views, character sheet, expression sheet,",
+    "collage, grid, panels, borders, frames,",
+    "props, furniture, background objects,",
+    "pink hair, red hair, silver hair, white hair, blue hair, green hair, purple hair, brown hair,",
+    "pale skin, fair skin, very dark skin,",
+    "blue eyes, green eyes, red eyes, purple eyes, pink eyes,",
+    "close-up, portrait, full body,",
+    "sitting, kneeling,",
+    "background, grey background, gradient background,",
+    "child, loli, young,",
+    "chibi, glasses, headphones,",
+    "male, man, boy"
+  ],
+  "jobs": [
+    { "name": "body-casual", "mode": "txt2img", "seed": 55978,
+      "positive": [
+        "(solo:1.5), 1girl, one person,",
+        "white background, simple background, transparent background, png,",
+        "tanned skin, sun-kissed skin, smooth skin,",
+        "long blonde hair, dark roots, gradient hair, wavy hair, gyaru,",
+        "amber eyes, thick eyelashes, eyeshadow,",
+        "pretty face, mature face, detailed face, detailed eyes, confident smile,",
+        "mature female, adult, tall, large breasts, slender waist, curvy, thick thighs,",
+        "cowboy shot, looking at viewer, standing, hand on hip,",
+        "oversized band t-shirt, off-shoulder, bare shoulder, bare thighs, thigh highs, cozy, relaxed,",
+        "gold hoop earrings, gold choker, layered necklaces, long nails,",
+        "masterpiece, best quality, highres, anime style, visual novel sprite, game cg,",
+        "cel shading, clean lineart, sharp focus"
+      ]
+    },
+    { "name": "body-formal", "mode": "txt2img", "seed": 55978,
+      "positive": [
+        "(solo:1.5), 1girl, one person,",
+        "white background, simple background, transparent background, png,",
+        "tanned skin, sun-kissed skin, smooth skin,",
+        "long blonde hair, dark roots, gradient hair, wavy hair, gyaru,",
+        "amber eyes, thick eyelashes, eyeshadow,",
+        "pretty face, mature face, detailed face, detailed eyes, confident smile,",
+        "mature female, adult, tall, large breasts, slender waist, curvy, thick thighs,",
+        "cowboy shot, looking at viewer, standing, hand on hip,",
+        "glamorous gold evening gown, thigh slit, sleeveless, cleavage, elegant, sparkling,",
+        "gold hoop earrings, layered necklaces, long nails,",
+        "masterpiece, best quality, highres, anime style, visual novel sprite, game cg,",
+        "cel shading, clean lineart, sharp focus"
+      ]
+    },
+    { "name": "body-school", "mode": "txt2img", "seed": 55978,
+      "positive": [
+        "(solo:1.5), 1girl, one person,",
+        "white background, simple background, transparent background, png,",
+        "tanned skin, sun-kissed skin, smooth skin,",
+        "long blonde hair, dark roots, gradient hair, wavy hair, gyaru,",
+        "amber eyes, thick eyelashes, eyeshadow,",
+        "pretty face, mature face, detailed face, detailed eyes, confident smile,",
+        "mature female, adult, tall, large breasts, slender waist, curvy, thick thighs,",
+        "cowboy shot, looking at viewer, standing, hand on hip,",
+        "japanese school uniform, white shirt, blue plaid skirt, loose necktie, bare midriff, thigh highs,",
+        "gold hoop earrings, gold choker, layered necklaces, long nails,",
+        "masterpiece, best quality, highres, anime style, visual novel sprite, game cg,",
+        "cel shading, clean lineart, sharp focus"
+      ]
+    },
+    { "name": "body-cheerleader", "mode": "txt2img", "seed": 55978,
+      "positive": [
+        "(solo:1.5), 1girl, one person,",
+        "white background, simple background, transparent background, png,",
+        "tanned skin, sun-kissed skin, smooth skin,",
+        "long blonde hair, dark roots, gradient hair, wavy hair, gyaru,",
+        "amber eyes, thick eyelashes, eyeshadow,",
+        "pretty face, mature face, detailed face, detailed eyes, confident smile,",
+        "mature female, adult, tall, large breasts, slender waist, curvy, thick thighs,",
+        "cowboy shot, looking at viewer, standing, hand on hip,",
+        "cheerleader outfit, crop top, pleated skirt, bare midriff, navel, pom poms, thigh highs,",
+        "gold hoop earrings, gold choker, layered necklaces, long nails,",
+        "masterpiece, best quality, highres, anime style, visual novel sprite, game cg,",
+        "cel shading, clean lineart, sharp focus"
+      ]
+    },
+    { "name": "body-nurse", "mode": "txt2img", "seed": 55978,
+      "positive": [
+        "(solo:1.5), 1girl, one person,",
+        "white background, simple background, transparent background, png,",
+        "tanned skin, sun-kissed skin, smooth skin,",
+        "long blonde hair, dark roots, gradient hair, wavy hair, gyaru,",
+        "amber eyes, thick eyelashes, eyeshadow,",
+        "pretty face, mature face, detailed face, detailed eyes, confident smile,",
+        "mature female, adult, tall, large breasts, slender waist, curvy, thick thighs,",
+        "cowboy shot, looking at viewer, standing, hand on hip,",
+        "nurse outfit, short white nurse dress, nurse cap, red cross, cleavage, bare shoulders, thigh highs,",
+        "gold hoop earrings, gold choker, layered necklaces, long nails,",
+        "masterpiece, best quality, highres, anime style, visual novel sprite, game cg,",
+        "cel shading, clean lineart, sharp focus"
+      ]
+    },
+    { "name": "body-maid", "mode": "txt2img", "seed": 55978,
+      "positive": [
+        "(solo:1.5), 1girl, one person,",
+        "white background, simple background, transparent background, png,",
+        "tanned skin, sun-kissed skin, smooth skin,",
+        "long blonde hair, dark roots, gradient hair, wavy hair, gyaru,",
+        "amber eyes, thick eyelashes, eyeshadow,",
+        "pretty face, mature face, detailed face, detailed eyes, confident smile,",
+        "mature female, adult, tall, large breasts, slender waist, curvy, thick thighs,",
+        "cowboy shot, looking at viewer, standing, hand on hip,",
+        "french maid outfit, black dress, white frilly apron, maid headband, cleavage, thigh high stockings,",
+        "gold hoop earrings, gold choker, long nails,",
+        "masterpiece, best quality, highres, anime style, visual novel sprite, game cg,",
+        "cel shading, clean lineart, sharp focus"
+      ]
+    },
+    { "name": "body-clown", "mode": "txt2img", "seed": 55978,
+      "appendNegative": "face paint, white face makeup, creepy, scary clown, horror",
+      "positive": [
+        "(solo:1.5), 1girl, one person,",
+        "white background, simple background, transparent background, png,",
+        "tanned skin, sun-kissed skin, smooth skin,",
+        "long blonde hair, dark roots, gradient hair, wavy hair, gyaru,",
+        "amber eyes, thick eyelashes, eyeshadow,",
+        "pretty face, mature face, detailed face, detailed eyes, confident smile,",
+        "mature female, adult, tall, large breasts, slender waist, curvy, thick thighs,",
+        "cowboy shot, looking at viewer, standing, hand on hip,",
+        "clown outfit, colorful ruffled collar, pom pom buttons, red clown nose, rainbow striped dress, white gloves,",
+        "gold hoop earrings, long nails,",
+        "masterpiece, best quality, highres, anime style, visual novel sprite, game cg,",
+        "cel shading, clean lineart, sharp focus"
+      ]
+    },
+    { "name": "body-flamenco", "mode": "txt2img", "seed": 55978,
+      "positive": [
+        "(solo:1.5), 1girl, one person,",
+        "white background, simple background, transparent background, png,",
+        "tanned skin, sun-kissed skin, smooth skin,",
+        "long blonde hair, dark roots, gradient hair, wavy hair, gyaru,",
+        "amber eyes, thick eyelashes, eyeshadow,",
+        "pretty face, mature face, detailed face, detailed eyes, confident smile,",
+        "mature female, adult, tall, large breasts, slender waist, curvy, thick thighs,",
+        "cowboy shot, looking at viewer, standing, hand on hip,",
+        "flamenco dancer dress, red ruffled dress, off-shoulder, frills, rose hair ornament, elegant,",
+        "gold hoop earrings, layered necklaces, long nails,",
+        "masterpiece, best quality, highres, anime style, visual novel sprite, game cg,",
+        "cel shading, clean lineart, sharp focus"
+      ]
+    },
+    { "name": "body-back", "mode": "txt2img", "seed": 55978,
+      "positive": [
+        "(solo:1.5), 1girl, one person,",
+        "white background, simple background, transparent background, png,",
+        "tanned skin, sun-kissed skin, smooth skin,",
+        "long blonde hair, dark roots, gradient hair, wavy hair, gyaru,",
+        "amber eyes, thick eyelashes, eyeshadow,",
+        "pretty face, mature face, detailed face, detailed eyes,",
+        "mature female, adult, tall, large breasts, slender waist, curvy, thick thighs,",
+        "cowboy shot, from behind, looking back over shoulder, standing,",
+        "pink crop top, bare back, denim shorts, bare thighs,",
+        "gold hoop earrings, gold choker, long nails,",
+        "masterpiece, best quality, highres, anime style, visual novel sprite, game cg,",
+        "cel shading, clean lineart, sharp focus"
+      ]
+    }
+  ]
+}

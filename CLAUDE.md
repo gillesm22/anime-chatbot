@@ -22,9 +22,13 @@ Web Audio API for sounds/music. PWA via manifest.json + sw.js.
 
 ## Env
 
-Only one required var: `OPENAI_API_KEY` in `.env.local`
+At least one AI provider key in `.env.local`: `ANTHROPIC_API_KEY` (preferred)
+and/or `OPENAI_API_KEY`.
 
-`@anthropic-ai/sdk` is in package.json but unused. Chat API uses OpenAI only.
+Chat API is **dual-provider**: it tries **Claude first** (`claude-sonnet-5` →
+`claude-haiku-4-5`) and falls back to OpenAI (`gpt-4o` → `gpt-4o-mini`). A `gpt-*`
+`provider` hint from the client flips the order. The Anthropic system prompt is
+split into a cached persona prefix (`cache_control`) + volatile per-turn context.
 
 ## Known Issues
 
@@ -50,12 +54,13 @@ Only one required var: `OPENAI_API_KEY` in `.env.local`
 | `/gallery` | Sprite gallery: all expressions + outfits, filtered per character |
 | `/profile` | Player profile: hero class, per-character affinity, total stats |
 | `/settings` | Text speed, sound, response length, AI provider, hero config, export |
-| `/api/chat` | SSE streaming chat (OpenAI). Expression tags parsed mid-stream. 50-msg history cap |
+| `/api/chat` | SSE streaming chat. Dual-provider (Claude-first, OpenAI fallback). Expression/scene/hexx tags parsed mid-stream. 50-msg history cap |
+| `/api/remote/*` | Phone-control ops subsystem (token-gated): run/actions/jobs + web-push. Not player-facing; `/remote` page |
 | `/api/tts` | Edge TTS. Per-character voices. 500-char cap. Returns audio/mpeg |
 | `/api/save` | POST `{ data }` → writes `saves/latest.json` (atomic) + timestamped copy, prunes to 10. Local FS only |
 | `/api/load` | GET → reads `saves/latest.json`; `{ data: null }` if none |
 
-### Key Components (37 total in `src/components/`)
+### Key Components (`src/components/`)
 
 - `CharacterSprite.tsx` · Layered PNG sprite: body + face expression, 350ms crossfade transitions
 - `DialogueBox.tsx` · VN typewriter with per-character TTS, configurable speed
@@ -64,7 +69,7 @@ Only one required var: `OPENAI_API_KEY` in `.env.local`
 - `OutfitCarousel.tsx` · Horizontal outfit picker
 - `ConfessionScene.tsx` · Branching VN confession at Soulmate level
 - `QuestPanel.tsx` · Daily quests with rewards
-- `BottomNav.tsx` · Fixed bottom nav (Chat, Outfits, Gifts, Diary, More)
+- (Navigation is the radial `VNMenu.tsx`, not a bottom nav — the old `BottomNav` was removed)
 - `ChatHistory.tsx` · Scrollable chat history
 - `VNLayout.tsx` · Full-screen VN layout wrapper with header controls
 - `VNMenu.tsx` · Radial fan menu replacing bottom nav (new VN architecture)
@@ -89,7 +94,7 @@ Only one required var: `OPENAI_API_KEY` in `.env.local`
 - `api.ts` · `streamChat()` SSE client, `parseSSEChunk()`
 
 **State & Memory:**
-- `affinity.ts` · 5 levels (Stranger/Acquaintance/Friend/Close Friend/Soulmate at 0/50/150/350/600 pts). Outfit unlocks, milestones, streaks.
+- `affinity.ts` · 10 levels (thresholds 0/30/80/160/280/450/680/1000/1400/2000). Milestones, streaks. Note: all outfits unlock regardless of level.
 - `memory.ts` · 100 entries max, 6 categories (fact/preference/emotion/moment/topic/joke). Fuzzy dedup (60% overlap). 7-day decay.
 - `mood.ts` · 4 moods derived from recent expression history
 - `heroAvatar.ts` · 6 hero classes (knight/mage/rogue/demon/angel/beast) with per-character reactions

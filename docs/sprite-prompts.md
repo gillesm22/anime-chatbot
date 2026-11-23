@@ -6,6 +6,34 @@ Validated on Merrick across 83+ renders at 80%+ solo rate.
 
 ---
 
+## Approved / Final Sprite Versions (retrieval index)
+
+**The approved, curated sprite set per character lives in `regen-3/<char>/`**
+(repo root, NOT `public/sprites/<char>-regen/`, which is the whole unculled
+batch). The picks were chosen in a gallery and applied via
+`scripts/apply-regen-selection.mjs`, which reads the selection record from
+`~/Downloads/regen-3-selection.json` (that Downloads JSON is the "doc" — it's
+outside the repo, which is why it was hard to find; this table replaces the
+need for it). `regen-3/<char>/` files are seed-suffixed per outfit; the base
+neutral is `*-default-*` or `base-*`.
+
+Do NOT trust `ready-final` / `SACRED` filename suffixes in `*-regen/` — those
+are batch renders, not the approved picks.
+
+| Character | Approved base sprite (repo-relative) | Seed | Status |
+|-----------|--------------------------------------|------|--------|
+| Merrick | `regen-3/merrick/base-55960.png` | 55960 | ✅ V3 approved (16-outfit set in `regen-3/merrick/`) |
+| Arisu | `regen-3/arisu/arisu-v3-default-55978.png` | 55978 | ✅ V3 approved (15-outfit set in `regen-3/arisu/`) |
+| Kurisu | `regen-3/kurisu/kurisu-v3-default-55700.png` | 55700 | ✅ V3 approved (8-outfit set in `regen-3/kurisu/`) — the doc's older "needs V3" note is stale |
+| Marin | `public/sprites/marin-regen/body-neutral.png` (55978 base + 0.42 full-image face refine) | 55978 | 🟡 V3 done, staged in `marin-regen/`, NOT yet curated into `regen-3/` or promoted |
+| Suzuka | `public/sprites/suzuka-regen/body-neutral.png` (= body-kogal-jp-90001; Kogal redesign) | 90001 | 🟡 V3 IN PROGRESS — base + 20 outfits staged, expressions pending, HELD. See "Character: Suzuka" section. Old V2 (`nao-regen`, purple/pale/teal) superseded. |
+| Ticia | — none — | — | ❌ no V3 yet (never regenerated) |
+
+Merrick's spicy tier is a separate applied set kept OUTSIDE `regen-3/` in
+`merrick-spicy/` (seed 55700).
+
+---
+
 ## Formula (Locked)
 
 | Setting | Value |
@@ -205,25 +233,54 @@ blue eyes, pink eyes, red eyes
 
 ---
 
-## Character: Suzuka/Nao (Reference — Working)
+## Character: Suzuka (V3 Redesign — IN PROGRESS, staged/held)
 
-**Winning seed:** 44458
-**Script:** `scripts/regen-suzuka.mjs`
+**Locked base seed:** 90001. **Base file:** `public/sprites/suzuka-regen/body-neutral.png`
+(= `body-kogal-jp-90001`). **Configs:** `scripts/sprite-configs/suzuka/` (base-identity,
+outfits-0..4, expressions, confirm).
 
-### Identity Tags
+**Redesign rationale:** old V2 Suzuka (purple hair / pale skin / teal eyes — the
+`nao-regen` set) overlapped Ticia's gothic-pale lane. Redesigned as a **Kogal**
+(schoolgirl gyaru): brown hair + brown eyes + tan, distinct from Marin (blonde
+kuro-gyaru) and Ticia (gothic). Personality unchanged (chaotic-genius). Spice
+tier = **match Marin (max)** — see-through/exposed extremes.
+
+### Identity Tags (V3)
 ```
-pale skin, soft skin,
-dark purple hair, high ponytail, side bangs,
-teal eyes, sharp eyes,
-dark eyeliner, long eyelashes, pretty face, mature face,
-mature female, adult, curvy, thick thighs, slender waist
+tan skin, tanlines, sun-kissed skin, smooth even skin,
+long brown hair, light brown hair, wavy hair, gyaru,
+brown eyes, gyaru makeup, thick eyelashes, eyeshadow,
+pretty face, cute face, japanese, soft delicate facial features, detailed face, detailed eyes,
+mature female, adult, curvy, medium-large breasts, slender waist, thick thighs
+```
+Notes: light-caramel brown hair (user-approved, do not darken). `tanlines` gives
+deliberate bikini-line tan (pops on skin-baring outfits); `japanese` + `cute face`
+keeps her pretty but less Western. `blotchy skin, uneven skin tone, patchy skin`
+in the negative kills the random pale-thigh-patch artifact.
+
+### Default Outfit (Kogal)
+```
+kogal, school uniform, open blazer, white shirt, loose necktie, plaid pleated micro skirt, bare thighs, loose socks
+```
+Accessories (all): `gold hoop earrings, choker, long nails`
+
+### Anti-Identity Negatives
+```
+purple hair, black hair, blonde hair, red hair, pink hair, blue hair, green hair, silver hair, white hair,
+pale skin, fair skin, very dark skin,
+blue eyes, green eyes, teal eyes, red eyes, purple eyes, amber eyes, pink eyes
 ```
 
-### Default Outfit
-```
-cowgirl, tied plaid shirt, crop top, denim short shorts,
-cowboy hat, cowboy boots, choker
-```
+### STATUS (resume here)
+- Base 90001 locked; 2 expressions (happy, smirk) confirmed to hold.
+- **20 outfits generated & staged** in `suzuka-regen/` at `body-<outfit>.png`
+  (Marin-max spice). **Cull/reroll flagged:** `casual` (grey bg, not transparent),
+  `cheer-extreme` + `cheerleader` (garbled text — add `text, lettering` to neg),
+  `cow` (dark edge artifact), `maid` (minor grey bg). All others are keepers.
+- **NEXT:** reroll the flagged outfits → run `scripts/sprite-configs/suzuka/suzuka-v3-expressions.json`
+  (15 expressions) → cull → then staged alongside Marin, HELD until promotion.
+- Outfit list matches the app (OutfitSelector); uses the SAILOR uniform for
+  `school` so it differs from the blazer default.
 
 ---
 
@@ -315,9 +372,72 @@ cheerleader, maid, demon, bikini) reuse the Merrick outfit tag lines.
 
 ---
 
+## Character: Marin (Validated — V3)
+
+**Locked base seed:** 55978 (pure blonde). Seed-hunt spread 44440/44466/55700/
+55710/55901/55978/60123/61111/62222 — 55978 picked for cleanest cowboy-shot.
+**Configs:** `scripts/sprite-configs/marin-*.json` (base-seedhunt, extreme-outfits,
+extreme-reroll, cheer-spicy, tame-outfits, school-reroll, expressions).
+
+### Identity Tags
+```
+tanned skin, sun-kissed skin, smooth skin,
+long blonde hair, dark roots, gradient hair, wavy hair, gyaru,
+amber eyes, thick eyelashes, eyeshadow,
+pretty face, mature face, detailed face, detailed eyes, sharp facial features, freckles,
+mature female, adult, tall, large breasts, slender waist, curvy, thick thighs
+```
+
+Notes:
+- **Hair renders pure blonde** even with `dark roots, gradient hair` present —
+  those tags dilute out (occasional faint pink tip from `gradient hair`). User
+  chose pure blonde; the tags are kept only so outfit/expression seeds match the
+  locked base prompt exactly. `gyaru` alone carries tan + blonde + heavy makeup.
+- **Freckles** were added via the face-detail pass and locked as canonical —
+  put `freckles` in the face slot of every expression/outfit prompt.
+- The `gyaru` tag brings her own dramatic eye makeup; do NOT negate eye makeup
+  (unlike Arisu's anti-bleed set) or you kill her look.
+
+### Default Outfit
+```
+pink crop top, bare midriff, navel, denim shorts
+```
+Accessories (all outfits): `gold hoop earrings, gold choker, layered necklaces, long nails`
+
+### Anti-Identity Negatives
+```
+pink hair, red hair, silver hair, white hair, blue hair, green hair, purple hair, brown hair,
+pale skin, fair skin, very dark skin,
+blue eyes, green eyes, red eyes, purple eyes, pink eyes
+```
+
+### Face-Detail Pass (base + any soft face)
+Head crop box for the 55978 base pose: `(300, 80, 600, 430)`. Prep→img2img
+@ denoise 0.45 (face-focused prompt, `portrait, face focus`)→feather-blend 16px.
+Same pattern fixed `school-skimpy` (box `(300, 70, 610, 430)`). Helper:
+scratchpad `face-detail-pass.py` (prep/merge; box + feather are the tunables).
+
+### Spice Calibration (Marin is the spiciest character)
+Her extreme tier matches the current in-game level: micro/see-through tops,
+transparent skirts, visible panties, thigh highs. Lead outfit slots with
+exposure tags. Key extreme lines (swap into position 9):
+
+| Outfit | Tags |
+|--------|------|
+| Gyaru-extreme | `micro bikini top, white bikini top, underboob, bare midriff, bare stomach, navel, cleavage, denim micro skirt, thigh highs` |
+| Cheer-extreme | `see-through, no bra, nipples, underboob, bare midriff, bare stomach, navel, cleavage, panties visible, transparent cheerleader crop top, wet see-through shirt, micro pleated skirt, see-through skirt, pom poms, thigh highs, skimpy` |
+| School-skimpy | `open white shirt, front tie crop top, underboob, cleavage, bare midriff, navel, very short plaid micro skirt, panties visible, loose necktie, thigh highs` |
+| Nurse-skimpy | `micro nurse dress, unzipped front, cleavage, underboob, bare midriff, red cross, nurse cap, thigh highs` |
+| Cow | `cow print micro bikini, cow pattern, cow horns headband, cowbell choker, underboob, bare midriff, bare thighs, navel, cleavage, maximum skin` |
+| Vampire | `vampire, black micro corset, cleavage, underboob, bare midriff, bat wings, garter belt, thigh highs, small fangs` (add `deep tan, dark tan skin` to skin slot — the `vampire` concept pulls skin pale) |
+| Demon | `succubus, small demon horns, black micro bikini, cleavage, underboob, bare midriff, bare thighs, demon wings, demon tail, thigh highs` |
+
+Dropped from Marin's wardrobe (user call): clown, casual, formal.
+
+---
+
 ## Characters Remaining (Need V3 Prompts)
 
-- **Marin** — tanned gyaru, blonde/black hair, amber eyes, dark skin
 - **Ticia** — gothic contemplative, jet black hair, dark brown eyes, pale skin
 
 Write identity tags following V3 rules: no weights, order-based priority, plain danbooru tags.
@@ -340,6 +460,23 @@ Write identity tags following V3 rules: no weights, order-based priority, plain 
 ---
 
 ## Evolution Log
+
+- **2026-08-07**: Suzuka V3 redesign started (Kogal: brown/tan/tanlines, seed
+  90001) to escape Ticia's gothic-pale lane. Base + 20 outfits staged, held;
+  expressions pending. ComfyUI gotchas hardened: the background *runner* gets
+  killed ~3-4 images in but ComfyUI keeps rendering (partial saves survive);
+  a `--dry-run &&` chain before the real run triggers the kill (run generation
+  standalone); a killed job leaves a server-side cache so re-submitting the same
+  seed+prompt returns "No output image" — always bump to a fresh seed on resume.
+  Chunk big batches into 4s.
+
+- **2026-08-06**: Marin promoted to Validated V3. Base seed 55978 (pure blonde
+  gyaru — dark-roots/gradient tags dilute to blonde, kept only for seed match).
+  Freckles added via face-detail pass and locked canonical (in every face
+  prompt). Full spicy wardrobe generated at in-game exposure level (see-through
+  cheer with nipples-through-fabric, micro/underboob outfits). Face-detail pass
+  reused for base + school-skimpy. `vampire` concept pulls skin pale — add
+  `deep tan` to its skin slot. Dropped clown/casual/formal from her wardrobe.
 
 - **2026-07-30**: Arisu default body locked at seed 55978. Face-detail
   pass validated (head crop → 832x1024 img2img @ 0.45 → feathered blend):
