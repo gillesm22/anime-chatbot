@@ -107,7 +107,7 @@ export function HomepageScene() {
       >
         {/* Background image — loads if available, gradient is fallback */}
         <img
-          src="/backgrounds/bg-plaza.png"
+          src="/backgrounds/bg-starfield.png"
           alt=""
           style={{
             position: "absolute", inset: 0, width: "100%", height: "100%",
@@ -172,6 +172,21 @@ export function HomepageScene() {
           );
         })}
       </div>
+
+      {/* Layer 5: Ground fade — anchors the character lineup to the scene */}
+      <div
+        style={{
+          position: "absolute",
+          left: 0,
+          right: 0,
+          bottom: 0,
+          height: "40%",
+          zIndex: 4,
+          background:
+            "linear-gradient(to top, rgba(10,6,18,0.92) 0%, rgba(10,6,18,0.55) 42%, transparent 100%)",
+          pointerEvents: "none",
+        }}
+      />
     </>
   );
 }

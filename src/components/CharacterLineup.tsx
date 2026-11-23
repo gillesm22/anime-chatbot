@@ -56,8 +56,15 @@ export function CharacterLineup({ onSelect }: CharacterLineupProps) {
             style={{
               position: "relative",
               cursor: "pointer",
-              flex: "0 1 auto",
-              maxWidth: "clamp(100px, 15vw, 180px)",
+              flex: "1 1 0",
+              minWidth: 0,
+              maxWidth: "clamp(90px, 15vw, 180px)",
+              // Equal-height box + bottom alignment gives every sprite a shared
+              // baseline, so they stand level despite differing art crops.
+              height: "clamp(160px, 32vh, 380px)",
+              display: "flex",
+              alignItems: "flex-end",
+              justifyContent: "center",
               transition: "transform 0.3s ease, filter 0.3s ease",
               transform: isHovered ? "scale(1.05) translateY(-8px)" : "scale(1)",
               filter: hoveredId && !isHovered ? "brightness(0.6)" : "brightness(1)",
@@ -88,10 +95,12 @@ export function CharacterLineup({ onSelect }: CharacterLineupProps) {
               alt={character.name}
               draggable={false}
               style={{
-                width: "100%",
+                maxWidth: "100%",
+                maxHeight: "100%",
+                width: "auto",
                 height: "auto",
                 objectFit: "contain",
-                objectPosition: "bottom",
+                objectPosition: "bottom center",
                 animation: `breathe 4s ease-in-out ${i * 0.5}s infinite, idleSway 6s ease-in-out ${i * 0.8}s infinite`,
                 position: "relative",
                 zIndex: 2,
@@ -134,7 +143,7 @@ export function CharacterLineup({ onSelect }: CharacterLineupProps) {
                     textShadow: "0 1px 4px rgba(0,0,0,0.8)",
                     whiteSpace: "nowrap",
                   }}>
-                    Lv.{affinity.level} {affinity.levelName}
+                    Lv.{affinity.level}
                   </span>
                 </motion.div>
               )}

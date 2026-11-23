@@ -5,8 +5,8 @@ import { useEffect, useState, useCallback } from "react";
 import Link from "next/link";
 import { characters } from "@/lib/characters";
 import { startAmbientMusic } from "@/lib/ambient";
-import { canClaimReward, claimReward, type DailyReward } from "@/lib/dailyRewards";
-import { addAffinityPoints } from "@/lib/affinity";
+import { canClaimReward, claimReward, getRewardState, type DailyReward } from "@/lib/dailyRewards";
+import { addAffinityPoints, getAffinity } from "@/lib/affinity";
 import { DailyRewardModal } from "@/components/DailyRewardModal";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { LanguageToggle } from "@/components/LanguageToggle";
@@ -17,6 +17,29 @@ import { AwayNotificationStack } from "@/components/AwayNotificationStack";
 import { HomepageScene } from "@/components/HomepageScene";
 import { CharacterLineup } from "@/components/CharacterLineup";
 import { CharacterTransition } from "@/components/CharacterTransition";
+
+function StatChip({ icon, label, accent }: { icon: string; label: string; accent: string }) {
+  return (
+    <span
+      className="inline-flex items-center gap-1.5 rounded-full"
+      style={{
+        padding: "5px 12px",
+        fontSize: 12,
+        fontWeight: 500,
+        color: "rgba(255,255,255,0.88)",
+        background: "var(--color-surface-alpha, rgba(10,6,18,0.55))",
+        border: `1px solid ${accent}44`,
+        boxShadow: `0 2px 10px rgba(0,0,0,0.3), inset 0 0 12px ${accent}14`,
+        backdropFilter: "blur(10px)",
+        WebkitBackdropFilter: "blur(10px)",
+        whiteSpace: "nowrap",
+      }}
+    >
+      <span style={{ fontSize: 13 }}>{icon}</span>
+      <span>{label}</span>
+    </span>
+  );
+}
 
 function ClientOnly({ children }: { children: React.ReactNode }) {
   const [mounted, setMounted] = useState(false);
@@ -40,6 +63,9 @@ function HomeContent() {
   const [pendingReward, setPendingReward] = useState<{ reward: DailyReward; streak: number } | null>(null);
   const [totalMessages, setTotalMessages] = useState(0);
   const [daysActive, setDaysActive] = useState(0);
+  const [lastCharacterId, setLastCharacterId] = useState<string | null>(null);
+  const [streak, setStreak] = useState(0);
+  const [topAffinity, setTopAffinity] = useState<{ id: string; level: number; levelName: string } | null>(null);
   const [transition, setTransition] = useState<{
     characterId: string;
     accentColor: string;
@@ -59,10 +85,12 @@ function HomeContent() {
     }
   }, []);
 
-  // Stats
+  // Stats + progression surface (last played, streak, top affinity)
   useEffect(() => {
     let totalMsgs = 0;
     const uniqueDays = new Set<string>();
+    let lastChar: string | null = null;
+    let lastTs = 0;
     for (const char of characterList) {
       try {
         const raw = localStorage.getItem(`anime-chatbot-history-${char.id}`);
@@ -70,13 +98,31 @@ function HomeContent() {
           const msgs = JSON.parse(raw);
           totalMsgs += msgs.length;
           for (const msg of msgs) {
-            if (msg.timestamp) uniqueDays.add(new Date(msg.timestamp).toDateString());
+            if (msg.timestamp) {
+              uniqueDays.add(new Date(msg.timestamp).toDateString());
+              const t = new Date(msg.timestamp).getTime();
+              if (t > lastTs) { lastTs = t; lastChar = char.id; }
+            }
           }
         }
       } catch {}
     }
     setTotalMessages(totalMsgs);
     setDaysActive(uniqueDays.size);
+    setLastCharacterId(lastChar);
+
+    // Streak (reflects today's auto-claim, which runs in the effect above).
+    setStreak(getRewardState().currentStreak);
+
+    // Highest-affinity companion, for the progression chip.
+    let best: { id: string; level: number; levelName: string } | null = null;
+    for (const char of characterList) {
+      const a = getAffinity(char.id);
+      if (!best || a.level > best.level) {
+        best = { id: char.id, level: a.level, levelName: a.levelName };
+      }
+    }
+    setTopAffinity(best && best.level > 0 ? best : null);
   }, []);
 
   // Ambient music
@@ -144,14 +190,14 @@ function HomeContent() {
       </div>
 
       {/* Title area — top center */}
-      <div className="absolute top-6 left-0 right-0 z-20 text-center pointer-events-none" style={{ animation: "fadeIn 0.8s ease-out" }}>
+      <div className="absolute top-4 left-4 right-4 sm:top-6 sm:left-0 sm:right-0 z-20 text-left sm:text-center pointer-events-none" style={{ animation: "fadeIn 0.8s ease-out" }}>
         <h1
-          className="text-3xl sm:text-4xl md:text-5xl font-light tracking-[0.3em] uppercase bg-clip-text text-transparent mb-1"
+          className="text-lg sm:text-4xl md:text-5xl font-light tracking-[0.08em] sm:tracking-[0.3em] uppercase bg-clip-text text-transparent mb-1"
           style={{ backgroundImage: "linear-gradient(to right, #f472b6, #e53935, #fb923c, #a78bfa, #7b1fa2)" }}
         >
           LOVE-CHAN
         </h1>
-        <p className="text-sm tracking-wide inline-flex items-center justify-center gap-2" style={{ color: "rgba(255,255,255,0.4)" }}>
+        <p className="text-sm tracking-wide hidden sm:flex items-center justify-center gap-2" style={{ color: "rgba(255,255,255,0.4)" }}>
           <img
             src="/sprites/hexx/neutral.png"
             alt="Hexx"
@@ -167,7 +213,7 @@ function HomeContent() {
           const hero = getHeroConfig();
           const classDef = HERO_CLASS_MAP[hero.classId];
           return (
-            <div className="inline-flex items-center gap-2 mt-2 px-3 py-1 rounded-full pointer-events-auto" style={{
+            <div className="hidden sm:inline-flex items-center gap-2 mt-2 px-3 py-1 rounded-full pointer-events-auto" style={{
               background: "var(--color-surface-alpha, rgba(10,6,18,0.5))",
               border: `1px solid ${classDef.theme.accent}33`,
               fontSize: 11,
@@ -185,12 +231,62 @@ function HomeContent() {
           );
         })()}
 
-        {/* Stats */}
-        {totalMessages > 0 && (
-          <div className="flex items-center justify-center gap-3 mt-2" style={{ fontSize: 11, color: "rgba(255,255,255,0.35)" }}>
-            <span><span style={{ color: "#f472b6" }}>{totalMessages.toLocaleString()}</span> messages</span>
-            <span style={{ opacity: 0.3 }}>·</span>
-            <span><span style={{ color: "#a78bfa" }}>{daysActive}</span> {daysActive === 1 ? "day" : "days"} active</span>
+      </div>
+
+      {/* Progression hub — Continue CTA + stat strip, centered in the middle */}
+      <div
+        className="absolute left-0 right-0 z-[15] flex flex-col items-center gap-3.5 px-4"
+        style={{ top: "43%", transform: "translateY(-50%)", pointerEvents: "none" }}
+      >
+        {lastCharacterId && characters[lastCharacterId] && (() => {
+          const c = characters[lastCharacterId];
+          const a = getAffinity(lastCharacterId);
+          return (
+            <button
+              onClick={(e) => handleCharacterSelect(lastCharacterId, e.currentTarget.getBoundingClientRect())}
+              className="group inline-flex items-center gap-3 rounded-full transition-transform hover:scale-[1.03] active:scale-95"
+              style={{
+                pointerEvents: "auto",
+                padding: "10px 22px 10px 10px",
+                background: `linear-gradient(135deg, ${c.theme.accent}f2, ${c.theme.accent}b0)`,
+                border: `1px solid ${c.theme.accent}`,
+                boxShadow: `0 10px 34px ${c.theme.accent}55, 0 2px 10px rgba(0,0,0,0.45)`,
+                color: "#fff",
+                backdropFilter: "blur(8px)",
+              }}
+            >
+              <img
+                src={`${c.sprite.basePath}/body-neutral.png`}
+                alt={c.name}
+                draggable={false}
+                style={{
+                  width: 46, height: 46, borderRadius: "50%",
+                  objectFit: "cover", objectPosition: "center top",
+                  border: "2px solid rgba(255,255,255,0.55)", flexShrink: 0,
+                  background: "rgba(0,0,0,0.2)",
+                }}
+              />
+              <span className="text-left leading-tight">
+                <span className="block" style={{ fontSize: 10.5, letterSpacing: "0.12em", textTransform: "uppercase", opacity: 0.85 }}>
+                  Continue with
+                </span>
+                <span className="block" style={{ fontSize: 18, fontWeight: 700 }}>{c.name}</span>
+                <span className="block" style={{ fontSize: 11, opacity: 0.92 }}>Lv.{a.level} · pick up where you left off</span>
+              </span>
+              <span className="transition-transform group-hover:translate-x-0.5" style={{ fontSize: 20, marginLeft: 4, marginRight: 4 }}>›</span>
+            </button>
+          );
+        })()}
+
+        {/* Stat strip */}
+        {(streak > 0 || topAffinity || totalMessages > 0) && (
+          <div className="flex flex-wrap items-center justify-center gap-2" style={{ pointerEvents: "auto" }}>
+            {streak > 0 && <StatChip icon="🔥" label={`${streak}-day streak`} accent="#fb923c" />}
+            {topAffinity && characters[topAffinity.id] && (
+              <StatChip icon="♡" label={`Lv.${topAffinity.level} ${characters[topAffinity.id].name}`} accent={characters[topAffinity.id].theme.accent} />
+            )}
+            {totalMessages > 0 && <StatChip icon="💬" label={`${totalMessages.toLocaleString()} messages`} accent="#a78bfa" />}
+            {daysActive > 0 && <StatChip icon="📅" label={`${daysActive} ${daysActive === 1 ? "day" : "days"}`} accent="#f472b6" />}
           </div>
         )}
       </div>

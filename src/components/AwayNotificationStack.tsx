@@ -32,14 +32,13 @@ export function AwayNotificationStack() {
   return (
     <div style={{
       position: "fixed",
-      top: "calc(env(safe-area-inset-top, 0px) + 12px)",
-      left: "50%",
-      transform: "translateX(-50%)",
+      top: "calc(env(safe-area-inset-top, 0px) + 72px)",
+      left: "calc(env(safe-area-inset-left, 0px) + 12px)",
       zIndex: 55,
       display: "flex",
       flexDirection: "column",
       gap: 8,
-      width: "min(92vw, 400px)",
+      width: "min(78vw, 320px)",
       pointerEvents: "auto",
     }}>
       {visible.map((note, i) => (
