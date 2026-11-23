@@ -22,12 +22,17 @@ are batch renders, not the approved picks.
 
 | Character | Approved base sprite (repo-relative) | Seed | Status |
 |-----------|--------------------------------------|------|--------|
-| Merrick | `regen-3/merrick/base-55960.png` | 55960 | ✅ V3 approved (16-outfit set in `regen-3/merrick/`) |
-| Arisu | `regen-3/arisu/arisu-v3-default-55978.png` | 55978 | ✅ V3 approved (15-outfit set in `regen-3/arisu/`) |
-| Kurisu | `regen-3/kurisu/kurisu-v3-default-55700.png` | 55700 | ✅ V3 approved (8-outfit set in `regen-3/kurisu/`) — the doc's older "needs V3" note is stale |
-| Marin | `public/sprites/marin-regen/body-neutral.png` (55978 base + 0.42 full-image face refine) | 55978 | 🟡 V3 done, staged in `marin-regen/`, NOT yet curated into `regen-3/` or promoted |
-| Suzuka | `public/sprites/suzuka-regen/body-neutral.png` (= body-kogal-jp-90001; Kogal redesign) | 90001 | 🟡 V3 IN PROGRESS — base + 20 outfits staged, expressions pending, HELD. See "Character: Suzuka" section. Old V2 (`nao-regen`, purple/pale/teal) superseded. |
-| Ticia | — none — | — | ❌ no V3 yet (never regenerated) |
+> **Expression readiness (2026-11-23 audit) — the Status column was outfit-focused and partly stale.**
+> A shippable V3 character needs base + **15 expression faces** + outfits. Only **Arisu, Marin, Ticia**
+> have all 15 V3 expressions. **Merrick 0/15, Kurisu 0/15, Suzuka 2/15** — those need ComfyUI face gen.
+> Full plan + gotchas: `docs/superpowers/specs/2026-11-23-v3-sprite-upgrade-handoff.md`.
+
+| Merrick | `regen-3/merrick/base-55960.png` | 55960 | ⚠️ base + 16-outfit set approved (`regen-3/merrick/`); **expressions 0/15 — needs ComfyUI gen** |
+| Arisu | `regen-3/arisu/arisu-v3-default-55978.png` | 55978 | ✅ base + 15-outfit set (`regen-3/arisu/`) + **15/15 expressions** (`arisu-regen/arisu-v3-face-*`) — READY to finalize |
+| Kurisu | `regen-3/kurisu/kurisu-v3-default-55700.png` | 55700 | ⚠️ base + 8-outfit set (`regen-3/kurisu/`); **expressions 0/15 — needs ComfyUI gen** |
+| Marin | `public/sprites/marin-regen/body-neutral.png` (55978 base + 0.42 full-image face refine) | 55978 | ✅ base + **15/15 expressions** (`marin-regen/face-*`) + outfit pool; needs outfit pick + finalize |
+| Suzuka | `public/sprites/suzuka-regen/body-neutral.png` (= body-kogal-jp-90001; Kogal redesign) | 90001 | ⚠️ base + 20 outfits staged; **expressions 2/15 — needs 13 more (ComfyUI)**. Old V2 (`nao-regen`, purple/pale/teal) superseded. |
+| Ticia | `public/sprites/ticia-regen/body-neutral.png` | — | ✅ base + **15/15 expressions** (`ticia-regen/face-*`) + outfit pool (30); needs outfit pick + finalize. (Earlier "no V3 yet" note was WRONG.) |
 
 Merrick's spicy tier is a separate applied set kept OUTSIDE `regen-3/` in
 `merrick-spicy/` (seed 55700).
