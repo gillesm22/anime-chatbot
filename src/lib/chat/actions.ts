@@ -10,6 +10,18 @@ export function receiveResponse(content: string, expression: Expression): ChatAc
   return { type: "RECEIVE_RESPONSE", payload: { content, expression } };
 }
 
+export function streamLines(lines: string[], expression: Expression): ChatAction {
+  return { type: "STREAM_LINES", payload: { lines, expression } };
+}
+
+export function finalizeStream(
+  content: string,
+  expression: Expression,
+  lines: string[]
+): ChatAction {
+  return { type: "FINALIZE_STREAM", payload: { content, expression, lines } };
+}
+
 export function lineTyped(): ChatAction {
   return { type: "LINE_TYPED" };
 }

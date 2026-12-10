@@ -43,6 +43,7 @@ export interface SendMessageParams {
   personalityContext?: string;
   hexxMentioned?: boolean;
   discoveryContext?: string;
+  outfitContext?: string;
 }
 
 export async function streamChat(

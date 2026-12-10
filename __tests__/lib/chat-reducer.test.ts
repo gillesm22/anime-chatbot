@@ -91,4 +91,93 @@ describe("chatReducer", () => {
     expect(state.messages).toEqual(messages);
     expect(state.phase).toBe("idle");
   });
+
+  it("STREAM_LINES enters speaking on the first line without adding a message", () => {
+    const waiting: ChatState = {
+      ...INITIAL_CHAT_STATE,
+      phase: "waiting",
+      isStreaming: true,
+      messages: [{ id: "1", role: "user", content: "Hi", timestamp: Date.now() }],
+    };
+    const state = chatReducer(waiting, {
+      type: "STREAM_LINES",
+      payload: { lines: ["First line here."], expression: "happy" },
+    });
+    expect(state.phase).toBe("speaking");
+    expect(state.isStreaming).toBe(true);
+    expect(state.currentLines).toEqual(["First line here."]);
+    expect(state.currentLineIndex).toBe(0);
+    expect(state.isTyping).toBe(true);
+    expect(state.messages).toHaveLength(1); // assistant message not added yet
+  });
+
+  it("STREAM_LINES extends lines but preserves the reader's position", () => {
+    const speaking: ChatState = {
+      ...INITIAL_CHAT_STATE,
+      phase: "speaking",
+      isStreaming: true,
+      currentLines: ["Line one.", "Line two."],
+      currentLineIndex: 1,
+      isTyping: false,
+    };
+    const state = chatReducer(speaking, {
+      type: "STREAM_LINES",
+      payload: { lines: ["Line one.", "Line two.", "Line three."], expression: "happy" },
+    });
+    expect(state.currentLines).toHaveLength(3);
+    expect(state.currentLineIndex).toBe(1); // not reset
+  });
+
+  it("ADVANCE_LINE past the last line holds while still streaming", () => {
+    const speaking: ChatState = {
+      ...INITIAL_CHAT_STATE,
+      phase: "speaking",
+      isStreaming: true,
+      currentLines: ["Only line so far."],
+      currentLineIndex: 0,
+      isTyping: false,
+    };
+    const state = chatReducer(speaking, { type: "ADVANCE_LINE" });
+    expect(state.phase).toBe("speaking"); // does NOT end the turn
+    expect(state.currentLines).toHaveLength(1);
+    expect(state.currentLineIndex).toBe(0);
+  });
+
+  it("FINALIZE_STREAM adds the message and stops streaming, keeping position", () => {
+    const speaking: ChatState = {
+      ...INITIAL_CHAT_STATE,
+      phase: "speaking",
+      isStreaming: true,
+      currentLines: ["Line one.", "Line two."],
+      currentLineIndex: 1,
+      isTyping: false,
+      messages: [{ id: "1", role: "user", content: "Hi", timestamp: Date.now() }],
+    };
+    const state = chatReducer(speaking, {
+      type: "FINALIZE_STREAM",
+      payload: { content: "Line one. Line two.", expression: "happy", lines: ["Line one.", "Line two."] },
+    });
+    expect(state.messages).toHaveLength(2);
+    expect(state.messages[1].role).toBe("assistant");
+    expect(state.isStreaming).toBe(false);
+    expect(state.currentLineIndex).toBe(1); // reader position preserved
+  });
+
+  it("FINALIZE_STREAM on a reply that never streamed behaves like a fresh response", () => {
+    const waiting: ChatState = {
+      ...INITIAL_CHAT_STATE,
+      phase: "waiting",
+      isStreaming: true,
+      messages: [{ id: "1", role: "user", content: "Hi", timestamp: Date.now() }],
+    };
+    const state = chatReducer(waiting, {
+      type: "FINALIZE_STREAM",
+      payload: { content: "Short reply.", expression: "neutral", lines: ["Short reply."] },
+    });
+    expect(state.messages).toHaveLength(2);
+    expect(state.phase).toBe("speaking");
+    expect(state.currentLineIndex).toBe(0);
+    expect(state.isTyping).toBe(true);
+    expect(state.isStreaming).toBe(false);
+  });
 });

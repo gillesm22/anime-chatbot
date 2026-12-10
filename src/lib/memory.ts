@@ -196,20 +196,79 @@ export function saveConversationSummary(
   messageCount: number
 ): void {
   if (typeof window === "undefined") return;
-  const summaries = getConversationSummaries(characterId);
+  const today = new Date().toISOString().slice(0, 10);
   const entry: ConversationSummary = {
-    date: new Date().toISOString().slice(0, 10),
+    date: today,
     summary,
     mood,
     topicsDiscussed: topics,
     emotionalHighlight,
     messageCount,
   };
+  // One running summary per day: replace today's entry if it already exists so
+  // the live extraction keeps it current instead of stacking duplicates.
+  const summaries = getConversationSummaries(characterId).filter((s) => s.date !== today);
   summaries.unshift(entry);
   if (summaries.length > MAX_SUMMARIES) {
     summaries.splice(MAX_SUMMARIES);
   }
   localStorage.setItem(summariesKey(characterId), JSON.stringify(summaries));
+}
+
+// ---------------------------------------------------------------------------
+// Model-driven extraction (the real recall path — replaces regex in the
+// live send pipeline). Best-effort and non-blocking: a cheap server pass
+// (/api/memory) reads the latest exchange and returns durable memories about
+// the user plus a running summary, which we persist via the dedup-aware store.
+// ---------------------------------------------------------------------------
+
+const EXTRACT_CATEGORIES: MemoryEntry["category"][] = [
+  "fact",
+  "preference",
+  "emotion",
+  "moment",
+  "topic",
+  "joke",
+];
+
+export async function extractAndSaveMemory(
+  characterId: string,
+  messages: Array<{ role: "user" | "assistant"; content: string }>,
+  messageCount: number
+): Promise<void> {
+  if (typeof window === "undefined" || messages.length === 0) return;
+  try {
+    const res = await fetch("/api/memory", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ characterId, messages }),
+    });
+    if (!res.ok) return;
+    const data = await res.json();
+
+    for (const m of Array.isArray(data?.memories) ? data.memories : []) {
+      if (
+        m &&
+        typeof m.content === "string" &&
+        EXTRACT_CATEGORIES.includes(m.category)
+      ) {
+        saveMemory(characterId, m.category, m.content, "Remembered from conversation");
+      }
+    }
+
+    if (data?.summary?.text) {
+      saveConversationSummary(
+        characterId,
+        String(data.summary.text),
+        typeof data.summary.mood === "string" ? data.summary.mood : "neutral",
+        Array.isArray(data.summary.topics) ? data.summary.topics : [],
+        typeof data.summary.emotionalHighlight === "string" ? data.summary.emotionalHighlight : "",
+        messageCount
+      );
+    }
+  } catch {
+    // non-fatal — memory extraction is best-effort
+  }
 }
 
 export function getLastSummary(

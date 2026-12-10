@@ -6,6 +6,8 @@ import type { Outfit } from "@/lib/characters/types";
 import { CharacterGlow } from "./CharacterGlow";
 import { useParallax } from "@/lib/parallax";
 import { getExpressionEffect, type ExpressionEffect } from "@/lib/expressionEffects";
+import { useSpriteStyle } from "@/lib/sprites/style";
+import { isOutfitPoseLocked } from "@/lib/sprites/outfits";
 
 function getGlowIntensity(level: number, isTalking: boolean): "low" | "medium" | "high" | "radiant" {
   if (level >= 10) return "radiant";
@@ -36,15 +38,20 @@ export function CharacterSprite({
   onExpressionChange,
 }: CharacterSpriteProps) {
   const parallax = useParallax();
-  const showBack = outfit === "back" || outfit === "bikini-back";
-  const showBikini = outfit === "bikini-back";
-  const showFrontBikini = outfit === "bikini-front";
-  const basePath = character.sprite.basePath;
+  const [spriteStyle] = useSpriteStyle(character.id);
+  const is3d = spriteStyle === "3d";
+  // Every non-default outfit renders one uniform layer: body-{outfit}.png from the
+  // style's base path. The carousel only ever offers outfits whose art exists
+  // (see lib/sprites/outfits), but onError still self-heals to the base body if an
+  // image is missing (e.g. a stale stored selection).
+  const basePath = is3d ? `/sprites/v3/${character.id}` : character.sprite.basePath;
   const hasRealArt = character.id === "arisu" || character.id === "marin" || character.id === "suzuka" || character.id === "kurisu" || character.id === "merrick" || character.id === "ticia";
-  const hasOutfitAssets = character.id === "arisu" || character.id === "marin" || character.id === "suzuka" || character.id === "kurisu" || character.id === "merrick" || character.id === "ticia";
-  const isGenericOutfit = outfit !== "default" && outfit !== "back" && outfit !== "bikini-back" && outfit !== "bikini-front";
   const [outfitError, setOutfitError] = useState(false);
+  const showOutfit = outfit !== "default" && !outfitError;
   const [visibleExpr, setVisibleExpr] = useState<Expression>(expression);
+  // On a pose-locked outfit, the expression head is collaged over the outfit body
+  // (she emotes while dressed). Otherwise the outfit keeps its own neutral face.
+  const headSwap = showOutfit && visibleExpr !== "neutral" && isOutfitPoseLocked(character.id, spriteStyle, outfit);
   const [hearts, setHearts] = useState<number[]>([]);
   const headpatActive = useRef(false);
   const heartIdRef = useRef(0);
@@ -79,7 +86,7 @@ export function CharacterSprite({
 
   useEffect(() => {
     setOutfitError(false);
-  }, [outfit]);
+  }, [outfit, basePath]);
 
   useEffect(() => {
     if (expression !== visibleExpr) {
@@ -139,48 +146,33 @@ export function CharacterSprite({
             ))}
           </div>
         )}
-        {/* Base layer */}
+        {/* Base layer (hidden while a valid outfit render is showing) */}
         <img
           src={getSrc(visibleExpr)}
           alt={character.name}
           className="h-full object-contain object-bottom absolute inset-0"
-          style={{ zIndex: 1, opacity: ((showBack || showFrontBikini) && hasOutfitAssets) || (isGenericOutfit && !outfitError) ? 0 : 1, transition: "opacity 300ms ease" }}
+          style={{ zIndex: 1, opacity: showOutfit ? 0 : 1, transition: "opacity 300ms ease" }}
         />
-        {/* Back view - only for characters with outfit assets */}
-        {hasOutfitAssets && (
+        {/* Outfit layer — one uniform render per non-default outfit, self-heals to base */}
+        {showOutfit && (
           <img
-            src={`${basePath}/body-back.png`}
-            alt={`${character.name} back`}
-            className="h-full object-contain object-bottom absolute inset-0"
-            style={{ zIndex: 3, opacity: showBack && !showBikini ? 1 : 0, transition: "opacity 300ms ease" }}
-          />
-        )}
-        {/* Bikini back - only for characters with outfit assets */}
-        {hasOutfitAssets && (
-          <img
-            src={`${basePath}/body-back-bikini.png`}
-            alt={`${character.name} bikini back`}
-            className="h-full object-contain object-bottom absolute inset-0"
-            style={{ zIndex: 4, opacity: showBikini ? 1 : 0, transition: "opacity 300ms ease" }}
-          />
-        )}
-        {/* Front bikini - only for characters with outfit assets */}
-        {hasOutfitAssets && (
-          <img
-            src={`${basePath}/body-front-bikini.png`}
-            alt={`${character.name} bikini front`}
-            className="h-full object-contain object-bottom absolute inset-0"
-            style={{ zIndex: 5, opacity: showFrontBikini ? 1 : 0, transition: "opacity 300ms ease" }}
-          />
-        )}
-        {/* Generic outfit layer (casual, formal, school, etc.) */}
-        {isGenericOutfit && !outfitError && (
-          <img
+            key={`${basePath}/${outfit}`}
             src={`${basePath}/body-${outfit}.png`}
             alt={`${character.name} ${outfit}`}
             className="h-full object-contain object-bottom absolute inset-0"
             style={{ zIndex: 6, opacity: 1, transition: "opacity 300ms ease" }}
             onError={() => setOutfitError(true)}
+          />
+        )}
+        {/* Head layer — expression collaged over a pose-locked outfit body at the neck */}
+        {headSwap && (
+          <img
+            key={`${basePath}/head-${visibleExpr}`}
+            src={`${basePath}/head-${visibleExpr}.png`}
+            alt=""
+            aria-hidden
+            className="h-full object-contain object-bottom absolute inset-0"
+            style={{ zIndex: 7, opacity: 1 }}
           />
         )}
         {/* Headpat zone */}

@@ -29,12 +29,16 @@ import { BloodBat } from "@/components/BloodBat";
 import { ScreenshotMode } from "@/components/ScreenshotMode";
 import { VoiceToggle } from "@/components/VoiceToggle";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { SpriteStyleToggle } from "@/components/SpriteStyleToggle";
 import { TodoPanel } from "@/components/TodoPanel";
+import { useSpriteStyle, spriteBasePath } from "@/lib/sprites/style";
+import { isOutfitAvailable } from "@/lib/sprites/outfits";
 
 import { getStarters } from "@/lib/conversationStarters";
 import { getEngagementGreeting, getStreakMessage } from "@/lib/engagement";
 import { getSessionStartMood } from "@/lib/mood";
 import { getAffinity, getNextLevelProgress, getTitleForLevel, recordVisit } from "@/lib/affinity";
+import { fetchOpener } from "@/lib/opener";
 import { canConfess, getConfessionScript, markConfessed } from "@/lib/confession";
 import { addDiaryEntry } from "@/lib/diary";
 import { SCENES, type SceneId } from "@/lib/backgrounds";
@@ -88,6 +92,7 @@ function ChatContent({ characterId }: { characterId: string }) {
         setShowConfession(true);
       }
     },
+    outfit: session.outfit,
     sessionDaysAbsentRef,
   });
 
@@ -100,6 +105,16 @@ function ChatContent({ characterId }: { characterId: string }) {
   });
 
   const effects = useExpressionEffects({ currentMood: session.currentMood });
+
+  // Sprite style (2D/3D) drives which outfit set is available. If the current
+  // outfit has no art in the newly-selected style, fall back to default so the
+  // carousel/selection never points at a non-existent render.
+  const [spriteStyle] = useSpriteStyle(characterId);
+  useEffect(() => {
+    if (!isOutfitAvailable(characterId, spriteStyle, session.outfit)) {
+      session.setOutfit("default");
+    }
+  }, [spriteStyle, characterId, session.outfit, session.setOutfit]);
 
   // ── Todo reactions ───────────────────────────────────────────────────────
 
@@ -128,24 +143,53 @@ function ChatContent({ characterId }: { characterId: string }) {
 
   // ── Effects ──────────────────────────────────────────────────────────────
 
-  // Greeting on first visit
+  // Greeting on first visit — she reaches out first (proactive presence). An
+  // instant static greeting is always ready as a fallback, but we race a
+  // generated, context-aware opener (aware of time away, the last conversation,
+  // what she remembers, and her current outfit) that usually wins within a beat.
+  // Whichever resolves first is what she says.
   useEffect(() => {
-    if (!greetingShownRef.current && state.historyLoaded && state.messages.length === 0 && session.character) {
-      greetingShownRef.current = true;
-      const { daysAbsent, newMilestones } = recordVisit(characterId);
-      sessionDaysAbsentRef.current = daysAbsent;
-      if (newMilestones.length > 0) {
-        session.setMilestoneQueue((prev) => [...prev, ...newMilestones]);
-      }
-      const affinityData = getAffinity(characterId);
-      const { mood: startMood } = getSessionStartMood(characterId, daysAbsent, affinityData.streak);
-      if (startMood === "cheerful") dispatch(setExpression("happy"));
-      else if (startMood === "thoughtful") dispatch(setExpression("thinking"));
-      const greeting = getEngagementGreeting(characterId, daysAbsent);
-      const streakMsg = getStreakMessage(affinityData.streak, characterId);
-      const fullGreeting = streakMsg ? `${greeting} ${streakMsg}` : greeting;
-      dispatch(receiveResponse(fullGreeting, daysAbsent >= 4 ? "sad" : "happy"));
+    if (greetingShownRef.current || !state.historyLoaded || state.messages.length !== 0 || !session.character) {
+      return;
     }
+    greetingShownRef.current = true;
+    const { daysAbsent, newMilestones } = recordVisit(characterId);
+    sessionDaysAbsentRef.current = daysAbsent;
+    if (newMilestones.length > 0) {
+      session.setMilestoneQueue((prev) => [...prev, ...newMilestones]);
+    }
+    const affinityData = getAffinity(characterId);
+    const { mood: startMood } = getSessionStartMood(characterId, daysAbsent, affinityData.streak);
+    // Show her "composing" right away so there's life while the opener resolves.
+    dispatch(setExpression(startMood === "thoughtful" ? "thinking" : "happy"));
+    const greeting = getEngagementGreeting(characterId, daysAbsent);
+    const streakMsg = getStreakMessage(affinityData.streak, characterId);
+    const fullGreeting = streakMsg ? `${greeting} ${streakMsg}` : greeting;
+    const expr = daysAbsent >= 4 ? "sad" : "happy";
+
+    let settled = false;
+    const speak = (text: string) => {
+      if (settled) return;
+      settled = true;
+      dispatch(receiveResponse(text, expr));
+    };
+    // Fallback: never leave her silent for more than a beat.
+    const timer = setTimeout(() => speak(fullGreeting), 2600);
+    const controller = new AbortController();
+    fetchOpener(characterId, {
+      daysAbsent,
+      outfit: session.outfit,
+      userName: session.userName,
+      signal: controller.signal,
+    })
+      .then((line) => speak(line ?? fullGreeting))
+      .catch(() => speak(fullGreeting));
+
+    return () => {
+      settled = true;
+      clearTimeout(timer);
+      controller.abort();
+    };
   }, [session.character, state.historyLoaded, state.messages.length, dispatch, characterId, session.setMilestoneQueue]);
 
   // Conversation starters
@@ -270,6 +314,7 @@ function ChatContent({ characterId }: { characterId: string }) {
           </div>
           <VoiceToggle />
           <ThemeToggle />
+          <SpriteStyleToggle characterId={characterId} accent={accent} />
         </>
       }
       headerRight={
@@ -350,10 +395,12 @@ function ChatContent({ characterId }: { characterId: string }) {
           />
           <OutfitCarousel
             characterId={characterId}
-            basePath={character.sprite.basePath}
+            basePath={spriteBasePath(characterId, spriteStyle)}
+            style={spriteStyle}
             accentColor={accent}
             currentOutfit={session.outfit}
             onSelectOutfit={session.setOutfit}
+            level={getAffinity(characterId).level}
             isOpen={panels.isOpen("outfits")}
             onClose={panels.closePanel}
           />

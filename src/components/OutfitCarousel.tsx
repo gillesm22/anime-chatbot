@@ -1,50 +1,35 @@
 import { useRef } from "react";
-import type { Outfit } from "@/lib/characters/types";
-
-const OUTFITS: { id: Outfit; label: string }[] = [
-  { id: "default", label: "Default" },
-  { id: "bikini-front", label: "Bikini" },
-  { id: "bikini-back", label: "Bikini Back" },
-  { id: "casual", label: "Casual" },
-  { id: "formal", label: "Formal" },
-  { id: "school", label: "School" },
-  { id: "school-skimpy", label: "School+" },
-  { id: "cheerleader", label: "Cheer" },
-  { id: "cheer-extreme", label: "Cheer+" },
-  { id: "maid", label: "Maid" },
-  { id: "vampire", label: "Vampire" },
-  { id: "nurse", label: "Nurse" },
-  { id: "cow", label: "Cow" },
-  { id: "cowgirl", label: "Cowgirl" },
-  { id: "demon", label: "Demon" },
-  { id: "clown", label: "Clown" },
-  { id: "flamenco", label: "Flamenco" },
-];
+import type { SpriteStyle } from "@/lib/sprites/style";
+import { availableOutfits, outfitFile, isOutfitUnlocked, outfitUnlockLevel } from "@/lib/sprites/outfits";
 
 export interface OutfitCarouselProps {
   characterId: string;
   basePath: string;
+  style: SpriteStyle;
   accentColor: string;
   currentOutfit: string;
   onSelectOutfit: (outfit: string) => void;
+  /** Current relationship level — outfits above it show locked. */
+  level: number;
   isOpen: boolean;
   onClose: () => void;
 }
 
-const FULL_OUTFIT_CHARS = new Set(["arisu", "marin", "suzuka", "kurisu", "merrick", "ticia"]);
-
 export function OutfitCarousel({
   characterId,
   basePath,
+  style,
   accentColor,
   currentOutfit,
   onSelectOutfit,
+  level,
   isOpen,
   onClose,
 }: OutfitCarouselProps) {
   const scrollRef = useRef<HTMLDivElement>(null);
-  const hasOutfits = FULL_OUTFIT_CHARS.has(characterId);
-  const visibleOutfits = hasOutfits ? OUTFITS : OUTFITS.filter((o) => o.id === "default");
+  // Only ever show outfits that have real art for this character + style.
+  const visibleOutfits = availableOutfits(characterId, style);
+  const onlyDefault = visibleOutfits.length <= 1;
 
   return (
     <>
@@ -133,6 +118,22 @@ export function OutfitCarousel({
           </button>
         </div>
 
+        {/* No-outfits hint (e.g. a character with no 3D wardrobe yet) */}
+        {onlyDefault && (
+          <p
+            style={{
+              fontSize: "11px",
+              color: "var(--color-text-secondary)",
+              margin: "0 0 10px",
+              lineHeight: 1.4,
+            }}
+          >
+            {style === "3d"
+              ? "No 3D outfits yet for this character — switch to 2D for the full wardrobe."
+              : "No outfits available for this character yet."}
+          </p>
+        )}
+
         {/* Scrollable thumbnail row */}
         <div
           ref={scrollRef}
@@ -148,11 +149,13 @@ export function OutfitCarousel({
         >
           {visibleOutfits.map((outfit) => {
             const isActive = outfit.id === currentOutfit;
+            const locked = !isOutfitUnlocked(outfit.id, level);
             return (
               <button
                 key={outfit.id}
                 className={`outfit-thumb${isActive ? " outfit-thumb-active" : ""}`}
-                onClick={() => onSelectOutfit(outfit.id)}
+                onClick={() => { if (!locked) onSelectOutfit(outfit.id); }}
+                aria-disabled={locked}
                 style={{
                   flex: "0 0 auto",
                   width: "60px",
@@ -162,10 +165,10 @@ export function OutfitCarousel({
                   gap: "5px",
                   background: "transparent",
                   border: "none",
-                  cursor: "pointer",
+                  cursor: locked ? "not-allowed" : "pointer",
                   padding: 0,
                 }}
-                title={outfit.label}
+                title={locked ? `Unlocks at Level ${outfitUnlockLevel(outfit.id)}` : outfit.label}
               >
                 {/* Thumbnail card */}
                 <div
@@ -188,7 +191,7 @@ export function OutfitCarousel({
                   }}
                 >
                   <img
-                    src={`${basePath}/body-${outfit.id === "default" ? "neutral" : outfit.id}.png`}
+                    src={`${basePath}/${outfitFile(outfit.id)}`}
                     alt={outfit.label}
                     onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }}
                     style={{
@@ -197,16 +200,39 @@ export function OutfitCarousel({
                       objectFit: "cover",
                       objectPosition: "top center",
                       display: "block",
+                      filter: locked ? "grayscale(1) brightness(0.5)" : "none",
+                      opacity: locked ? 0.7 : 1,
                     }}
                     draggable={false}
                   />
+                  {locked && (
+                    <div
+                      style={{
+                        position: "absolute",
+                        inset: 0,
+                        display: "flex",
+                        flexDirection: "column",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        gap: "2px",
+                        color: "#fff",
+                        textShadow: "0 1px 3px rgba(0,0,0,0.9)",
+                        pointerEvents: "none",
+                      }}
+                    >
+                      <span style={{ fontSize: "16px", lineHeight: 1 }}>🔒</span>
+                      <span style={{ fontSize: "8px", fontWeight: 700, letterSpacing: "0.03em" }}>
+                        Lv.{outfitUnlockLevel(outfit.id)}
+                      </span>
+                    </div>
+                  )}
                 </div>
 
                 {/* Label */}
                 <span
                   style={{
                     fontSize: "8px",
-                    color: isActive ? accentColor : "var(--color-inactive-nav)",
+                    color: locked ? "var(--color-text-secondary)" : isActive ? accentColor : "var(--color-inactive-nav)",
                     fontWeight: isActive ? 600 : 400,
                     letterSpacing: "0.02em",
                     textAlign: "center",

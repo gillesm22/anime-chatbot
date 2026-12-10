@@ -6,9 +6,13 @@ import {
   sendMessage,
   receiveResponse,
   setExpression,
+  streamLines,
+  finalizeStream,
 } from "@/lib/chat/actions";
+import { splitIntoLines } from "@/lib/chat/reducer";
 import { streamChat } from "@/lib/api";
-import { formatMemoriesForPrompt, saveMemory } from "@/lib/memory";
+import { formatMemoriesForPrompt, extractAndSaveMemory } from "@/lib/memory";
+import { outfitContextLine } from "@/lib/sprites/outfits";
 import { updateQuestProgress } from "@/lib/quests";
 import type { Expression } from "@/lib/characters/types";
 import {
@@ -105,6 +109,8 @@ interface UseMessageHandlerArgs {
   onSceneChange: (sceneId: SceneId) => void;
   onHexxPhrase: (phrase: string) => void;
   onConfessionCheck: () => void;
+  // Current outfit — threaded into the character's context so she knows what she's wearing.
+  outfit: string;
   // Days since the previous visit, captured at session mount (before recordVisit
   // resets lastVisit to today). Used for the first-message greeting context.
   sessionDaysAbsentRef: { current: number };
@@ -125,6 +131,7 @@ export function useMessageHandler({
   onSceneChange,
   onHexxPhrase,
   onConfessionCheck,
+  outfit,
   sessionDaysAbsentRef,
 }: UseMessageHandlerArgs) {
   const { state, dispatch } = useChat();
@@ -148,6 +155,7 @@ export function useMessageHandler({
 
       let fullText = "";
       let expression = "neutral" as Expression;
+      let streamedLineCount = 0;
 
       const affinityPrompt = formatAffinityForPrompt(characterId);
       const giftContext = formatGiftContextForPrompt(characterId);
@@ -164,6 +172,7 @@ export function useMessageHandler({
       const hexxMentioned = message.toLowerCase().includes("hexx");
       const discoveryCtx = pendingDiscoveryContext;
       if (discoveryCtx) clearDiscoveryContext();
+      const outfitCtx = outfitContextLine(outfit);
 
       try {
         await streamChat(
@@ -175,6 +184,7 @@ export function useMessageHandler({
             language: (typeof window !== "undefined" ? localStorage.getItem("anime-chatbot-language") : null) ?? "en",
             greetingContext: greetingCtx, personalityContext: personalityCtx,
             hexxMentioned, discoveryContext: discoveryCtx || undefined,
+            outfitContext: outfitCtx,
           },
           (event) => {
             switch (event.type) {
@@ -193,6 +203,15 @@ export function useMessageHandler({
                 const chunk = event.content;
                 if (chunk.length > 3 && fullText.endsWith(chunk)) break;
                 fullText += chunk;
+                // Progressive reveal: push every line except the last (still-growing)
+                // one as soon as it's complete, so the first line starts speaking
+                // without waiting for the whole reply to finish generating.
+                const lines = splitIntoLines(fullText);
+                const stable = lines.slice(0, Math.max(0, lines.length - 1));
+                if (stable.length > streamedLineCount) {
+                  streamedLineCount = stable.length;
+                  dispatch(streamLines(stable, expression));
+                }
                 break;
               }
               case "scene":
@@ -225,13 +244,18 @@ export function useMessageHandler({
         }
       }
 
-      // Memory extraction
-      const newMemories = extractMemoriesFromMessage(message);
-      for (const mem of newMemories) {
-        const category = ["likes", "loves", "dislikes", "favorite"].includes(mem.topic.split(":")[0])
-          ? "preference" as const
-          : "fact" as const;
-        saveMemory(characterId, category, mem.detail, message);
+      // Memory extraction (model-driven, non-blocking): a cheap Haiku pass over
+      // the latest exchange pulls durable facts/preferences/emotions about the
+      // user plus a running summary — replacing the brittle regex extraction.
+      // Skip ultra-short throwaway turns ("ok", "lol") — they rarely carry
+      // anything durable and the summary doesn't need refreshing for them.
+      if (fullText && message.trim().length >= 4) {
+        const exchange = [
+          ...history,
+          { role: "user" as const, content: message },
+          { role: "assistant" as const, content: fullText },
+        ];
+        void extractAndSaveMemory(characterId, exchange, exchange.length);
       }
 
       // Mood tracking
@@ -248,14 +272,15 @@ export function useMessageHandler({
       if (expression === "laugh") addAffinity("made_her_laugh");
       if (expression === "flustered") addAffinity("made_her_flustered");
 
-      dispatch(receiveResponse(fullText || "...", expression));
+      const finalLines = splitIntoLines(fullText || "...");
+      dispatch(finalizeStream(fullText || "...", expression, finalLines));
 
       // Check confession eligibility after response
       onConfessionCheck();
     },
     [dispatch, state.messages, state.phase, characterId, userName, responseLength, aiProvider,
      addAffinity, updateMoodFromExpressions, resetIdle, pendingDiscoveryContext, clearDiscoveryContext,
-     onSceneChange, onHexxPhrase, onConfessionCheck, setUserName]
+     onSceneChange, onHexxPhrase, onConfessionCheck, outfit, setUserName]
   );
 
   const handleGift = useCallback((gift: Gift, reaction: CharacterReaction) => {

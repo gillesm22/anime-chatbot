@@ -14,6 +14,7 @@ import {
   getNextLevelProgress,
 } from "@/lib/affinity";
 import type { AffinityEvent } from "@/lib/affinity";
+import { outfitsUnlockedAtLevel } from "@/lib/sprites/outfits";
 import { getMood, updateMood, moodToExpression, saveSessionEndMood, getSessionStartMood, type Mood } from "@/lib/mood";
 import { startAmbientMusic, stopAmbientMusic } from "@/lib/ambient";
 import { startSceneAudio, stopSceneAudio } from "@/lib/sceneSounds";
@@ -50,8 +51,8 @@ export interface CharacterSession {
     data: ReturnType<typeof getAffinity>;
   };
   handleSave: () => Promise<void>;
-  saveToast: { message: string; type: "save" | "restore" } | null;
-  setSaveToast: React.Dispatch<React.SetStateAction<{ message: string; type: "save" | "restore" } | null>>;
+  saveToast: { message: string; type: "save" | "restore" | "unlock" } | null;
+  setSaveToast: React.Dispatch<React.SetStateAction<{ message: string; type: "save" | "restore" | "unlock" } | null>>;
   resetIdle: () => void;
   userName: string | null;
   setUserName: (name: string) => void;
@@ -89,7 +90,7 @@ export function useCharacterSession(characterId: string): CharacterSession {
   const [levelUpMilestone, setLevelUpMilestone] = useState<{ level: number; levelName: string } | null>(null);
 
   // Save toast
-  const [saveToast, setSaveToast] = useState<{ message: string; type: "save" | "restore" } | null>(null);
+  const [saveToast, setSaveToast] = useState<{ message: string; type: "save" | "restore" | "unlock" } | null>(null);
 
   // User settings
   const [userName, setUserNameState] = useState<string | null>(null);
@@ -193,6 +194,13 @@ export function useCharacterSession(characterId: string): CharacterSession {
     if (result.leveledUp && result.data.level >= 2 && result.data.level <= 4) {
       setLevelUpMilestone({ level: result.data.level, levelName: result.data.levelName });
       haptic.success();
+    }
+    // Closeness grants content: announce any outfits this new level just opened.
+    if (result.leveledUp) {
+      const unlocked = outfitsUnlockedAtLevel(characterId, result.data.level);
+      if (unlocked.length > 0) {
+        setSaveToast({ message: `Unlocked: ${unlocked.map((o) => o.label).join(", ")}`, type: "unlock" });
+      }
     }
     return result;
   }, [characterId]);

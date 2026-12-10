@@ -128,7 +128,7 @@ export async function POST(request: Request) {
     return new Response(JSON.stringify({ error: "Invalid JSON" }), { status: 400, headers: { "Content-Type": "application/json" } });
   }
 
-  const { message, characterId, userName, memories, responseLength, affinityPrompt, giftContext, heroAppearance, heroClassReaction, crossCharPrompt, miniGamePrompt, typingHint, language, greetingContext, personalityContext, hexxMentioned, discoveryContext, provider } = body;
+  const { message, characterId, userName, memories, responseLength, affinityPrompt, giftContext, heroAppearance, heroClassReaction, crossCharPrompt, miniGamePrompt, typingHint, language, greetingContext, personalityContext, hexxMentioned, discoveryContext, outfitContext, provider } = body;
   const history = Array.isArray(body.history) ? body.history.slice(-50) : [];
 
   if (!message || typeof message !== "string") {
@@ -212,6 +212,9 @@ The user mentioned Hexx in their message. Acknowledge Hexx naturally in your res
   }
   if (discoveryContext) {
     dynamicSystem += `\n\n[Scene Discovery]\n${discoveryContext}`;
+  }
+  if (outfitContext) {
+    dynamicSystem += `\n\n[What you're wearing]\n${outfitContext}`;
   }
   if (language && language !== "en") {
     dynamicSystem += `\n\nIMPORTANT: The user prefers to chat in ${language === "fr" ? "French (fr-CA)" : language}. Respond in that language while staying in character.`;

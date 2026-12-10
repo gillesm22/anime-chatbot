@@ -3,15 +3,15 @@ import { useState, useEffect } from "react";
 
 interface SaveToastProps {
   message: string;
-  type: "save" | "restore";
+  type: "save" | "restore" | "unlock";
   onDone: () => void;
 }
 
 export function SaveToast({ message, type, onDone }: SaveToastProps) {
   const [visible, setVisible] = useState(false);
 
-  const color = type === "save" ? "#4ade80" : "#f59e0b";
-  const icon = type === "save" ? "\u2713" : "\u21BA";
+  const color = type === "save" ? "#4ade80" : type === "unlock" ? "#f472b6" : "#f59e0b";
+  const icon = type === "save" ? "\u2713" : type === "unlock" ? "\uD83D\uDD13" : "\u21BA";
 
   useEffect(() => {
     const showTimer = requestAnimationFrame(() => setVisible(true));

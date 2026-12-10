@@ -1,5 +1,7 @@
 "use client";
 
+import { OUTFIT_CATALOG, outfitUnlockLevel } from "@/lib/sprites/outfits";
+
 // ---------------------------------------------------------------------------
 // Types
 // ---------------------------------------------------------------------------
@@ -180,13 +182,12 @@ function computeLevel(points: number): { level: number } {
   return { level };
 }
 
-function computeOutfits(_level: number): string[] {
-  return [
-    "casual", "school", "back", "formal", "cheerleader",
-    "bikini-front", "bikini-back", "maid", "vampire", "nurse", "cowgirl",
-    "school-skimpy", "cheer-extreme", "cheer-extreme-back", "cow", "demon",
-    "clown", "flamenco",
-  ];
+// Outfits earned so far — everything whose unlock level the relationship has
+// reached. Closeness grants content: the spicier looks open at higher levels.
+function computeOutfits(level: number): string[] {
+  return OUTFIT_CATALOG
+    .filter((o) => outfitUnlockLevel(o.id) <= level)
+    .map((o) => o.id);
 }
 
 function checkNewMilestones(data: AffinityData): string[] {

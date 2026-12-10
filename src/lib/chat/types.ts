@@ -17,6 +17,9 @@ export interface ChatState {
   currentLines: string[];
   currentLineIndex: number;
   isTyping: boolean;
+  // True while a reply is still streaming in — keeps the dialogue from ending
+  // if the reader reaches the last line before the rest has arrived.
+  isStreaming: boolean;
   autoAdvance: boolean;
   historyLoaded: boolean;
 }
@@ -28,6 +31,7 @@ export const INITIAL_CHAT_STATE: ChatState = {
   currentLines: [],
   currentLineIndex: 0,
   isTyping: false,
+  isStreaming: false,
   autoAdvance: false,
   historyLoaded: false,
 };
