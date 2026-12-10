@@ -58,6 +58,10 @@ yarn-error.log*
 # superpowers plugin working state
 /.superpowers/
 
+# python bytecode (sprite tooling)
+__pycache__/
+*.pyc
+
 # vercel
 .vercel
 

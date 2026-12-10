@@ -112,17 +112,28 @@ function buildWorkflow(job, positive, negative) {
     positive: ["2", 0],
     negative: ["3", 0],
   };
-  if (job.mode === "img2img") {
+  if (job.mode === "img2img" || job.mode === "inpaint") {
     nodes["8"] = { class_type: "LoadImage", inputs: { image: job.input } };
     nodes["10"] = {
       class_type: "ImageScale",
       inputs: { image: ["8", 0], width: settings.width, height: settings.height, upscale_method: "lanczos", crop: "center" },
     };
     nodes["9"] = { class_type: "VAEEncode", inputs: { pixels: ["10", 0], vae: ["1", 2] } };
-    nodes["5"] = {
-      class_type: "KSampler",
-      inputs: { ...sampler, denoise: job.denoise ?? 0.58, latent_image: ["9", 0] },
-    };
+    if (job.mode === "inpaint") {
+      // Keep the base's head (mask black above the neck), fully repaint the body
+      // below (mask white) at denoise 1.0 so the base garment can't bleed through.
+      nodes["11"] = { class_type: "LoadImageMask", inputs: { image: job.mask, channel: "red" } };
+      nodes["12"] = { class_type: "SetLatentNoiseMask", inputs: { samples: ["9", 0], mask: ["11", 0] } };
+      nodes["5"] = {
+        class_type: "KSampler",
+        inputs: { ...sampler, denoise: job.denoise ?? 1.0, latent_image: ["12", 0] },
+      };
+    } else {
+      nodes["5"] = {
+        class_type: "KSampler",
+        inputs: { ...sampler, denoise: job.denoise ?? 0.58, latent_image: ["9", 0] },
+      };
+    }
   } else {
     nodes["4"] = {
       class_type: "EmptyLatentImage",

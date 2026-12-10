@@ -1,0 +1,300 @@
+{
+  "prefix": "ticia-v3",
+  "outputDir": "public/sprites/ticia-regen",
+  "positive": [
+    "(solo:1.5), 1girl, one person",
+    "white background, simple background, transparent background, png"
+  ],
+  "negative": [
+    "low quality, worst quality, blurry, deformed, extra fingers, bad anatomy, text, watermark, signature",
+    "multiple girls, 2girls, multiple characters, split screen, mirror, reflection, duo",
+    "ugly, duplicate, extra limbs, poorly drawn face, mutation, bad proportions",
+    "reference sheet, multiple views, character sheet, expression sheet",
+    "collage, grid, panels, borders, frames",
+    "props, furniture, background objects",
+    "shadow, cast shadow, drop shadow",
+    "hat, headwear, headdress, cap, bonnet, hood, hair accessory on top",
+    "back view, from behind, facing away, rear view",
+    "close-up, portrait, full body",
+    "sitting, kneeling",
+    "background, grey background, gradient background, colored background",
+    "child, loli, young",
+    "chibi, glasses, headphones",
+    "male, man, boy"
+  ],
+  "jobs": [
+    {
+      "name": "ticia-v3-casual-d72",
+      "mode": "img2img",
+      "input": "ticia-base.png",
+      "denoise": 0.72,
+      "seed": 70301,
+      "positive": [
+        "(solo:1.5), 1girl, one person",
+        "white background, simple background, transparent background, png",
+        "pale skin, porcelain skin, flawless pale skin, smooth even skin",
+        "long straight black hair, jet black hair, very long hair, hair past waist",
+        "dark brown eyes, intense eyes, piercing gaze, long eyelashes",
+        "red lips, red lipstick, refined elegant face, defined jawline, detailed face, detailed beautiful eyes",
+        "mature female, adult, tall, curvy, large breasts, slender waist, wide hips, thick thighs",
+        "cowboy shot, looking at viewer, standing, hands clasped in front, chin up, regal composed",
+        "casual outfit, fitted crop top, high-waisted denim shorts, bare arms",
+        "dark nails, black choker",
+        "masterpiece, best quality, highres, anime style, visual novel sprite, game cg",
+        "cel shading, clean lineart, sharp focus"
+      ]
+    },
+    {
+      "name": "ticia-v3-school-d72",
+      "mode": "img2img",
+      "input": "ticia-base.png",
+      "denoise": 0.72,
+      "seed": 70301,
+      "positive": [
+        "(solo:1.5), 1girl, one person",
+        "white background, simple background, transparent background, png",
+        "pale skin, porcelain skin, flawless pale skin, smooth even skin",
+        "long straight black hair, jet black hair, very long hair, hair past waist",
+        "dark brown eyes, intense eyes, piercing gaze, long eyelashes",
+        "red lips, red lipstick, refined elegant face, defined jawline, detailed face, detailed beautiful eyes",
+        "mature female, adult, tall, curvy, large breasts, slender waist, wide hips, thick thighs",
+        "cowboy shot, looking at viewer, standing, hands clasped in front, chin up, regal composed",
+        "school uniform, sailor uniform, white blouse, blue pleated skirt, red neckerchief",
+        "dark nails, black choker",
+        "masterpiece, best quality, highres, anime style, visual novel sprite, game cg",
+        "cel shading, clean lineart, sharp focus"
+      ]
+    },
+    {
+      "name": "ticia-v3-cheerleader-d72",
+      "mode": "img2img",
+      "input": "ticia-base.png",
+      "denoise": 0.72,
+      "seed": 70301,
+      "positive": [
+        "(solo:1.5), 1girl, one person",
+        "white background, simple background, transparent background, png",
+        "pale skin, porcelain skin, flawless pale skin, smooth even skin",
+        "long straight black hair, jet black hair, very long hair, hair past waist",
+        "dark brown eyes, intense eyes, piercing gaze, long eyelashes",
+        "red lips, red lipstick, refined elegant face, defined jawline, detailed face, detailed beautiful eyes",
+        "mature female, adult, tall, curvy, large breasts, slender waist, wide hips, thick thighs",
+        "cowboy shot, looking at viewer, standing, hands clasped in front, chin up, regal composed",
+        "cheerleader outfit, fitted crop top, pleated cheer skirt, holding pom poms",
+        "dark nails, black choker",
+        "masterpiece, best quality, highres, anime style, visual novel sprite, game cg",
+        "cel shading, clean lineart, sharp focus"
+      ]
+    },
+    {
+      "name": "ticia-v3-nurse-d72",
+      "mode": "img2img",
+      "input": "ticia-base.png",
+      "denoise": 0.72,
+      "seed": 70301,
+      "positive": [
+        "(solo:1.5), 1girl, one person",
+        "white background, simple background, transparent background, png",
+        "pale skin, porcelain skin, flawless pale skin, smooth even skin",
+        "long straight black hair, jet black hair, very long hair, hair past waist",
+        "dark brown eyes, intense eyes, piercing gaze, long eyelashes",
+        "red lips, red lipstick, refined elegant face, defined jawline, detailed face, detailed beautiful eyes",
+        "mature female, adult, tall, curvy, large breasts, slender waist, wide hips, thick thighs",
+        "cowboy shot, looking at viewer, standing, hands clasped in front, chin up, regal composed",
+        "nurse outfit, white nurse dress, short puffy sleeves, red cross emblem",
+        "dark nails, black choker",
+        "masterpiece, best quality, highres, anime style, visual novel sprite, game cg",
+        "cel shading, clean lineart, sharp focus"
+      ]
+    },
+    {
+      "name": "ticia-v3-vampire-d72",
+      "mode": "img2img",
+      "input": "ticia-base.png",
+      "denoise": 0.72,
+      "seed": 70301,
+      "positive": [
+        "(solo:1.5), 1girl, one person",
+        "white background, simple background, transparent background, png",
+        "pale skin, porcelain skin, flawless pale skin, smooth even skin",
+        "long straight black hair, jet black hair, very long hair, hair past waist",
+        "dark brown eyes, intense eyes, piercing gaze, long eyelashes",
+        "red lips, red lipstick, refined elegant face, defined jawline, detailed face, detailed beautiful eyes",
+        "mature female, adult, tall, curvy, large breasts, slender waist, wide hips, thick thighs",
+        "cowboy shot, looking at viewer, standing, hands clasped in front, chin up, regal composed",
+        "gothic vampire dress, black and crimson dress, corset bodice, lace frills",
+        "dark nails, black choker",
+        "masterpiece, best quality, highres, anime style, visual novel sprite, game cg",
+        "cel shading, clean lineart, sharp focus"
+      ]
+    },
+    {
+      "name": "ticia-v3-cowgirl-d72",
+      "mode": "img2img",
+      "input": "ticia-base.png",
+      "denoise": 0.72,
+      "seed": 70301,
+      "positive": [
+        "(solo:1.5), 1girl, one person",
+        "white background, simple background, transparent background, png",
+        "pale skin, porcelain skin, flawless pale skin, smooth even skin",
+        "long straight black hair, jet black hair, very long hair, hair past waist",
+        "dark brown eyes, intense eyes, piercing gaze, long eyelashes",
+        "red lips, red lipstick, refined elegant face, defined jawline, detailed face, detailed beautiful eyes",
+        "mature female, adult, tall, curvy, large breasts, slender waist, wide hips, thick thighs",
+        "cowboy shot, looking at viewer, standing, hands clasped in front, chin up, regal composed",
+        "cowgirl outfit, plaid tied crop shirt, denim short shorts, belt buckle, bare arms",
+        "dark nails, black choker",
+        "masterpiece, best quality, highres, anime style, visual novel sprite, game cg",
+        "cel shading, clean lineart, sharp focus"
+      ]
+    },
+    {
+      "name": "ticia-v3-maid-d72",
+      "mode": "img2img",
+      "input": "ticia-base.png",
+      "denoise": 0.72,
+      "seed": 70301,
+      "positive": [
+        "(solo:1.5), 1girl, one person",
+        "white background, simple background, transparent background, png",
+        "pale skin, porcelain skin, flawless pale skin, smooth even skin",
+        "long straight black hair, jet black hair, very long hair, hair past waist",
+        "dark brown eyes, intense eyes, piercing gaze, long eyelashes",
+        "red lips, red lipstick, refined elegant face, defined jawline, detailed face, detailed beautiful eyes",
+        "mature female, adult, tall, curvy, large breasts, slender waist, wide hips, thick thighs",
+        "cowboy shot, looking at viewer, standing, hands clasped in front, chin up, regal composed",
+        "maid outfit, black dress, white frilled apron, puffy short sleeves, white wrist cuffs",
+        "dark nails, black choker",
+        "masterpiece, best quality, highres, anime style, visual novel sprite, game cg",
+        "cel shading, clean lineart, sharp focus"
+      ]
+    },
+    {
+      "name": "ticia-v3-bikini-front-d72",
+      "mode": "img2img",
+      "input": "ticia-base.png",
+      "denoise": 0.72,
+      "seed": 70301,
+      "positive": [
+        "(solo:1.5), 1girl, one person",
+        "white background, simple background, transparent background, png",
+        "pale skin, porcelain skin, flawless pale skin, smooth even skin",
+        "long straight black hair, jet black hair, very long hair, hair past waist",
+        "dark brown eyes, intense eyes, piercing gaze, long eyelashes",
+        "red lips, red lipstick, refined elegant face, defined jawline, detailed face, detailed beautiful eyes",
+        "mature female, adult, tall, curvy, large breasts, slender waist, wide hips, thick thighs",
+        "cowboy shot, looking at viewer, standing, hands clasped in front, chin up, regal composed",
+        "string bikini, two piece swimsuit, bare shoulders, bare arms, bare midriff, cleavage",
+        "dark nails, black choker",
+        "masterpiece, best quality, highres, anime style, visual novel sprite, game cg",
+        "cel shading, clean lineart, sharp focus"
+      ]
+    },
+    {
+      "name": "ticia-v3-formal-d72",
+      "mode": "img2img",
+      "input": "ticia-base.png",
+      "denoise": 0.72,
+      "seed": 70301,
+      "positive": [
+        "(solo:1.5), 1girl, one person",
+        "white background, simple background, transparent background, png",
+        "pale skin, porcelain skin, flawless pale skin, smooth even skin",
+        "long straight black hair, jet black hair, very long hair, hair past waist",
+        "dark brown eyes, intense eyes, piercing gaze, long eyelashes",
+        "red lips, red lipstick, refined elegant face, defined jawline, detailed face, detailed beautiful eyes",
+        "mature female, adult, tall, curvy, large breasts, slender waist, wide hips, thick thighs",
+        "cowboy shot, looking at viewer, standing, hands clasped in front, chin up, regal composed",
+        "elegant evening gown, off-shoulder dress, bare shoulders, satin formal dress",
+        "dark nails, black choker",
+        "masterpiece, best quality, highres, anime style, visual novel sprite, game cg",
+        "cel shading, clean lineart, sharp focus"
+      ]
+    },
+    {
+      "name": "ticia-v3-school-skimpy-d72",
+      "mode": "img2img",
+      "input": "ticia-base.png",
+      "denoise": 0.72,
+      "seed": 70301,
+      "positive": [
+        "(solo:1.5), 1girl, one person",
+        "white background, simple background, transparent background, png",
+        "pale skin, porcelain skin, flawless pale skin, smooth even skin",
+        "long straight black hair, jet black hair, very long hair, hair past waist",
+        "dark brown eyes, intense eyes, piercing gaze, long eyelashes",
+        "red lips, red lipstick, refined elegant face, defined jawline, detailed face, detailed beautiful eyes",
+        "mature female, adult, tall, curvy, large breasts, slender waist, wide hips, thick thighs",
+        "cowboy shot, looking at viewer, standing, hands clasped in front, chin up, regal composed",
+        "revealing school uniform, cropped tied blouse, bare midriff, micro pleated skirt",
+        "dark nails, black choker",
+        "masterpiece, best quality, highres, anime style, visual novel sprite, game cg",
+        "cel shading, clean lineart, sharp focus"
+      ]
+    },
+    {
+      "name": "ticia-v3-cheer-extreme-d72",
+      "mode": "img2img",
+      "input": "ticia-base.png",
+      "denoise": 0.72,
+      "seed": 70301,
+      "positive": [
+        "(solo:1.5), 1girl, one person",
+        "white background, simple background, transparent background, png",
+        "pale skin, porcelain skin, flawless pale skin, smooth even skin",
+        "long straight black hair, jet black hair, very long hair, hair past waist",
+        "dark brown eyes, intense eyes, piercing gaze, long eyelashes",
+        "red lips, red lipstick, refined elegant face, defined jawline, detailed face, detailed beautiful eyes",
+        "mature female, adult, tall, curvy, large breasts, slender waist, wide hips, thick thighs",
+        "cowboy shot, looking at viewer, standing, hands clasped in front, chin up, regal composed",
+        "skimpy cheerleader outfit, sleeveless crop top, bare midriff, micro cheer skirt, holding pom poms",
+        "dark nails, black choker",
+        "masterpiece, best quality, highres, anime style, visual novel sprite, game cg",
+        "cel shading, clean lineart, sharp focus"
+      ]
+    },
+    {
+      "name": "ticia-v3-cow-d72",
+      "mode": "img2img",
+      "input": "ticia-base.png",
+      "denoise": 0.72,
+      "seed": 70301,
+      "positive": [
+        "(solo:1.5), 1girl, one person",
+        "white background, simple background, transparent background, png",
+        "pale skin, porcelain skin, flawless pale skin, smooth even skin",
+        "long straight black hair, jet black hair, very long hair, hair past waist",
+        "dark brown eyes, intense eyes, piercing gaze, long eyelashes",
+        "red lips, red lipstick, refined elegant face, defined jawline, detailed face, detailed beautiful eyes",
+        "mature female, adult, tall, curvy, large breasts, slender waist, wide hips, thick thighs",
+        "cowboy shot, looking at viewer, standing, hands clasped in front, chin up, regal composed",
+        "cow print bikini, black and white cow pattern, bare shoulders, bare arms, bare midriff",
+        "dark nails, black choker",
+        "masterpiece, best quality, highres, anime style, visual novel sprite, game cg",
+        "cel shading, clean lineart, sharp focus"
+      ]
+    },
+    {
+      "name": "ticia-v3-demon-d72",
+      "mode": "img2img",
+      "input": "ticia-base.png",
+      "denoise": 0.72,
+      "seed": 70301,
+      "positive": [
+        "(solo:1.5), 1girl, one person",
+        "white background, simple background, transparent background, png",
+        "pale skin, porcelain skin, flawless pale skin, smooth even skin",
+        "long straight black hair, jet black hair, very long hair, hair past waist",
+        "dark brown eyes, intense eyes, piercing gaze, long eyelashes",
+        "red lips, red lipstick, refined elegant face, defined jawline, detailed face, detailed beautiful eyes",
+        "mature female, adult, tall, curvy, large breasts, slender waist, wide hips, thick thighs",
+        "cowboy shot, looking at viewer, standing, hands clasped in front, chin up, regal composed",
+        "succubus outfit, strapless black mini dress, bare shoulders, bare arms, small bat wings",
+        "dark nails, black choker",
+        "masterpiece, best quality, highres, anime style, visual novel sprite, game cg",
+        "cel shading, clean lineart, sharp focus"
+      ]
+    }
+  ]
+}

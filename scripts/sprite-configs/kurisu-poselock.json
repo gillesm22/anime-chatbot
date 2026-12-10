@@ -1,0 +1,307 @@
+{
+  "prefix": "kurisu-v3",
+  "outputDir": "public/sprites/kurisu-regen",
+  "positive": [
+    "(solo:1.5), 1girl, one person",
+    "white background, simple background, transparent background, png"
+  ],
+  "negative": [
+    "low quality, worst quality, blurry, deformed, extra fingers, bad anatomy, text, watermark, signature",
+    "multiple girls, 2girls, multiple characters, split screen, mirror, reflection, duo",
+    "ugly, duplicate, extra limbs, poorly drawn face, mutation, bad proportions",
+    "reference sheet, multiple views, character sheet, expression sheet",
+    "collage, grid, panels, borders, frames",
+    "props, furniture, background objects",
+    "shadow, cast shadow, drop shadow",
+    "hat, headwear, headdress, cap, bonnet, hood, hair accessory on top",
+    "back view, from behind, facing away, rear view",
+    "close-up, portrait, full body",
+    "sitting, kneeling",
+    "background, grey background, gradient background, colored background",
+    "child, loli, young",
+    "chibi, glasses, headphones",
+    "male, man, boy"
+  ],
+  "jobs": [
+    {
+      "name": "kurisu-v3-casual-d72",
+      "mode": "img2img",
+      "input": "kurisu-newbase.png",
+      "denoise": 0.72,
+      "seed": 55700,
+      "positive": [
+        "(solo:1.5), 1girl, one person",
+        "white background, simple background, transparent background, png",
+        "fair skin, smooth skin",
+        "long chestnut auburn hair, wavy hair, hair between eyes",
+        "blue violet eyes, long eyelashes",
+        "pretty face, mature face, detailed face, detailed eyes",
+        "mature female, adult, slender, medium breasts, slender waist",
+        "cowboy shot, looking at viewer, standing",
+        "casual outfit, fitted crop top, high-waisted denim shorts, bare arms",
+        "masterpiece, best quality, highres, anime style, visual novel sprite, game cg",
+        "cel shading, clean lineart, sharp focus"
+      ]
+    },
+    {
+      "name": "kurisu-v3-school-d72",
+      "mode": "img2img",
+      "input": "kurisu-newbase.png",
+      "denoise": 0.72,
+      "seed": 55700,
+      "positive": [
+        "(solo:1.5), 1girl, one person",
+        "white background, simple background, transparent background, png",
+        "fair skin, smooth skin",
+        "long chestnut auburn hair, wavy hair, hair between eyes",
+        "blue violet eyes, long eyelashes",
+        "pretty face, mature face, detailed face, detailed eyes",
+        "mature female, adult, slender, medium breasts, slender waist",
+        "cowboy shot, looking at viewer, standing",
+        "school uniform, sailor uniform, white blouse, blue pleated skirt, red neckerchief",
+        "masterpiece, best quality, highres, anime style, visual novel sprite, game cg",
+        "cel shading, clean lineart, sharp focus"
+      ]
+    },
+    {
+      "name": "kurisu-v3-cheerleader-d72",
+      "mode": "img2img",
+      "input": "kurisu-newbase.png",
+      "denoise": 0.72,
+      "seed": 55700,
+      "positive": [
+        "(solo:1.5), 1girl, one person",
+        "white background, simple background, transparent background, png",
+        "fair skin, smooth skin",
+        "long chestnut auburn hair, wavy hair, hair between eyes",
+        "blue violet eyes, long eyelashes",
+        "pretty face, mature face, detailed face, detailed eyes",
+        "mature female, adult, slender, medium breasts, slender waist",
+        "cowboy shot, looking at viewer, standing",
+        "cheerleader outfit, fitted crop top, pleated cheer skirt, holding pom poms",
+        "masterpiece, best quality, highres, anime style, visual novel sprite, game cg",
+        "cel shading, clean lineart, sharp focus"
+      ]
+    },
+    {
+      "name": "kurisu-v3-nurse-d72",
+      "mode": "img2img",
+      "input": "kurisu-newbase.png",
+      "denoise": 0.72,
+      "seed": 55700,
+      "positive": [
+        "(solo:1.5), 1girl, one person",
+        "white background, simple background, transparent background, png",
+        "fair skin, smooth skin",
+        "long chestnut auburn hair, wavy hair, hair between eyes",
+        "blue violet eyes, long eyelashes",
+        "pretty face, mature face, detailed face, detailed eyes",
+        "mature female, adult, slender, medium breasts, slender waist",
+        "cowboy shot, looking at viewer, standing",
+        "nurse outfit, white nurse dress, short puffy sleeves, red cross emblem",
+        "masterpiece, best quality, highres, anime style, visual novel sprite, game cg",
+        "cel shading, clean lineart, sharp focus"
+      ]
+    },
+    {
+      "name": "kurisu-v3-vampire-d72",
+      "mode": "img2img",
+      "input": "kurisu-newbase.png",
+      "denoise": 0.72,
+      "seed": 55700,
+      "positive": [
+        "(solo:1.5), 1girl, one person",
+        "white background, simple background, transparent background, png",
+        "fair skin, smooth skin",
+        "long chestnut auburn hair, wavy hair, hair between eyes",
+        "blue violet eyes, long eyelashes",
+        "pretty face, mature face, detailed face, detailed eyes",
+        "mature female, adult, slender, medium breasts, slender waist",
+        "cowboy shot, looking at viewer, standing",
+        "gothic vampire dress, black and crimson dress, corset bodice, lace frills",
+        "masterpiece, best quality, highres, anime style, visual novel sprite, game cg",
+        "cel shading, clean lineart, sharp focus"
+      ]
+    },
+    {
+      "name": "kurisu-v3-cowgirl-d72",
+      "mode": "img2img",
+      "input": "kurisu-newbase.png",
+      "denoise": 0.72,
+      "seed": 55700,
+      "positive": [
+        "(solo:1.5), 1girl, one person",
+        "white background, simple background, transparent background, png",
+        "fair skin, smooth skin",
+        "long chestnut auburn hair, wavy hair, hair between eyes",
+        "blue violet eyes, long eyelashes",
+        "pretty face, mature face, detailed face, detailed eyes",
+        "mature female, adult, slender, medium breasts, slender waist",
+        "cowboy shot, looking at viewer, standing",
+        "cowgirl outfit, plaid tied crop shirt, denim short shorts, belt buckle, bare arms",
+        "masterpiece, best quality, highres, anime style, visual novel sprite, game cg",
+        "cel shading, clean lineart, sharp focus"
+      ]
+    },
+    {
+      "name": "kurisu-v3-maid-d72",
+      "mode": "img2img",
+      "input": "kurisu-newbase.png",
+      "denoise": 0.72,
+      "seed": 55700,
+      "positive": [
+        "(solo:1.5), 1girl, one person",
+        "white background, simple background, transparent background, png",
+        "fair skin, smooth skin",
+        "long chestnut auburn hair, wavy hair, hair between eyes",
+        "blue violet eyes, long eyelashes",
+        "pretty face, mature face, detailed face, detailed eyes",
+        "mature female, adult, slender, medium breasts, slender waist",
+        "cowboy shot, looking at viewer, standing",
+        "maid outfit, black dress, white frilled apron, puffy short sleeves, white wrist cuffs",
+        "masterpiece, best quality, highres, anime style, visual novel sprite, game cg",
+        "cel shading, clean lineart, sharp focus"
+      ]
+    },
+    {
+      "name": "kurisu-v3-bikini-front-d72",
+      "mode": "img2img",
+      "input": "kurisu-newbase.png",
+      "denoise": 0.72,
+      "seed": 55700,
+      "positive": [
+        "(solo:1.5), 1girl, one person",
+        "white background, simple background, transparent background, png",
+        "fair skin, smooth skin",
+        "long chestnut auburn hair, wavy hair, hair between eyes",
+        "blue violet eyes, long eyelashes",
+        "pretty face, mature face, detailed face, detailed eyes",
+        "mature female, adult, slender, medium breasts, slender waist",
+        "cowboy shot, looking at viewer, standing",
+        "string bikini, two piece swimsuit, bare shoulders, bare arms, bare midriff, cleavage",
+        "masterpiece, best quality, highres, anime style, visual novel sprite, game cg",
+        "cel shading, clean lineart, sharp focus"
+      ]
+    },
+    {
+      "name": "kurisu-v3-formal-d72",
+      "mode": "img2img",
+      "input": "kurisu-newbase.png",
+      "denoise": 0.72,
+      "seed": 55700,
+      "positive": [
+        "(solo:1.5), 1girl, one person",
+        "white background, simple background, transparent background, png",
+        "fair skin, smooth skin",
+        "long chestnut auburn hair, wavy hair, hair between eyes",
+        "blue violet eyes, long eyelashes",
+        "pretty face, mature face, detailed face, detailed eyes",
+        "mature female, adult, slender, medium breasts, slender waist",
+        "cowboy shot, looking at viewer, standing",
+        "elegant evening gown, off-shoulder dress, bare shoulders, satin formal dress",
+        "masterpiece, best quality, highres, anime style, visual novel sprite, game cg",
+        "cel shading, clean lineart, sharp focus"
+      ]
+    },
+    {
+      "name": "kurisu-v3-school-skimpy-d72",
+      "mode": "img2img",
+      "input": "kurisu-newbase.png",
+      "denoise": 0.72,
+      "seed": 55700,
+      "positive": [
+        "(solo:1.5), 1girl, one person",
+        "white background, simple background, transparent background, png",
+        "fair skin, smooth skin",
+        "long chestnut auburn hair, wavy hair, hair between eyes",
+        "blue violet eyes, long eyelashes",
+        "pretty face, mature face, detailed face, detailed eyes",
+        "mature female, adult, slender, medium breasts, slender waist",
+        "cowboy shot, looking at viewer, standing",
+        "revealing school uniform, cropped tied blouse, bare midriff, micro pleated skirt",
+        "masterpiece, best quality, highres, anime style, visual novel sprite, game cg",
+        "cel shading, clean lineart, sharp focus"
+      ]
+    },
+    {
+      "name": "kurisu-v3-cheer-extreme-d72",
+      "mode": "img2img",
+      "input": "kurisu-newbase.png",
+      "denoise": 0.72,
+      "seed": 55700,
+      "positive": [
+        "(solo:1.5), 1girl, one person",
+        "white background, simple background, transparent background, png",
+        "fair skin, smooth skin",
+        "long chestnut auburn hair, wavy hair, hair between eyes",
+        "blue violet eyes, long eyelashes",
+        "pretty face, mature face, detailed face, detailed eyes",
+        "mature female, adult, slender, medium breasts, slender waist",
+        "cowboy shot, looking at viewer, standing",
+        "skimpy cheerleader outfit, sleeveless crop top, bare midriff, micro cheer skirt, holding pom poms",
+        "masterpiece, best quality, highres, anime style, visual novel sprite, game cg",
+        "cel shading, clean lineart, sharp focus"
+      ]
+    },
+    {
+      "name": "kurisu-v3-cow-d72",
+      "mode": "img2img",
+      "input": "kurisu-newbase.png",
+      "denoise": 0.72,
+      "seed": 55700,
+      "positive": [
+        "(solo:1.5), 1girl, one person",
+        "white background, simple background, transparent background, png",
+        "fair skin, smooth skin",
+        "long chestnut auburn hair, wavy hair, hair between eyes",
+        "blue violet eyes, long eyelashes",
+        "pretty face, mature face, detailed face, detailed eyes",
+        "mature female, adult, slender, medium breasts, slender waist",
+        "cowboy shot, looking at viewer, standing",
+        "cow print bikini, black and white cow pattern, bare shoulders, bare arms, bare midriff",
+        "masterpiece, best quality, highres, anime style, visual novel sprite, game cg",
+        "cel shading, clean lineart, sharp focus"
+      ]
+    },
+    {
+      "name": "kurisu-v3-demon-d72",
+      "mode": "img2img",
+      "input": "kurisu-newbase.png",
+      "denoise": 0.72,
+      "seed": 55700,
+      "positive": [
+        "(solo:1.5), 1girl, one person",
+        "white background, simple background, transparent background, png",
+        "fair skin, smooth skin",
+        "long chestnut auburn hair, wavy hair, hair between eyes",
+        "blue violet eyes, long eyelashes",
+        "pretty face, mature face, detailed face, detailed eyes",
+        "mature female, adult, slender, medium breasts, slender waist",
+        "cowboy shot, looking at viewer, standing",
+        "succubus outfit, strapless black mini dress, bare shoulders, bare arms, small bat wings",
+        "masterpiece, best quality, highres, anime style, visual novel sprite, game cg",
+        "cel shading, clean lineart, sharp focus"
+      ]
+    },
+    {
+      "name": "kurisu-v3-clown-d72",
+      "mode": "img2img",
+      "input": "kurisu-newbase.png",
+      "denoise": 0.72,
+      "seed": 55700,
+      "positive": [
+        "(solo:1.5), 1girl, one person",
+        "white background, simple background, transparent background, png",
+        "fair skin, smooth skin",
+        "long chestnut auburn hair, wavy hair, hair between eyes",
+        "blue violet eyes, long eyelashes",
+        "pretty face, mature face, detailed face, detailed eyes",
+        "mature female, adult, slender, medium breasts, slender waist",
+        "cowboy shot, looking at viewer, standing",
+        "colorful clown dress, ruffled collar, pom pom buttons, rainbow striped dress, puffy short sleeves",
+        "masterpiece, best quality, highres, anime style, visual novel sprite, game cg",
+        "cel shading, clean lineart, sharp focus"
+      ]
+    }
+  ]
+}

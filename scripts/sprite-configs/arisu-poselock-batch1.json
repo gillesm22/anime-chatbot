@@ -1,0 +1,104 @@
+{
+  "prefix": "arisu-v3",
+  "outputDir": "public/sprites/arisu-regen",
+  "positive": ["(solo:1.5), 1girl, one person"],
+  "negative": [
+    "low quality, worst quality, blurry, deformed, extra fingers, bad anatomy, text, watermark, signature",
+    "multiple girls, 2girls, multiple characters, split screen, mirror, reflection, duo",
+    "ugly, duplicate, extra limbs, poorly drawn face, mutation, bad proportions",
+    "reference sheet, multiple views, character sheet, expression sheet",
+    "collage, grid, panels, borders, frames",
+    "props, furniture, background objects",
+    "shadow, cast shadow, drop shadow",
+    "hat, headwear, headdress, cap, bonnet, hood, hair accessory on top",
+    "silver hair, white hair, red hair, brown hair, black hair",
+    "pale skin, fair skin",
+    "blue eyes, red eyes, green eyes",
+    "close-up, portrait, full body",
+    "sitting, kneeling",
+    "background, grey background, gradient background, colored background, pink background, yellow background",
+    "child, loli, young",
+    "chibi, glasses, headphones",
+    "male, man, boy"
+  ],
+  "jobs": [
+    {
+      "name": "arisu-v3-casual-d72", "mode": "img2img", "input": "arisu-base-55978.png", "denoise": 0.72, "seed": 55978,
+      "positive": [
+        "(solo:1.5), 1girl, one person", "white background, simple background, transparent background, png",
+        "dark brown skin, smooth skin", "light pink hair, long hair, wavy hair", "brown eyes, long eyelashes",
+        "pretty face, mature face, detailed face, detailed eyes, sharp facial features",
+        "mature female, adult, tall, large breasts, slender waist, curvy",
+        "cowboy shot, looking at viewer, standing, relaxed, own hands together, hands in front, hands visible",
+        "casual outfit, cropped t-shirt, open denim jacket, mini skirt",
+        "flower hair clip", "masterpiece, best quality, highres, anime style, visual novel sprite, game cg",
+        "cel shading, clean lineart, sharp focus"
+      ]
+    },
+    {
+      "name": "arisu-v3-school-d72", "mode": "img2img", "input": "arisu-base-55978.png", "denoise": 0.72, "seed": 55978,
+      "positive": [
+        "(solo:1.5), 1girl, one person", "white background, simple background, transparent background, png",
+        "dark brown skin, smooth skin", "light pink hair, long hair, wavy hair", "brown eyes, long eyelashes",
+        "pretty face, mature face, detailed face, detailed eyes, sharp facial features",
+        "mature female, adult, tall, large breasts, slender waist, curvy",
+        "cowboy shot, looking at viewer, standing, relaxed, own hands together, hands in front, hands visible",
+        "school uniform, sailor uniform, white blouse, blue pleated skirt, red neckerchief",
+        "flower hair clip", "masterpiece, best quality, highres, anime style, visual novel sprite, game cg",
+        "cel shading, clean lineart, sharp focus"
+      ]
+    },
+    {
+      "name": "arisu-v3-cheerleader-d72", "mode": "img2img", "input": "arisu-base-55978.png", "denoise": 0.72, "seed": 55978,
+      "positive": [
+        "(solo:1.5), 1girl, one person", "white background, simple background, transparent background, png",
+        "dark brown skin, smooth skin", "light pink hair, long hair, wavy hair", "brown eyes, long eyelashes",
+        "pretty face, mature face, detailed face, detailed eyes, sharp facial features",
+        "mature female, adult, tall, large breasts, slender waist, curvy",
+        "cowboy shot, looking at viewer, standing, relaxed, own hands together, hands in front, hands visible",
+        "cheerleader outfit, fitted crop top, pleated cheer skirt, holding pom poms",
+        "flower hair clip", "masterpiece, best quality, highres, anime style, visual novel sprite, game cg",
+        "cel shading, clean lineart, sharp focus"
+      ]
+    },
+    {
+      "name": "arisu-v3-nurse-d72", "mode": "img2img", "input": "arisu-base-55978.png", "denoise": 0.72, "seed": 55978,
+      "positive": [
+        "(solo:1.5), 1girl, one person", "white background, simple background, transparent background, png",
+        "dark brown skin, smooth skin", "light pink hair, long hair, wavy hair", "brown eyes, long eyelashes",
+        "pretty face, mature face, detailed face, detailed eyes, sharp facial features",
+        "mature female, adult, tall, large breasts, slender waist, curvy",
+        "cowboy shot, looking at viewer, standing, relaxed, own hands together, hands in front, hands visible",
+        "nurse outfit, white nurse dress, short puffy sleeves, red cross emblem",
+        "flower hair clip", "masterpiece, best quality, highres, anime style, visual novel sprite, game cg",
+        "cel shading, clean lineart, sharp focus"
+      ]
+    },
+    {
+      "name": "arisu-v3-vampire-d72", "mode": "img2img", "input": "arisu-base-55978.png", "denoise": 0.72, "seed": 55978,
+      "positive": [
+        "(solo:1.5), 1girl, one person", "white background, simple background, transparent background, png",
+        "dark brown skin, smooth skin", "light pink hair, long hair, wavy hair", "brown eyes, long eyelashes",
+        "pretty face, mature face, detailed face, detailed eyes, sharp facial features",
+        "mature female, adult, tall, large breasts, slender waist, curvy",
+        "cowboy shot, looking at viewer, standing, relaxed, own hands together, hands in front, hands visible",
+        "gothic vampire dress, black and crimson dress, corset bodice, lace frills, elegant",
+        "flower hair clip", "masterpiece, best quality, highres, anime style, visual novel sprite, game cg",
+        "cel shading, clean lineart, sharp focus"
+      ]
+    },
+    {
+      "name": "arisu-v3-cowgirl-d72", "mode": "img2img", "input": "arisu-base-55978.png", "denoise": 0.72, "seed": 55978,
+      "positive": [
+        "(solo:1.5), 1girl, one person", "white background, simple background, transparent background, png",
+        "dark brown skin, smooth skin", "light pink hair, long hair, wavy hair", "brown eyes, long eyelashes",
+        "pretty face, mature face, detailed face, detailed eyes, sharp facial features",
+        "mature female, adult, tall, large breasts, slender waist, curvy",
+        "cowboy shot, looking at viewer, standing, relaxed, own hands together, hands in front, hands visible",
+        "cowgirl outfit, plaid tied crop shirt, denim short shorts, belt buckle",
+        "flower hair clip", "masterpiece, best quality, highres, anime style, visual novel sprite, game cg",
+        "cel shading, clean lineart, sharp focus"
+      ]
+    }
+  ]
+}

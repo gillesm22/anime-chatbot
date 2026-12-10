@@ -1,0 +1,342 @@
+{
+  "prefix": "merrick-v3",
+  "outputDir": "public/sprites/merrick-regen",
+  "positive": [
+    "(solo:1.5), 1girl, one person",
+    "white background, simple background, transparent background, png"
+  ],
+  "negative": [
+    "low quality, worst quality, blurry, deformed, extra fingers, bad anatomy, text, watermark, signature",
+    "multiple girls, 2girls, multiple characters, split screen, mirror, reflection, duo",
+    "ugly, duplicate, extra limbs, poorly drawn face, mutation, bad proportions",
+    "reference sheet, multiple views, character sheet, expression sheet",
+    "collage, grid, panels, borders, frames",
+    "props, furniture, background objects",
+    "shadow, cast shadow, drop shadow",
+    "hat, headwear, headdress, cap, bonnet, hood, hair accessory on top",
+    "back view, from behind, facing away, rear view",
+    "close-up, portrait, full body",
+    "sitting, kneeling",
+    "background, grey background, gradient background, colored background",
+    "child, loli, young",
+    "chibi, glasses, headphones",
+    "male, man, boy"
+  ],
+  "jobs": [
+    {
+      "name": "merrick-v3-casual-d72",
+      "mode": "img2img",
+      "input": "merrick-newbase.png",
+      "denoise": 0.72,
+      "seed": 55960,
+      "positive": [
+        "(solo:1.5), 1girl, one person",
+        "white background, simple background, transparent background, png",
+        "dark brown skin, smooth skin",
+        "long black hair, hair past waist, straight hair",
+        "green eyes, long eyelashes",
+        "pretty face, mature face",
+        "mature female, adult, tall, large breasts, slender waist, curvy",
+        "cowboy shot, looking at viewer, standing, hand on hip",
+        "casual outfit, fitted crop top, high-waisted denim shorts, bare arms",
+        "gold hoop earrings, jade pendant necklace",
+        "masterpiece, best quality, highres, anime style, visual novel sprite, game cg",
+        "cel shading, clean lineart, sharp focus"
+      ]
+    },
+    {
+      "name": "merrick-v3-school-d72",
+      "mode": "img2img",
+      "input": "merrick-newbase.png",
+      "denoise": 0.72,
+      "seed": 55960,
+      "positive": [
+        "(solo:1.5), 1girl, one person",
+        "white background, simple background, transparent background, png",
+        "dark brown skin, smooth skin",
+        "long black hair, hair past waist, straight hair",
+        "green eyes, long eyelashes",
+        "pretty face, mature face",
+        "mature female, adult, tall, large breasts, slender waist, curvy",
+        "cowboy shot, looking at viewer, standing, hand on hip",
+        "school uniform, sailor uniform, white blouse, blue pleated skirt, red neckerchief",
+        "gold hoop earrings, jade pendant necklace",
+        "masterpiece, best quality, highres, anime style, visual novel sprite, game cg",
+        "cel shading, clean lineart, sharp focus"
+      ]
+    },
+    {
+      "name": "merrick-v3-cheerleader-d72",
+      "mode": "img2img",
+      "input": "merrick-newbase.png",
+      "denoise": 0.72,
+      "seed": 55960,
+      "positive": [
+        "(solo:1.5), 1girl, one person",
+        "white background, simple background, transparent background, png",
+        "dark brown skin, smooth skin",
+        "long black hair, hair past waist, straight hair",
+        "green eyes, long eyelashes",
+        "pretty face, mature face",
+        "mature female, adult, tall, large breasts, slender waist, curvy",
+        "cowboy shot, looking at viewer, standing, hand on hip",
+        "cheerleader outfit, fitted crop top, pleated cheer skirt, holding pom poms",
+        "gold hoop earrings, jade pendant necklace",
+        "masterpiece, best quality, highres, anime style, visual novel sprite, game cg",
+        "cel shading, clean lineart, sharp focus"
+      ]
+    },
+    {
+      "name": "merrick-v3-nurse-d72",
+      "mode": "img2img",
+      "input": "merrick-newbase.png",
+      "denoise": 0.72,
+      "seed": 55960,
+      "positive": [
+        "(solo:1.5), 1girl, one person",
+        "white background, simple background, transparent background, png",
+        "dark brown skin, smooth skin",
+        "long black hair, hair past waist, straight hair",
+        "green eyes, long eyelashes",
+        "pretty face, mature face",
+        "mature female, adult, tall, large breasts, slender waist, curvy",
+        "cowboy shot, looking at viewer, standing, hand on hip",
+        "nurse outfit, white nurse dress, short puffy sleeves, red cross emblem",
+        "gold hoop earrings, jade pendant necklace",
+        "masterpiece, best quality, highres, anime style, visual novel sprite, game cg",
+        "cel shading, clean lineart, sharp focus"
+      ]
+    },
+    {
+      "name": "merrick-v3-vampire-d72",
+      "mode": "img2img",
+      "input": "merrick-newbase.png",
+      "denoise": 0.72,
+      "seed": 55960,
+      "positive": [
+        "(solo:1.5), 1girl, one person",
+        "white background, simple background, transparent background, png",
+        "dark brown skin, smooth skin",
+        "long black hair, hair past waist, straight hair",
+        "green eyes, long eyelashes",
+        "pretty face, mature face",
+        "mature female, adult, tall, large breasts, slender waist, curvy",
+        "cowboy shot, looking at viewer, standing, hand on hip",
+        "gothic vampire dress, black and crimson dress, corset bodice, lace frills",
+        "gold hoop earrings, jade pendant necklace",
+        "masterpiece, best quality, highres, anime style, visual novel sprite, game cg",
+        "cel shading, clean lineart, sharp focus"
+      ]
+    },
+    {
+      "name": "merrick-v3-cowgirl-d72",
+      "mode": "img2img",
+      "input": "merrick-newbase.png",
+      "denoise": 0.72,
+      "seed": 55960,
+      "positive": [
+        "(solo:1.5), 1girl, one person",
+        "white background, simple background, transparent background, png",
+        "dark brown skin, smooth skin",
+        "long black hair, hair past waist, straight hair",
+        "green eyes, long eyelashes",
+        "pretty face, mature face",
+        "mature female, adult, tall, large breasts, slender waist, curvy",
+        "cowboy shot, looking at viewer, standing, hand on hip",
+        "cowgirl outfit, plaid tied crop shirt, denim short shorts, belt buckle, bare arms",
+        "gold hoop earrings, jade pendant necklace",
+        "masterpiece, best quality, highres, anime style, visual novel sprite, game cg",
+        "cel shading, clean lineart, sharp focus"
+      ]
+    },
+    {
+      "name": "merrick-v3-maid-d72",
+      "mode": "img2img",
+      "input": "merrick-newbase.png",
+      "denoise": 0.72,
+      "seed": 55960,
+      "positive": [
+        "(solo:1.5), 1girl, one person",
+        "white background, simple background, transparent background, png",
+        "dark brown skin, smooth skin",
+        "long black hair, hair past waist, straight hair",
+        "green eyes, long eyelashes",
+        "pretty face, mature face",
+        "mature female, adult, tall, large breasts, slender waist, curvy",
+        "cowboy shot, looking at viewer, standing, hand on hip",
+        "maid outfit, black dress, white frilled apron, puffy short sleeves, white wrist cuffs",
+        "gold hoop earrings, jade pendant necklace",
+        "masterpiece, best quality, highres, anime style, visual novel sprite, game cg",
+        "cel shading, clean lineart, sharp focus"
+      ]
+    },
+    {
+      "name": "merrick-v3-bikini-front-d72",
+      "mode": "img2img",
+      "input": "merrick-newbase.png",
+      "denoise": 0.72,
+      "seed": 55960,
+      "positive": [
+        "(solo:1.5), 1girl, one person",
+        "white background, simple background, transparent background, png",
+        "dark brown skin, smooth skin",
+        "long black hair, hair past waist, straight hair",
+        "green eyes, long eyelashes",
+        "pretty face, mature face",
+        "mature female, adult, tall, large breasts, slender waist, curvy",
+        "cowboy shot, looking at viewer, standing, hand on hip",
+        "string bikini, two piece swimsuit, bare shoulders, bare arms, bare midriff, cleavage",
+        "gold hoop earrings, jade pendant necklace",
+        "masterpiece, best quality, highres, anime style, visual novel sprite, game cg",
+        "cel shading, clean lineart, sharp focus"
+      ]
+    },
+    {
+      "name": "merrick-v3-formal-d72",
+      "mode": "img2img",
+      "input": "merrick-newbase.png",
+      "denoise": 0.72,
+      "seed": 55960,
+      "positive": [
+        "(solo:1.5), 1girl, one person",
+        "white background, simple background, transparent background, png",
+        "dark brown skin, smooth skin",
+        "long black hair, hair past waist, straight hair",
+        "green eyes, long eyelashes",
+        "pretty face, mature face",
+        "mature female, adult, tall, large breasts, slender waist, curvy",
+        "cowboy shot, looking at viewer, standing, hand on hip",
+        "elegant evening gown, off-shoulder dress, bare shoulders, satin formal dress",
+        "gold hoop earrings, jade pendant necklace",
+        "masterpiece, best quality, highres, anime style, visual novel sprite, game cg",
+        "cel shading, clean lineart, sharp focus"
+      ]
+    },
+    {
+      "name": "merrick-v3-school-skimpy-d72",
+      "mode": "img2img",
+      "input": "merrick-newbase.png",
+      "denoise": 0.72,
+      "seed": 55960,
+      "positive": [
+        "(solo:1.5), 1girl, one person",
+        "white background, simple background, transparent background, png",
+        "dark brown skin, smooth skin",
+        "long black hair, hair past waist, straight hair",
+        "green eyes, long eyelashes",
+        "pretty face, mature face",
+        "mature female, adult, tall, large breasts, slender waist, curvy",
+        "cowboy shot, looking at viewer, standing, hand on hip",
+        "revealing school uniform, cropped tied blouse, bare midriff, micro pleated skirt",
+        "gold hoop earrings, jade pendant necklace",
+        "masterpiece, best quality, highres, anime style, visual novel sprite, game cg",
+        "cel shading, clean lineart, sharp focus"
+      ]
+    },
+    {
+      "name": "merrick-v3-cheer-extreme-d72",
+      "mode": "img2img",
+      "input": "merrick-newbase.png",
+      "denoise": 0.72,
+      "seed": 55960,
+      "positive": [
+        "(solo:1.5), 1girl, one person",
+        "white background, simple background, transparent background, png",
+        "dark brown skin, smooth skin",
+        "long black hair, hair past waist, straight hair",
+        "green eyes, long eyelashes",
+        "pretty face, mature face",
+        "mature female, adult, tall, large breasts, slender waist, curvy",
+        "cowboy shot, looking at viewer, standing, hand on hip",
+        "skimpy cheerleader outfit, sleeveless crop top, bare midriff, micro cheer skirt, holding pom poms",
+        "gold hoop earrings, jade pendant necklace",
+        "masterpiece, best quality, highres, anime style, visual novel sprite, game cg",
+        "cel shading, clean lineart, sharp focus"
+      ]
+    },
+    {
+      "name": "merrick-v3-cow-d72",
+      "mode": "img2img",
+      "input": "merrick-newbase.png",
+      "denoise": 0.72,
+      "seed": 55960,
+      "positive": [
+        "(solo:1.5), 1girl, one person",
+        "white background, simple background, transparent background, png",
+        "dark brown skin, smooth skin",
+        "long black hair, hair past waist, straight hair",
+        "green eyes, long eyelashes",
+        "pretty face, mature face",
+        "mature female, adult, tall, large breasts, slender waist, curvy",
+        "cowboy shot, looking at viewer, standing, hand on hip",
+        "cow print bikini, black and white cow pattern, bare shoulders, bare arms, bare midriff",
+        "gold hoop earrings, jade pendant necklace",
+        "masterpiece, best quality, highres, anime style, visual novel sprite, game cg",
+        "cel shading, clean lineart, sharp focus"
+      ]
+    },
+    {
+      "name": "merrick-v3-demon-d72",
+      "mode": "img2img",
+      "input": "merrick-newbase.png",
+      "denoise": 0.72,
+      "seed": 55960,
+      "positive": [
+        "(solo:1.5), 1girl, one person",
+        "white background, simple background, transparent background, png",
+        "dark brown skin, smooth skin",
+        "long black hair, hair past waist, straight hair",
+        "green eyes, long eyelashes",
+        "pretty face, mature face",
+        "mature female, adult, tall, large breasts, slender waist, curvy",
+        "cowboy shot, looking at viewer, standing, hand on hip",
+        "succubus outfit, strapless black mini dress, bare shoulders, bare arms, small bat wings",
+        "gold hoop earrings, jade pendant necklace",
+        "masterpiece, best quality, highres, anime style, visual novel sprite, game cg",
+        "cel shading, clean lineart, sharp focus"
+      ]
+    },
+    {
+      "name": "merrick-v3-clown-d72",
+      "mode": "img2img",
+      "input": "merrick-newbase.png",
+      "denoise": 0.72,
+      "seed": 55960,
+      "positive": [
+        "(solo:1.5), 1girl, one person",
+        "white background, simple background, transparent background, png",
+        "dark brown skin, smooth skin",
+        "long black hair, hair past waist, straight hair",
+        "green eyes, long eyelashes",
+        "pretty face, mature face",
+        "mature female, adult, tall, large breasts, slender waist, curvy",
+        "cowboy shot, looking at viewer, standing, hand on hip",
+        "colorful clown dress, ruffled collar, pom pom buttons, rainbow striped dress, puffy short sleeves",
+        "gold hoop earrings, jade pendant necklace",
+        "masterpiece, best quality, highres, anime style, visual novel sprite, game cg",
+        "cel shading, clean lineart, sharp focus"
+      ]
+    },
+    {
+      "name": "merrick-v3-flamenco-d72",
+      "mode": "img2img",
+      "input": "merrick-newbase.png",
+      "denoise": 0.72,
+      "seed": 55960,
+      "positive": [
+        "(solo:1.5), 1girl, one person",
+        "white background, simple background, transparent background, png",
+        "dark brown skin, smooth skin",
+        "long black hair, hair past waist, straight hair",
+        "green eyes, long eyelashes",
+        "pretty face, mature face",
+        "mature female, adult, tall, large breasts, slender waist, curvy",
+        "cowboy shot, looking at viewer, standing, hand on hip",
+        "flamenco dancer dress, red ruffled dress, off-shoulder, layered ruffles",
+        "gold hoop earrings, jade pendant necklace",
+        "masterpiece, best quality, highres, anime style, visual novel sprite, game cg",
+        "cel shading, clean lineart, sharp focus"
+      ]
+    }
+  ]
+}

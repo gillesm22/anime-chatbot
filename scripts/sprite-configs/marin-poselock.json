@@ -1,0 +1,342 @@
+{
+  "prefix": "marin-v3",
+  "outputDir": "public/sprites/marin-regen",
+  "positive": [
+    "(solo:1.5), 1girl, one person",
+    "white background, simple background, transparent background, png"
+  ],
+  "negative": [
+    "low quality, worst quality, blurry, deformed, extra fingers, bad anatomy, text, watermark, signature",
+    "multiple girls, 2girls, multiple characters, split screen, mirror, reflection, duo",
+    "ugly, duplicate, extra limbs, poorly drawn face, mutation, bad proportions",
+    "reference sheet, multiple views, character sheet, expression sheet",
+    "collage, grid, panels, borders, frames",
+    "props, furniture, background objects",
+    "shadow, cast shadow, drop shadow",
+    "hat, headwear, headdress, cap, bonnet, hood, hair accessory on top",
+    "back view, from behind, facing away, rear view",
+    "close-up, portrait, full body",
+    "sitting, kneeling",
+    "background, grey background, gradient background, colored background",
+    "child, loli, young",
+    "chibi, glasses, headphones",
+    "male, man, boy"
+  ],
+  "jobs": [
+    {
+      "name": "marin-v3-casual-d72",
+      "mode": "img2img",
+      "input": "marin-base.png",
+      "denoise": 0.72,
+      "seed": 55979,
+      "positive": [
+        "(solo:1.5), 1girl, one person",
+        "white background, simple background, transparent background, png",
+        "tanned skin, sun-kissed skin, smooth skin",
+        "long blonde hair, dark roots, gradient hair, wavy hair, gyaru",
+        "amber eyes, thick eyelashes, eyeshadow",
+        "pretty face, mature face, detailed face, detailed eyes, freckles",
+        "mature female, adult, tall, large breasts, slender waist, curvy, thick thighs",
+        "cowboy shot, looking at viewer, standing, hand on hip",
+        "casual outfit, fitted crop top, high-waisted denim shorts, bare arms",
+        "gold hoop earrings, gold choker, layered necklaces, long nails",
+        "masterpiece, best quality, highres, anime style, visual novel sprite, game cg",
+        "cel shading, clean lineart, sharp focus"
+      ]
+    },
+    {
+      "name": "marin-v3-school-d72",
+      "mode": "img2img",
+      "input": "marin-base.png",
+      "denoise": 0.72,
+      "seed": 55979,
+      "positive": [
+        "(solo:1.5), 1girl, one person",
+        "white background, simple background, transparent background, png",
+        "tanned skin, sun-kissed skin, smooth skin",
+        "long blonde hair, dark roots, gradient hair, wavy hair, gyaru",
+        "amber eyes, thick eyelashes, eyeshadow",
+        "pretty face, mature face, detailed face, detailed eyes, freckles",
+        "mature female, adult, tall, large breasts, slender waist, curvy, thick thighs",
+        "cowboy shot, looking at viewer, standing, hand on hip",
+        "school uniform, sailor uniform, white blouse, blue pleated skirt, red neckerchief",
+        "gold hoop earrings, gold choker, layered necklaces, long nails",
+        "masterpiece, best quality, highres, anime style, visual novel sprite, game cg",
+        "cel shading, clean lineart, sharp focus"
+      ]
+    },
+    {
+      "name": "marin-v3-cheerleader-d72",
+      "mode": "img2img",
+      "input": "marin-base.png",
+      "denoise": 0.72,
+      "seed": 55979,
+      "positive": [
+        "(solo:1.5), 1girl, one person",
+        "white background, simple background, transparent background, png",
+        "tanned skin, sun-kissed skin, smooth skin",
+        "long blonde hair, dark roots, gradient hair, wavy hair, gyaru",
+        "amber eyes, thick eyelashes, eyeshadow",
+        "pretty face, mature face, detailed face, detailed eyes, freckles",
+        "mature female, adult, tall, large breasts, slender waist, curvy, thick thighs",
+        "cowboy shot, looking at viewer, standing, hand on hip",
+        "cheerleader outfit, fitted crop top, pleated cheer skirt, holding pom poms",
+        "gold hoop earrings, gold choker, layered necklaces, long nails",
+        "masterpiece, best quality, highres, anime style, visual novel sprite, game cg",
+        "cel shading, clean lineart, sharp focus"
+      ]
+    },
+    {
+      "name": "marin-v3-nurse-d72",
+      "mode": "img2img",
+      "input": "marin-base.png",
+      "denoise": 0.72,
+      "seed": 55979,
+      "positive": [
+        "(solo:1.5), 1girl, one person",
+        "white background, simple background, transparent background, png",
+        "tanned skin, sun-kissed skin, smooth skin",
+        "long blonde hair, dark roots, gradient hair, wavy hair, gyaru",
+        "amber eyes, thick eyelashes, eyeshadow",
+        "pretty face, mature face, detailed face, detailed eyes, freckles",
+        "mature female, adult, tall, large breasts, slender waist, curvy, thick thighs",
+        "cowboy shot, looking at viewer, standing, hand on hip",
+        "nurse outfit, white nurse dress, short puffy sleeves, red cross emblem",
+        "gold hoop earrings, gold choker, layered necklaces, long nails",
+        "masterpiece, best quality, highres, anime style, visual novel sprite, game cg",
+        "cel shading, clean lineart, sharp focus"
+      ]
+    },
+    {
+      "name": "marin-v3-vampire-d72",
+      "mode": "img2img",
+      "input": "marin-base.png",
+      "denoise": 0.72,
+      "seed": 55979,
+      "positive": [
+        "(solo:1.5), 1girl, one person",
+        "white background, simple background, transparent background, png",
+        "tanned skin, sun-kissed skin, smooth skin",
+        "long blonde hair, dark roots, gradient hair, wavy hair, gyaru",
+        "amber eyes, thick eyelashes, eyeshadow",
+        "pretty face, mature face, detailed face, detailed eyes, freckles",
+        "mature female, adult, tall, large breasts, slender waist, curvy, thick thighs",
+        "cowboy shot, looking at viewer, standing, hand on hip",
+        "gothic vampire dress, black and crimson dress, corset bodice, lace frills",
+        "gold hoop earrings, gold choker, layered necklaces, long nails",
+        "masterpiece, best quality, highres, anime style, visual novel sprite, game cg",
+        "cel shading, clean lineart, sharp focus"
+      ]
+    },
+    {
+      "name": "marin-v3-cowgirl-d72",
+      "mode": "img2img",
+      "input": "marin-base.png",
+      "denoise": 0.72,
+      "seed": 55979,
+      "positive": [
+        "(solo:1.5), 1girl, one person",
+        "white background, simple background, transparent background, png",
+        "tanned skin, sun-kissed skin, smooth skin",
+        "long blonde hair, dark roots, gradient hair, wavy hair, gyaru",
+        "amber eyes, thick eyelashes, eyeshadow",
+        "pretty face, mature face, detailed face, detailed eyes, freckles",
+        "mature female, adult, tall, large breasts, slender waist, curvy, thick thighs",
+        "cowboy shot, looking at viewer, standing, hand on hip",
+        "cowgirl outfit, plaid tied crop shirt, denim short shorts, belt buckle, bare arms",
+        "gold hoop earrings, gold choker, layered necklaces, long nails",
+        "masterpiece, best quality, highres, anime style, visual novel sprite, game cg",
+        "cel shading, clean lineart, sharp focus"
+      ]
+    },
+    {
+      "name": "marin-v3-maid-d72",
+      "mode": "img2img",
+      "input": "marin-base.png",
+      "denoise": 0.72,
+      "seed": 55979,
+      "positive": [
+        "(solo:1.5), 1girl, one person",
+        "white background, simple background, transparent background, png",
+        "tanned skin, sun-kissed skin, smooth skin",
+        "long blonde hair, dark roots, gradient hair, wavy hair, gyaru",
+        "amber eyes, thick eyelashes, eyeshadow",
+        "pretty face, mature face, detailed face, detailed eyes, freckles",
+        "mature female, adult, tall, large breasts, slender waist, curvy, thick thighs",
+        "cowboy shot, looking at viewer, standing, hand on hip",
+        "maid outfit, black dress, white frilled apron, puffy short sleeves, white wrist cuffs",
+        "gold hoop earrings, gold choker, layered necklaces, long nails",
+        "masterpiece, best quality, highres, anime style, visual novel sprite, game cg",
+        "cel shading, clean lineart, sharp focus"
+      ]
+    },
+    {
+      "name": "marin-v3-bikini-front-d72",
+      "mode": "img2img",
+      "input": "marin-base.png",
+      "denoise": 0.72,
+      "seed": 55979,
+      "positive": [
+        "(solo:1.5), 1girl, one person",
+        "white background, simple background, transparent background, png",
+        "tanned skin, sun-kissed skin, smooth skin",
+        "long blonde hair, dark roots, gradient hair, wavy hair, gyaru",
+        "amber eyes, thick eyelashes, eyeshadow",
+        "pretty face, mature face, detailed face, detailed eyes, freckles",
+        "mature female, adult, tall, large breasts, slender waist, curvy, thick thighs",
+        "cowboy shot, looking at viewer, standing, hand on hip",
+        "string bikini, two piece swimsuit, bare shoulders, bare arms, bare midriff, cleavage",
+        "gold hoop earrings, gold choker, layered necklaces, long nails",
+        "masterpiece, best quality, highres, anime style, visual novel sprite, game cg",
+        "cel shading, clean lineart, sharp focus"
+      ]
+    },
+    {
+      "name": "marin-v3-formal-d72",
+      "mode": "img2img",
+      "input": "marin-base.png",
+      "denoise": 0.72,
+      "seed": 55979,
+      "positive": [
+        "(solo:1.5), 1girl, one person",
+        "white background, simple background, transparent background, png",
+        "tanned skin, sun-kissed skin, smooth skin",
+        "long blonde hair, dark roots, gradient hair, wavy hair, gyaru",
+        "amber eyes, thick eyelashes, eyeshadow",
+        "pretty face, mature face, detailed face, detailed eyes, freckles",
+        "mature female, adult, tall, large breasts, slender waist, curvy, thick thighs",
+        "cowboy shot, looking at viewer, standing, hand on hip",
+        "elegant evening gown, off-shoulder dress, bare shoulders, satin formal dress",
+        "gold hoop earrings, gold choker, layered necklaces, long nails",
+        "masterpiece, best quality, highres, anime style, visual novel sprite, game cg",
+        "cel shading, clean lineart, sharp focus"
+      ]
+    },
+    {
+      "name": "marin-v3-school-skimpy-d72",
+      "mode": "img2img",
+      "input": "marin-base.png",
+      "denoise": 0.72,
+      "seed": 55979,
+      "positive": [
+        "(solo:1.5), 1girl, one person",
+        "white background, simple background, transparent background, png",
+        "tanned skin, sun-kissed skin, smooth skin",
+        "long blonde hair, dark roots, gradient hair, wavy hair, gyaru",
+        "amber eyes, thick eyelashes, eyeshadow",
+        "pretty face, mature face, detailed face, detailed eyes, freckles",
+        "mature female, adult, tall, large breasts, slender waist, curvy, thick thighs",
+        "cowboy shot, looking at viewer, standing, hand on hip",
+        "revealing school uniform, cropped tied blouse, bare midriff, micro pleated skirt",
+        "gold hoop earrings, gold choker, layered necklaces, long nails",
+        "masterpiece, best quality, highres, anime style, visual novel sprite, game cg",
+        "cel shading, clean lineart, sharp focus"
+      ]
+    },
+    {
+      "name": "marin-v3-cheer-extreme-d72",
+      "mode": "img2img",
+      "input": "marin-base.png",
+      "denoise": 0.72,
+      "seed": 55979,
+      "positive": [
+        "(solo:1.5), 1girl, one person",
+        "white background, simple background, transparent background, png",
+        "tanned skin, sun-kissed skin, smooth skin",
+        "long blonde hair, dark roots, gradient hair, wavy hair, gyaru",
+        "amber eyes, thick eyelashes, eyeshadow",
+        "pretty face, mature face, detailed face, detailed eyes, freckles",
+        "mature female, adult, tall, large breasts, slender waist, curvy, thick thighs",
+        "cowboy shot, looking at viewer, standing, hand on hip",
+        "skimpy cheerleader outfit, sleeveless crop top, bare midriff, micro cheer skirt, holding pom poms",
+        "gold hoop earrings, gold choker, layered necklaces, long nails",
+        "masterpiece, best quality, highres, anime style, visual novel sprite, game cg",
+        "cel shading, clean lineart, sharp focus"
+      ]
+    },
+    {
+      "name": "marin-v3-cow-d72",
+      "mode": "img2img",
+      "input": "marin-base.png",
+      "denoise": 0.72,
+      "seed": 55979,
+      "positive": [
+        "(solo:1.5), 1girl, one person",
+        "white background, simple background, transparent background, png",
+        "tanned skin, sun-kissed skin, smooth skin",
+        "long blonde hair, dark roots, gradient hair, wavy hair, gyaru",
+        "amber eyes, thick eyelashes, eyeshadow",
+        "pretty face, mature face, detailed face, detailed eyes, freckles",
+        "mature female, adult, tall, large breasts, slender waist, curvy, thick thighs",
+        "cowboy shot, looking at viewer, standing, hand on hip",
+        "cow print bikini, black and white cow pattern, bare shoulders, bare arms, bare midriff",
+        "gold hoop earrings, gold choker, layered necklaces, long nails",
+        "masterpiece, best quality, highres, anime style, visual novel sprite, game cg",
+        "cel shading, clean lineart, sharp focus"
+      ]
+    },
+    {
+      "name": "marin-v3-demon-d72",
+      "mode": "img2img",
+      "input": "marin-base.png",
+      "denoise": 0.72,
+      "seed": 55979,
+      "positive": [
+        "(solo:1.5), 1girl, one person",
+        "white background, simple background, transparent background, png",
+        "tanned skin, sun-kissed skin, smooth skin",
+        "long blonde hair, dark roots, gradient hair, wavy hair, gyaru",
+        "amber eyes, thick eyelashes, eyeshadow",
+        "pretty face, mature face, detailed face, detailed eyes, freckles",
+        "mature female, adult, tall, large breasts, slender waist, curvy, thick thighs",
+        "cowboy shot, looking at viewer, standing, hand on hip",
+        "succubus outfit, strapless black mini dress, bare shoulders, bare arms, small bat wings",
+        "gold hoop earrings, gold choker, layered necklaces, long nails",
+        "masterpiece, best quality, highres, anime style, visual novel sprite, game cg",
+        "cel shading, clean lineart, sharp focus"
+      ]
+    },
+    {
+      "name": "marin-v3-gyaru-extreme-d72",
+      "mode": "img2img",
+      "input": "marin-base.png",
+      "denoise": 0.72,
+      "seed": 55979,
+      "positive": [
+        "(solo:1.5), 1girl, one person",
+        "white background, simple background, transparent background, png",
+        "tanned skin, sun-kissed skin, smooth skin",
+        "long blonde hair, dark roots, gradient hair, wavy hair, gyaru",
+        "amber eyes, thick eyelashes, eyeshadow",
+        "pretty face, mature face, detailed face, detailed eyes, freckles",
+        "mature female, adult, tall, large breasts, slender waist, curvy, thick thighs",
+        "cowboy shot, looking at viewer, standing, hand on hip",
+        "skimpy gyaru outfit, tube top, micro skirt, bare midriff, bare arms",
+        "gold hoop earrings, gold choker, layered necklaces, long nails",
+        "masterpiece, best quality, highres, anime style, visual novel sprite, game cg",
+        "cel shading, clean lineart, sharp focus"
+      ]
+    },
+    {
+      "name": "marin-v3-nurse-skimpy-d72",
+      "mode": "img2img",
+      "input": "marin-base.png",
+      "denoise": 0.72,
+      "seed": 55979,
+      "positive": [
+        "(solo:1.5), 1girl, one person",
+        "white background, simple background, transparent background, png",
+        "tanned skin, sun-kissed skin, smooth skin",
+        "long blonde hair, dark roots, gradient hair, wavy hair, gyaru",
+        "amber eyes, thick eyelashes, eyeshadow",
+        "pretty face, mature face, detailed face, detailed eyes, freckles",
+        "mature female, adult, tall, large breasts, slender waist, curvy, thick thighs",
+        "cowboy shot, looking at viewer, standing, hand on hip",
+        "revealing nurse outfit, cropped nurse top, bare midriff, micro skirt, red cross",
+        "gold hoop earrings, gold choker, layered necklaces, long nails",
+        "masterpiece, best quality, highres, anime style, visual novel sprite, game cg",
+        "cel shading, clean lineart, sharp focus"
+      ]
+    }
+  ]
+}
