@@ -150,8 +150,6 @@ export const OUTFIT_AVAILABILITY: Record<string, { "2d": Outfit[]; "3d": Outfit[
     "2d": [
       "bikini-front",
       "bikini-back",
-      "casual",
-      "formal",
       "school",
       "school-skimpy",
       "cheerleader",
