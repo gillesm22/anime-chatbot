@@ -1,5 +1,14 @@
 # V3 Sprite Upgrade + 2D/3D Toggle — HANDOFF (2026-11-23)
 
+> **✅ RESOLVED (2026-12-10).** This whole effort is DONE and shipped to
+> `master` (commits `a8f4cd0` + `e4f1b4f`). All six characters have a complete,
+> canvas-normalized (832×1216) V3 set under `public/sprites/v3/{char}/` — base +
+> 15 expression faces + outfits. The "ONE BLOCKER — 43 missing expressions"
+> below is obsolete; every expression exists. The 2D/3D toggle is built and
+> wired: `src/lib/sprites/style.ts` + `SpriteStyleToggle.tsx` (mounted in the
+> chat page), `CharacterSprite` resolves to the v3 path when 3D is active. The
+> notes below are kept for history only — do NOT act on the "plan to resume".
+
 Resume doc for the "upgrade the roster to V3 art, keep the old 2D art, add a
 2D/3D toggle" effort. Paused mid-planning; no sprite/toggle code written yet.
 Read this top-to-bottom before resuming.

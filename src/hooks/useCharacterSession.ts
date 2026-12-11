@@ -96,7 +96,7 @@ export function useCharacterSession(characterId: string): CharacterSession {
   const [userName, setUserNameState] = useState<string | null>(null);
   const [textSpeed, setTextSpeed] = useState(12);
   const [responseLength, setResponseLength] = useState<"short" | "medium" | "long">("medium");
-  const [aiProvider, setAiProvider] = useState("gpt-4o");
+  const [aiProvider, setAiProvider] = useState("claude-sonnet-5");
 
   const setUserName = useCallback((name: string) => {
     setUserNameState(name);
@@ -129,7 +129,9 @@ export function useCharacterSession(characterId: string): CharacterSession {
       const savedLength = localStorage.getItem("anime-chatbot-response-length");
       if (savedLength) setResponseLength(savedLength as "short" | "medium" | "long");
       const savedProvider = localStorage.getItem("anime-chatbot-ai-provider");
-      if (savedProvider) setAiProvider(savedProvider);
+      // Ignore a stale gpt-* preference: OpenAI is the dead fallback now, so a
+      // saved "gpt-4o" would route every chat to a creditless provider first.
+      if (savedProvider && !savedProvider.startsWith("gpt")) setAiProvider(savedProvider);
     }
 
     const startMusic = () => {

@@ -251,12 +251,19 @@ Only change scenes when it makes narrative sense — you suggest going somewhere
       ]
     : [{ type: "text", text: systemContent, cache_control: { type: "ephemeral" } }];
 
+  // Strip lone (unpaired) UTF-16 surrogates. A split emoji in stored history —
+  // e.g. the line-splitter cutting a 🌟 pair — leaves an orphaned half that
+  // makes the JSON body Anthropic receives invalid ("lone leading surrogate"),
+  // which 400s the whole request. Sanitize every outgoing content string.
+  const stripLoneSurrogates = (s: string): string =>
+    s.replace(/[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/g, "");
+
   const chatMessages = [
     ...history.map((msg: { role: string; content: string }) => ({
       role: msg.role as "user" | "assistant",
-      content: msg.content,
+      content: stripLoneSurrogates(msg.content),
     })),
-    { role: "user" as const, content: message },
+    { role: "user" as const, content: stripLoneSurrogates(message) },
   ];
 
   // Provider order: Claude first (best for in-character roleplay), OpenAI as
